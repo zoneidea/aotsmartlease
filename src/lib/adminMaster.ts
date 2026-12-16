@@ -1,4 +1,6 @@
+import catalog from "../../data/seed/location-catalog.json";
 import { z } from "zod";
+import { reportIdSchema, reportCatalog } from "./reportCatalog";
 import type { PlanLocation } from "./floorPlanApi";
 
 const name = z.string().trim().min(1).max(80);
@@ -11,16 +13,27 @@ export const alertSchema = z.object({
 export const terminalSchema = z.object({ id: name, name });
 export const buildingSchema = z.object({ id: name, terminalId: name, name, code: name, floors: z.array(name) });
 export const permissionModules = [
+  ["dashboard", "Executive Dashboard", "Review shared commercial indicators and forecasts"],
   ["editor", "Floorplan Editor", "Draw, resize and publish floor plans"],
   ["viewer", "Floorplan Viewer & Space Detail", "Inspect spaces, utilities and expiry alerts"],
   ["tenants", "Tenants & Lease Contracts", "Manage tenants and contracts"],
   ["reports", "Report & Revenue Analytics", "Review occupancy, billing and exports"],
+  ["imports", "Data Import (Excel / CSV)", "Validate and import operational datasets"],
   ["admin", "System Administration", "Manage master settings and audit records"],
 ] as const;
 export const permissionActions = [["view", "View"], ["edit", "Create / Edit"], ["publish", "Approve / Publish"], ["export", "Delete / Export"]] as const;
 const permissions = z.object({ view: z.boolean(), edit: z.boolean(), publish: z.boolean(), export: z.boolean() });
-const moduleKey = z.enum(["editor", "viewer", "tenants", "reports", "admin"]);
-export const roleSchema = z.object({ id: name, name, permissions: z.record(moduleKey, permissions) });
+export const importDatasetSchema = z.enum(["Tenants_Contracts", "Monthly_Revenue", "Utility_Meters"]);
+export const importDatasets = importDatasetSchema.options;
+const moduleKey = z.enum(["dashboard", "editor", "viewer", "tenants", "reports", "imports", "admin"]);
+const emptyPermission = { view: false, edit: false, publish: false, export: false };
+export const roleSchema = z.preprocess(raw => {
+  if (!raw || typeof raw !== "object" || !("permissions" in raw)) return raw;
+  const r = raw as { id?: string; permissions: Record<string, typeof emptyPermission> };
+  if (!r.permissions || typeof r.permissions !== "object") return raw;
+  const fullAdmin = r.id === "Admin" && Object.values(r.permissions.admin ?? {}).every(Boolean) && r.permissions.admin?.edit;
+  return { ...r, permissions: { dashboard: { ...emptyPermission, view: r.permissions.reports?.view ?? false }, imports: fullAdmin ? { view: true, edit: true, publish: true, export: true } : { ...emptyPermission }, ...r.permissions } };
+}, z.object({ id: name, name, permissions: z.record(moduleKey, permissions), reportIds: z.array(reportIdSchema).max(11).optional(), importDatasets: z.array(importDatasetSchema).max(3).optional() }));
 
 export type Zone = z.infer<typeof zoneSchema>;
 export type AlertRule = z.infer<typeof alertSchema>;
@@ -30,18 +43,20 @@ export type RoleGroup = z.infer<typeof roleSchema>;
 
 export function rolePermissions(view = false, edit = false, publish = false, canExport = false): RoleGroup["permissions"] {
   const rule = { view, edit, publish, export: canExport };
-  return { editor: { ...rule }, viewer: { ...rule }, tenants: { ...rule }, reports: { ...rule }, admin: { ...rule } };
+  return { dashboard: { ...rule }, imports: { ...rule }, editor: { ...rule }, viewer: { ...rule }, tenants: { ...rule }, reports: { ...rule }, admin: { ...rule } };
 }
+export const roleReportIds = (role: RoleGroup) => role.permissions.reports.view ? role.reportIds ?? reportCatalog.map(r => r.id) : [];
+export const roleImportDatasets = (role: RoleGroup) => role.permissions.imports.view ? role.importDatasets ?? importDatasets : [];
 
 export const defaultRoles: RoleGroup[] = [
   { id: "Admin", name: "Admin 1 (Full Access)", permissions: rolePermissions(true, true, true, true) },
   { id: "Leasing", name: "Leasing Manager", permissions: {
-    ...rolePermissions(true), tenants: { view: true, edit: true, publish: false, export: true },
+    ...rolePermissions(true), tenants: { view: true, edit: true, publish: false, export: true }, imports: { view: true, edit: true, publish: false, export: true },
   } },
   { id: "Editor", name: "CAD Editor", permissions: {
-    ...rolePermissions(true), editor: { view: true, edit: true, publish: true, export: true },
+    ...rolePermissions(true), imports: rolePermissions().imports, editor: { view: true, edit: true, publish: true, export: true },
   } },
-  { id: "Viewer", name: "Executive Viewer", permissions: rolePermissions(true) },
+  { id: "Viewer", name: "Executive Viewer", permissions: { ...rolePermissions(true), imports: rolePermissions().imports } },
 ];
 export const defaultZones: Zone[] = [
   { name: "Retail", fill: "#d6e2bc", edge: "#70873d" },
@@ -58,13 +73,13 @@ export const defaultAlerts: AlertRule[] = [
 ];
 export const defaultTerminals: Terminal[] = [{ id: "t2", name: "Terminal 2" }, { id: "t1", name: "Terminal 1" }];
 export const defaultBuildings: Building[] = [
-  { id: "t2-main", terminalId: "t2", name: "Terminal 2", code: "T2-MAIN", floors: ["Floor 1", "Floor 2"] },
+  { id: "t2-main", terminalId: "t2", name: "Terminal 2", code: "T2-MAIN", floors: catalog.map(l=>l.floor) },
   { id: "t1-main", terminalId: "t1", name: "Terminal 1", code: "T1-MAIN", floors: [] },
 ];
-export const seededLocations: PlanLocation[] = [{ building: "Terminal 2", floor: "Floor 1" }, { building: "Terminal 2", floor: "Floor 2" }];
+export const seededLocations: PlanLocation[] = catalog.map(({building,floor})=>({building,floor}));
 
 export function registeredLocations(buildings: readonly Building[]): PlanLocation[] {
-  return buildings.flatMap(building => building.floors.map(floor => ({ building: building.name, floor })));
+  return [...new Map([...catalog.map(({building,floor})=>({building,floor})),...buildings.flatMap(building => building.floors.map(floor => ({ building: building.name, floor })))].map(l=>[l.building+":"+l.floor,l])).values()];
 }
 
 export function terminalName(building: string, buildings: readonly Building[], terminals: readonly Terminal[]) {

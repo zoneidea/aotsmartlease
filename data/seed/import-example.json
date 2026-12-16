@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "demo": true,
+  "notes": "Sample values only. Preview against the current browser workspace before confirming. Existing keys require explicit update mode.",
+  "datasets": {
+    "Tenants_Contracts": {
+      "label": "Tenants & Contracts",
+      "key": "Contract_No",
+      "fields": [
+        {
+          "name": "Contract_No",
+          "type": "text",
+          "required": true,
+          "rule": "Unique contract number; update mode preserves signing identity",
+          "example": "IMPORT-DEMO-K5-2026"
+        },
+        {
+          "name": "Space_ID",
+          "type": "text",
+          "required": true,
+          "rule": "Existing active rentable Space ID",
+          "example": "K5"
+        },
+        {
+          "name": "Tenant_Company",
+          "type": "text",
+          "required": true,
+          "rule": "Legal company name",
+          "example": "Demo Retail Co., Ltd."
+        },
+        {
+          "name": "Shop_Name",
+          "type": "text",
+          "required": true,
+          "rule": "Storefront name",
+          "example": "Demo Store"
+        },
+        {
+          "name": "Contact_Phone",
+          "type": "text",
+          "required": true,
+          "rule": "Text, preserve leading zero",
+          "example": "02-535-1234"
+        },
+        {
+          "name": "Start_Date",
+          "type": "date",
+          "required": true,
+          "rule": "YYYY-MM-DD",
+          "example": "2026-12-01"
+        },
+        {
+          "name": "End_Date",
+          "type": "date",
+          "required": true,
+          "rule": "YYYY-MM-DD; after start",
+          "example": "2027-12-31"
+        },
+        {
+          "name": "Area_Sqm",
+          "type": "number",
+          "required": true,
+          "rule": "Signing area > 0; does not resize plan",
+          "example": "40"
+        },
+        {
+          "name": "Rental_Rate_Per_Sqm",
+          "type": "number",
+          "required": true,
+          "rule": "THB / sqm / month, >= 0",
+          "example": "500"
+        },
+        {
+          "name": "Min_Guarantee_Per_Sqm",
+          "type": "number",
+          "required": false,
+          "rule": "THB / sqm / month, >= 0",
+          "example": "1000"
+        },
+        {
+          "name": "Contract_Status",
+          "type": "text",
+          "required": true,
+          "rule": "Active | Expiring | Pending | Expired",
+          "example": "Active"
+        },
+        {
+          "name": "Opening_Status",
+          "type": "text",
+          "required": false,
+          "rule": "open | not-open",
+          "example": "not-open"
+        },
+        {
+          "name": "Remark",
+          "type": "text",
+          "required": false,
+          "rule": "Optional note",
+          "example": "DEMO import sample"
+        },
+        {
+          "name": "PTAX_Monthly_THB",
+          "type": "number",
+          "required": false,
+          "rule": "Signed monthly charge; blank=unknown, 0=zero",
+          "example": "500"
+        },
+        {
+          "name": "TSC_Monthly_THB",
+          "type": "number",
+          "required": false,
+          "rule": "Signed monthly charge; blank=unknown, 0=zero",
+          "example": "500"
+        },
+        {
+          "name": "Rev_Share_Pct",
+          "type": "number",
+          "required": false,
+          "rule": "0–100; use reported gross sales",
+          "example": "10"
+        },
+        {
+          "name": "Concession_Rule",
+          "type": "text",
+          "required": false,
+          "rule": "fixed-only | max-share-minimum | share-only | minimum-only",
+          "example": "max-share-minimum"
+        }
+      ]
+    },
+    "Monthly_Revenue": {
+      "label": "Monthly Revenue",
+      "key": "Space_ID + Period",
+      "fields": [
+        {
+          "name": "Space_ID",
+          "type": "text",
+          "required": true,
+          "rule": "Existing Space ID, including reserved historical identity",
+          "example": "R04"
+        },
+        {
+          "name": "Period",
+          "type": "period",
+          "required": true,
+          "rule": "YYYY-MM",
+          "example": "2026-12"
+        },
+        {
+          "name": "Amount_THB",
+          "type": "number",
+          "required": true,
+          "rule": "Reported billed revenue >= 0",
+          "example": "90000"
+        },
+        {
+          "name": "Paid_THB",
+          "type": "number",
+          "required": false,
+          "rule": "Reported receipts >= 0",
+          "example": "85000"
+        },
+        {
+          "name": "Gross_Sales_THB",
+          "type": "number",
+          "required": false,
+          "rule": "Reported sales >= 0",
+          "example": "400000"
+        },
+        {
+          "name": "Contract_No",
+          "type": "text",
+          "required": false,
+          "rule": "Existing related contract covering this period",
+          "example": "DMK-2026-001"
+        },
+        {
+          "name": "Currency",
+          "type": "text",
+          "required": true,
+          "rule": "THB",
+          "example": "THB"
+        },
+        {
+          "name": "Source_Reference",
+          "type": "text",
+          "required": false,
+          "rule": "Invoice / external reference",
+          "example": "DEMO-INV-001"
+        },
+        {
+          "name": "Remark",
+          "type": "text",
+          "required": false,
+          "rule": "Optional note",
+          "example": "DEMO import sample"
+        }
+      ]
+    },
+    "Utility_Meters": {
+      "label": "Utility Meters",
+      "key": "Space_ID + Meter_ID + Reading_Date",
+      "fields": [
+        {
+          "name": "Space_ID",
+          "type": "text",
+          "required": true,
+          "rule": "Existing Space ID",
+          "example": "R04"
+        },
+        {
+          "name": "Meter_ID",
+          "type": "text",
+          "required": true,
+          "rule": "Meter remains assigned to one space and utility type",
+          "example": "IMPORT-EL-R04"
+        },
+        {
+          "name": "Utility_Type",
+          "type": "text",
+          "required": true,
+          "rule": "power | water | cooling | exhaust",
+          "example": "power"
+        },
+        {
+          "name": "Reading_Date",
+          "type": "date",
+          "required": true,
+          "rule": "YYYY-MM-DD",
+          "example": "2026-12-01"
+        },
+        {
+          "name": "Reading",
+          "type": "number",
+          "required": true,
+          "rule": ">= 0; power / water cumulative",
+          "example": "1250"
+        },
+        {
+          "name": "Unit",
+          "type": "text",
+          "required": true,
+          "rule": "power=kWh, water=m3, cooling=RT, exhaust=m3/h",
+          "example": "kWh"
+        },
+        {
+          "name": "Status",
+          "type": "text",
+          "required": true,
+          "rule": "Normal | Active | Available | Offline",
+          "example": "Normal"
+        }
+      ]
+    }
+  },
+  "sheets": [
+    {
+      "name": "Tenants_Contracts",
+      "headers": [
+        "Contract_No",
+        "Space_ID",
+        "Tenant_Company",
+        "Shop_Name",
+        "Contact_Phone",
+        "Start_Date",
+        "End_Date",
+        "Area_Sqm",
+        "Rental_Rate_Per_Sqm",
+        "Min_Guarantee_Per_Sqm",
+        "Contract_Status",
+        "Opening_Status",
+        "Remark",
+        "PTAX_Monthly_THB",
+        "TSC_Monthly_THB",
+        "Rev_Share_Pct",
+        "Concession_Rule"
+      ],
+      "rows": [
+        [
+          "IMPORT-DEMO-K5-2026",
+          "K5",
+          "Demo Retail Co., Ltd.",
+          "Demo Store",
+          "02-535-1234",
+          "2026-12-01",
+          "2027-12-31",
+          40,
+          500,
+          1000,
+          "Active",
+          "not-open",
+          "DEMO import sample",
+          500,
+          500,
+          10,
+          "max-share-minimum"
+        ]
+      ]
+    },
+    {
+      "name": "Monthly_Revenue",
+      "headers": [
+        "Space_ID",
+        "Period",
+        "Amount_THB",
+        "Paid_THB",
+        "Gross_Sales_THB",
+        "Contract_No",
+        "Currency",
+        "Source_Reference",
+        "Remark"
+      ],
+      "rows": [
+        [
+          "R04",
+          "2026-12",
+          90000,
+          85000,
+          400000,
+          "DMK-2026-001",
+          "THB",
+          "DEMO-INV-001",
+          "DEMO import sample"
+        ]
+      ]
+    },
+    {
+      "name": "Utility_Meters",
+      "headers": [
+        "Space_ID",
+        "Meter_ID",
+        "Utility_Type",
+        "Reading_Date",
+        "Reading",
+        "Unit",
+        "Status"
+      ],
+      "rows": [
+        [
+          "R04",
+          "IMPORT-EL-R04",
+          "power",
+          "2026-12-01",
+          1250,
+          "kWh",
+          "Normal"
+        ]
+      ]
+    }
+  ]
+}

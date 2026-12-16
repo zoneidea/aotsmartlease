@@ -1,0 +1,82 @@
+/* Shared command sizes; imported after feature styles so all pages use one contract. */
+:root {
+  --workspace-action:#03a9f4;
+  --workspace-blue:#03a9f4;
+  --control-command-height:36px;
+  --control-primary-height:var(--control-command-height);
+  --control-secondary-height:var(--control-command-height);
+  --control-compact-height:28px;
+  --control-radius:6px;
+  --control-font-size:12px;
+}
+.app :is(.demo-primary,.button.primary,.primary-button,.header-save,.header-publish,.save-wide) {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; box-sizing:border-box; flex-shrink:0;
+  height:var(--control-primary-height)!important; min-height:var(--control-primary-height)!important;
+  padding:0 10px!important; border:1px solid #03a9f4!important; border-radius:var(--control-radius);
+  background:#03a9f4!important; color:#fff!important; font-size:var(--control-font-size)!important; font-weight:700; line-height:1.2; text-decoration:none;
+}
+.app :is(.demo-primary,.button.primary,.primary-button,.header-save,.header-publish,.save-wide):hover:not(:disabled) { background:#0297dc!important; border-color:#0297dc!important; }
+.app :is(.demo-secondary,.button:not(.primary),.light-button,.outline-wide) {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; box-sizing:border-box; flex-shrink:0;
+  height:var(--control-secondary-height)!important; min-height:var(--control-secondary-height)!important;
+  padding:0 10px!important; border:1px solid #b6e5fc!important; border-radius:var(--control-radius);
+  background:#f5fbff!important; color:#0089c9!important; font-size:var(--control-font-size)!important; font-weight:600; line-height:1.2; text-decoration:none;
+}
+.app :is(.demo-secondary,.button:not(.primary),.light-button,.outline-wide):hover:not(:disabled) { background:#e1f5fe!important; }
+.app :is(.icon-button:not(.header-save):not(.header-publish),.master-icon,.demo-icon-only,.floor-map-zoom button,.floating-tools button) {
+  min-height:var(--control-compact-height)!important; height:var(--control-compact-height)!important;
+  min-width:var(--control-compact-height); padding:0 6px!important; border-radius:var(--control-radius); font-size:11px!important;
+}
+.app :is(.master-role-tabs,.email-format-tabs,.lease-record-tabs,.report-jumps,.tenant-pagination,.lease-pdf-controls,.tenant-logo-controls,.master-user-actions,.email-token-list,.master-users-table) :is(.demo-primary,.demo-secondary) {
+  height:var(--control-compact-height)!important; min-height:var(--control-compact-height)!important; padding:0 8px!important; font-size:11px!important;
+}
+.app :is(.floor-inspector-actions,.floor-detail-actions,.tenant-inspector-actions,.demo-modal-actions) :is(.demo-primary,.demo-secondary) {
+  height:var(--control-primary-height)!important; min-height:var(--control-primary-height)!important;
+}
+.app .header-actions .icon-button:has(span):not(.header-save):not(.header-publish) {
+  height:var(--control-command-height)!important; min-height:var(--control-command-height)!important;
+  padding:0 10px!important; font-size:var(--control-font-size)!important; box-sizing:border-box;
+}
+.app .properties-actions { flex-wrap:wrap; align-items:center; }
+.app .left-panel .edit-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
+.app .left-panel .edit-grid .icon-button {
+  height:60px!important; min-height:60px!important; padding:6px 1px!important;
+  box-sizing:border-box; flex-direction:column; gap:4px; font-size:10px!important; line-height:12px;
+}
+.app .left-panel .edit-grid .icon-button > svg { width:18px; height:18px; flex-shrink:0; }
+.app .left-panel .edit-grid .icon-button > span { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:center; }
+.app :is(.demo-primary,.demo-secondary,.button,.primary-button,.header-save,.header-publish,.save-wide,.light-button,.outline-wide) > svg,
+.app .header-actions .icon-button:has(span) > svg { width:16px; height:16px; flex-shrink:0; }
+.app :is(.tool-tile.active,.icon-button.active,.segmented button.selected,.floating-tools button[aria-pressed=true]) { background:#03a9f4!important; color:#fff!important; border-color:#03a9f4; }
+.app :is(button,a,input,select,textarea):focus-visible { outline:2px solid #007dad; outline-offset:2px; }
+/* Native accent-color may choose a dark tick on bright cyan. Keep the mark white. */
+.app input[type=checkbox] {
+  appearance:none; -webkit-appearance:none; display:inline-block; flex-shrink:0;
+  width:15px; height:15px; min-width:15px; min-height:15px; padding:0;
+  border:1px solid #9fb7c8; border-radius:3px; background:#fff;
+  background-position:center; background-repeat:no-repeat; background-size:12px 12px;
+  vertical-align:middle; cursor:pointer;
+}
+.app input[type=checkbox]:checked {
+  border-color:#03a9f4; background-color:#03a9f4;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.app input[type=checkbox]:indeterminate {
+  border-color:#03a9f4; background-color:#03a9f4;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%23fff' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.app input[type=checkbox]:disabled { opacity:.5; cursor:not-allowed; }
+@media(forced-colors:active) {
+  .app input[type=checkbox], .app input[type=checkbox]:checked, .app input[type=checkbox]:indeterminate { appearance:auto; -webkit-appearance:auto; background:revert; border:revert; accent-color:auto; }
+}
+.app .light-button.danger-text, .app .icon-button.danger-text, .app .demo-secondary.tenant-remove { color:#d63143!important; }
+.app .demo-secondary.tenant-remove { background:#fff8f8!important; border:1px solid #f3bac2!important; }
+.app .demo-secondary.tenant-remove:hover:not(:disabled) { background:#ffedef!important; border-color:#e7a0aa!important; }
+.app .floor-tabs [role=tab][aria-selected=true] { background:#03a9f4; color:#fff; }
+.app .module-link.module-active { color:#0089c9; }
+.lease-modal-heading { background:#03a9f4; }
+@media(max-width:480px) {
+  .app :is(.demo-primary,.demo-secondary,.primary-button,.header-save,.header-publish,.save-wide,.light-button,.outline-wide) { max-width:100%; }
+}
+
+.app .demo-text-link { min-height:var(--control-compact-height); display:inline-flex; align-items:center; }

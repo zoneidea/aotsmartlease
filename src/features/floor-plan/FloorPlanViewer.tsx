@@ -10,6 +10,7 @@ import FloorPlanMap from "./FloorPlanMap";
 import SpaceInspector from "./SpaceInspector";
 import { daysUntilExpiry, displayedStatus, spaceStatuses } from "./spaceData";
 import { locationId, readPlanLocation, type PlanLocation } from "@/lib/floorPlanApi";
+import { leaseOperational } from "@/lib/leaseLifecycle";
 import { currentTenantsBySpace, spaceCodeKey } from "@/lib/commercialDemo";
 import { contractHistory, floorContracts } from "@/lib/spaceContracts";
 import { knownSpaces, spaceHistory, traceSpace } from "@/lib/spaceLineage";
@@ -22,9 +23,9 @@ export default function FloorPlanViewer() {
   const [locationPreference, setLocationPreference] = useState<PlanLocation | null>(null);
   const building = locationPreference?.building ?? "Terminal 2";
   const floor = locationPreference?.floor ?? "Floor 1";
-  const { document: plan, tenants, ready, reload } = useCommercialDemo(building, floor);
+  const { document: plan, tenants, ready, reload } = useCommercialDemo(building, floor,"published");
   const { admin, savedLocations } = useAdminMaster();
-  const mock = useFloorPlanMock(locationId(building), locationId(floor));
+  const mock = useFloorPlanMock(locationId(building), locationId(floor),Boolean(plan.meta.locationId&&plan.blocks.some(b=>b.id.startsWith(plan.meta.locationId!))),plan);
   const [pane, setPane] = useState<typeof panes[number]>("Map");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -32,6 +33,7 @@ export default function FloorPlanViewer() {
   const [zone, setZone] = useState<Zoning | null>(null);
   const [expiry, setExpiry] = useState<number | null>(null);
   const tenantsByCode = useMemo(() => currentTenantsBySpace(tenants), [tenants]);
+  const inheritedTenants=useMemo(()=>{const map=new Map<string,typeof tenants[number]>();for(const tenant of [...tenants].sort((a,b)=>Number(leaseOperational(b))-Number(leaseOperational(a)))){for(const code of tenant.spaceCodes??[tenant.spaceCode])for(const block of traceSpace(plan,code).currentSpaces){if(!map.has(block.id))map.set(block.id,tenant);}}return map;},[plan,tenants]);
   const contracts = useMemo(() => floorContracts(plan, tenants, mock), [plan, tenants, mock]);
   const aliases = useMemo(() => {
     const values = new Map<string, string[]>();
@@ -69,7 +71,8 @@ export default function FloorPlanViewer() {
   const selectedExpiry = alerts.some(rule => rule.days === expiry) ? expiry : null;
   const lastAlert = alerts.at(-1);
   const spaces = (hasPlan ? plan.blocks : []).filter(block => block.visible).map(block => {
-    const tenant = tenantsByCode.get(spaceCodeKey(block.spaceCode));
+    const direct = tenantsByCode.get(spaceCodeKey(block.spaceCode)), inherited = inheritedTenants.get(block.id);
+    const tenant = inherited && leaseOperational(inherited) ? inherited : direct ?? inherited;
     return { block, tenant, status: displayedStatus(block, tenant), days: ready ? daysUntilExpiry(tenant) : null };
   });
   const matches = spaces.filter(space =>
@@ -89,7 +92,8 @@ export default function FloorPlanViewer() {
   };
 
   return <main className="app floor-workspace floor-viewer">
-    <AppChrome active="viewer" building={terminalName(building, admin.buildings, admin.terminals)}/>
+    <AppChrome active="viewer" location={plan.meta} building={terminalName(building, admin.buildings, admin.terminals)}/>
+    {ready&&plan.meta.readSource!=="published"&&<p className="demo-banner" role="status">{plan.meta.readSource==="unpublished"?"No effective published revision for this location.":"DEMO legacy draft preview - no published revision exists. Publish from the Editor to establish a stable Viewer version."}</p>}
     <header className="floor-page-bar">
       <div className="floor-page-title">
         <span className="floor-page-icon"><MapIcon size={19}/></span><h1>Floor Plan Viewer</h1>

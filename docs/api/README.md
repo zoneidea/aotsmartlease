@@ -8,8 +8,10 @@ The Next.js route handlers under `/api/mock` serve fixtures or calculate respons
 
 | Method | Endpoint | Behavior |
 | --- | --- | --- |
-| GET | /api/mock/floor-plans/{buildingId}/{floorId} | Returns the demo floor plan for a supported building and floor. Terminal 2 Floor 2 is an empty editable plan. |
-| GET | /api/mock/floor-plan/spaces?buildingId=terminal-2&floorId=floor-1 | Returns fixture-backed storefront insights. Floor 2 returns the shared photo catalog and an empty spaces array. |
+| GET | /api/mock/locations | Stable catalog and area/level DEMO assumptions |
+| POST | /api/mock/plans/commands | Save/validate/compare/version/publish/history/detail/restore/published snapshot commands |
+| GET | /api/mock/floor-plans/{buildingId}/{floorId} | Returns the demo floor plan for a supported building and floor. Terminal 2 Floor 2 defaults to the supplied reference (sample=blank selects an empty plan). |
+| GET | /api/mock/floor-plan/spaces?buildingId=terminal-2&floorId=floor-1 | Returns fixture-backed storefront insights. Floor 2 returns its reference spaces and the shared photo catalog (sample=blank selects empty spaces). |
 | POST | /api/mock/space-operations/merge | Simulates an edge-adjacent merge and returns the resulting document and event. |
 | POST | /api/mock/space-operations/split | Simulates a custom split or restores the previous merge's source footprints. |
 | GET, POST | /api/mock/space-operations/space-history | Resolves a space code to its status, current descendants, and events. |
@@ -55,3 +57,36 @@ When changing an API or its persisted data, update the endpoint contract, the ma
 3. Move image and document bytes to private object storage and keep object keys in PostgreSQL.
 4. Replace mock clients one domain at a time. Keep the local adapter available for demo mode.
 5. Run contract tests against both mock and production implementations.
+
+## Editor upgrade
+
+All catalog scope fixtures are supported; GET /api/mock/locations and POST /api/mock/plans/commands are added. Floor 2 now defaults to its supplied reference; sample=blank requests an empty plan. See [reference fixtures and data relationships](../REFERENCE_PLANS.md). See [Editor contracts](editor-workflow.md) for revisions, command errors, idempotency and the explicit browser/real-backend boundary.
+
+## Executive Dashboard
+
+GET/POST /api/mock/commercial/dashboard adds a stateless projection of the existing commercial workspace with validated filters. [Endpoint, fields and examples](dashboard.md).
+
+
+## Data Import and operational workspace
+
+GET `/api/mock/imports/schemas`, GET `/api/mock/imports/template`, POST `/api/mock/imports/parse`, POST `/api/mock/imports/preview`, POST `/api/mock/imports/commit`. [Request, validation, idempotency and errors](data-import.md). Commercial workspace accepts optional operationalData; Reports exposes financialHistory/importedRevenue and Dashboard shares confirmed imports. POST `/api/mock/floor-plan/spaces` projects imported revenue and meter history over provided plan/lineage.
+
+
+## Report catalog / export
+
+GET/POST `/api/mock/commercial/analytics` and POST `/api/mock/reports/export` provide 11 shared-source projections and real XLSX exports. Original `/commercial/reports` remains available. [Filters, financial fields, response and source semantics](reports.md). Optional Tenant financial fields are shared by Tenant save, import, Viewer and Dashboard.
+
+
+## Tenant workflows
+
+POST `/api/mock/leases/directory`, `/commands`, `/history`, `/demo-pdf` and `/pdf-metadata`. [Complete contracts](leases.md). Existing commercial directory stays unpaged for compatibility; new directory pages contain 20 records. Contact/deposit/alert/document/renewal metadata and shared date-aware projections are described there.
+
+
+## Admin configuration and effective access
+
+GET `/api/mock/admin/config`, POST `/api/mock/admin/commands`, `/access`, `/email-preview`, `/email-test`. [DTOs, validation and simulated delivery boundary](admin.md). Browser saves call the command API before config+audit persistence. Report and dataset IDs are shared with their existing catalogs.
+
+
+## Resource read scope
+
+Admin and commercial resource screens no longer bootstrap through a default Floor 1 geometry request. See [location endpoint usage](floor-plan-by-location.md) and [commercial workspace loading](commercial-workspace.md). Endpoint shapes and mock JSON schemas are unchanged.

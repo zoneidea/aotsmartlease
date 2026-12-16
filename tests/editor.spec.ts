@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { blankFloorDocument, seedBlock, seedDocument } from "../src/lib/seed";
 import { fitView } from "../src/lib/planView";
 import { readFile } from "node:fs/promises";
+test.beforeEach(async({page})=>{page.on("dialog",dialog=>dialog.accept());});
 test("loads the 2D editor, hides the isometric button, and persists edits",async({page})=>{
  page.on("pageerror",error=>console.error("BROWSER PAGE ERROR:",error.stack));
  await page.goto("/");await expect(page.getByText("Floor Plan Editor").first()).toBeVisible();
@@ -18,6 +19,7 @@ test("draws a rectangle, duplicates and deletes it",async({page})=>{
  await page.goto("/");await page.getByRole("button",{name:"Rectangle",exact:true}).click();const canvas=page.getByTestId("canvas-shell");const box=await canvas.boundingBox();if(!box)throw Error("Canvas unavailable");await page.mouse.move(box.x+65,box.y+70);await page.mouse.down();await page.mouse.move(box.x+175,box.y+140);await page.mouse.up();await expect(page.getByText("N01",{exact:true}).first()).toBeVisible();await page.locator(".right-panel").getByRole("button",{name:"Duplicate"}).click();await expect(page.getByText("N01-1",{exact:true}).first()).toBeVisible();await page.locator(".right-panel").getByRole("button",{name:"Delete"}).click();await page.getByRole("button",{name:"Reset demo data"}).click();
 });
 test("switches between the seeded first floor and an independent blank second floor", async ({ page }) => {
+  await page.addInitScript(doc=>{const key="dmk-floorplan-document-v1:terminal-2:floor-2";if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(doc));},blankFloorDocument("Terminal 2","Floor 2"));
   const legacy = seedDocument();
   legacy.blocks.find(block => block.id === "k5")!.name = "Legacy Floor 1 kiosk";
   await page.addInitScript(doc => {
@@ -60,6 +62,7 @@ test("switches between the seeded first floor and an independent blank second fl
 });
 
 test("rejects reused space IDs and skips IDs already used on another floor", async ({ page }) => {
+  await page.addInitScript(doc=>{const key="dmk-floorplan-document-v1:terminal-2:floor-2";if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(doc));},blankFloorDocument("Terminal 2","Floor 2"));
   const floorOne = seedDocument();
   for (const code of ["n01", "N02-1", "N02-3"]) {
     floorOne.blocks.push(seedBlock(code, "Reserved", "Retail", "Vacant", "rectangle", 100, 100, 60, 60, "#9fe2b9"));
@@ -286,7 +289,9 @@ test("keeps an irregular PNG transparent after saving and importing", async ({ p
   await expect.poll(samplePlan).toEqual(expectedPixels);
 });
 test("keeps grid spacing fixed while zooming and saves a hand-drawn outline", async ({ page }) => {
+  await page.addInitScript(doc=>{const key="dmk-floorplan-document-v1:terminal-2:floor-2";if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(doc));},blankFloorDocument("Terminal 2","Floor 2"));
   await page.goto("/");
+  await page.getByRole("combobox",{name:"Floor",exact:true}).selectOption("Floor 2");
   const scale = page.getByLabel("Scale", { exact: true });
   const canvas = page.getByTestId("canvas-shell");
   await expect(scale).toHaveValue("100");
@@ -336,14 +341,14 @@ test("keeps grid spacing fixed while zooming and saves a hand-drawn outline", as
 });
 test("undo and redo retain edited geometry after save",async({page})=>{
  await page.goto("/");
- const width=page.getByRole("spinbutton",{name:"Width px",exact:true});
+ const width=page.getByRole("spinbutton",{name:"Width m",exact:true});
  const originalWidth=await width.inputValue();
- await width.fill("126");await width.blur();await expect(width).toHaveValue("126");
+ await width.fill("12.6");await width.blur();await expect(width).toHaveValue("12.6");
  await page.getByRole("button",{name:"Undo"}).first().click();await expect(width).toHaveValue(originalWidth);
- await page.getByRole("button",{name:"Redo"}).first().click();await expect(width).toHaveValue("126");
+ await page.getByRole("button",{name:"Redo"}).first().click();await expect(width).toHaveValue("12.6");
  await page.getByRole("button",{name:"Save",exact:true}).last().click();
  await expect(page.getByRole("status")).toContainText("Saved locally");
- await page.reload();await expect(page.getByRole("spinbutton",{name:"Width px",exact:true})).toHaveValue("126");
+ await page.reload();await expect(page.getByRole("spinbutton",{name:"Width m",exact:true})).toHaveValue("12.6");
  await page.getByRole("button",{name:"Reset demo data"}).click();
 });
 test("creates and edits a curved block with Bezier points",async({page})=>{
@@ -365,7 +370,7 @@ test("renders the first page of an uploaded PDF",async({page})=>{
 test("edit tools rotate, resize, duplicate, and delete the selection",async({page})=>{
  await page.goto("/");const tools=page.locator(".left-panel");
  await tools.getByRole("button",{name:"Rotate"}).click();await expect(page.getByRole("spinbutton",{name:"Rotation °",exact:true})).toHaveValue("15");
- const width=page.getByRole("spinbutton",{name:"Width px",exact:true});const expectedWidth=Math.round(Number(await width.inputValue())*1.1);
+ const width=page.getByRole("spinbutton",{name:"Width m",exact:true});const expectedWidth=Math.round(Number(await width.inputValue())*10*1.1)/10;
  await tools.getByRole("button",{name:"Resize"}).click();await expect(width).toHaveValue(String(expectedWidth));
  await tools.getByRole("button",{name:"Duplicate"}).click();await expect(page.getByText("K5-1",{exact:true}).first()).toBeVisible();
  await tools.getByRole("button",{name:"Delete"}).click();await expect(page.getByText("14 spaces")).toBeVisible();
@@ -404,11 +409,11 @@ test("opens a previously saved layout in its original coordinate system",async({
  },layout);
  await page.goto("/");
  await expect(page.getByRole("combobox",{name:"Floor",exact:true})).toHaveValue("Floor 3");
- await expect(page.getByRole("spinbutton",{name:"Width px",exact:true})).toHaveValue("112");
+ await expect(page.getByRole("spinbutton",{name:"Width m",exact:true})).toHaveValue("11.2");
  await page.getByLabel("Space name").fill("Saved legacy kiosk");
  await page.getByRole("button",{name:"Save",exact:true}).last().click();
  await expect(page.getByRole("status")).toContainText("Saved locally");
  await page.reload();
  await expect(page.getByLabel("Space name")).toHaveValue("Saved legacy kiosk");
- await expect(page.getByRole("spinbutton",{name:"X position px",exact:true})).toHaveValue("125");
+ await expect(page.getByRole("spinbutton",{name:"X position m",exact:true})).toHaveValue("12.5");
 });

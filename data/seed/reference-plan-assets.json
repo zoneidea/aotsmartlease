@@ -1,0 +1,46 @@
+{
+  "demo": true,
+  "calibration": "unverified",
+  "images": [
+    {
+      "url": "/plans/terminal-2-floor-2.png",
+      "sha256": "c5ea7db723b261920159d3d1170a253fdbaa359ee81341814e1b92f923468acc",
+      "bytes": 725373
+    },
+    {
+      "url": "/plans/terminal-2-floor-3-reference.svg",
+      "sha256": "82ea24575f0ee6c4451a09bfa526febc987a5d17734ca1e771297bee759dc985",
+      "bytes": 1510978
+    },
+    {
+      "url": "/plans/terminal-2-floor-3-west.png",
+      "sha256": "cb0d9ccb33f942690e37e6160d9a822069ccd1443410419d106d0e4668f94977",
+      "bytes": 714914
+    },
+    {
+      "url": "/plans/terminal-2-floor-3-east.png",
+      "sha256": "90a20cc682dfea6a5314e006a9097f50313df40cfde99fe622fa2e13312b7e95",
+      "bytes": 417924
+    },
+    {
+      "url": "/plans/terminal-2-floor-4.png",
+      "sha256": "064fa30873612ef93840aac48f43d79db6bb8deed27b9c7b27ba4cee515fba7b",
+      "bytes": 823511
+    },
+    {
+      "url": "/plans/terminal-2-pier-3.png",
+      "sha256": "f30dbf16bca0839f71d4cdedefa02c42aea5f37a2fef6f05704b2cd7bddd8c17",
+      "bytes": 377363
+    },
+    {
+      "url": "/plans/terminal-2-pier-4.png",
+      "sha256": "183a7fe1d6542ba50fc3a80d5101c170884681c685fb5e04b5fc9951bc85d07c",
+      "bytes": 366099
+    },
+    {
+      "url": "/plans/terminal-2-pier-5.png",
+      "sha256": "b9f87925cb51cdeaab15e33f3d2e02e3e6583a73e7e2f2ee6c06add66a71ca45",
+      "bytes": 348470
+    }
+  ]
+}

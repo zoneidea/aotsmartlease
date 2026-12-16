@@ -17,6 +17,8 @@ The Editor and Viewer load the saved plan for the selected location, then try th
 
 Tenants and Reports use the commercial client adapter. It submits a browser workspace snapshot to a stateless mock, and applies validated tenant changes to local storage. Changing transport and persistence for the production API starts at this adapter. [Commercial mock routes](../api/commercial-workspace.md)
 
+`useCommercialDemo` is reserved for selected-floor/space screens. Resource pages use `useWorkspaceData` to read the complete local workspace without an implicit Floor 1 geometry fetch; Admin uses `useAdminMaster`, with readiness, retry and local read errors. Both retain workspace/storage/focus subscriptions. This is separation of read scope, not an HTTP response cache: local changes invalidate the next snapshot and published/draft selection remains in the resource adapter. In a real backend, the resource API must obtain its authorized authoritative records; the demo's posted local snapshots are not production authorization.
+
 ## Target in the supplied infrastructure diagram
 
 The diagram describes a split deployment.
@@ -74,3 +76,17 @@ The current floor plan can label facilities such as lifts and stairs. Those anno
 - CI checks, image scanning, migrations with rollback strategy, and staged deployment
 
 The supplied diagram is a target design. Its infrastructure, PostgreSQL schema, Redis, WAF, and Kubernetes resources are not provisioned by this repository.
+
+## Editor v2 integration
+
+Plan Domain validation/measurement, planCommands, planGateway and apiTransport separate rendering from command contracts. The repository owns browser revision history, writer serialization and publication projection; shared workspace events invalidate consumers. Published geometry drives Viewer/current reports; legacy unversioned locations explicitly preview drafts. Added SQL remains a target backend implementation. See [workflow limits](../EDITOR_WORKFLOW.md) and [API real-mode requirements](../api/editor-workflow.md).
+
+
+## Lease workflows
+
+Pure `leaseWorkflows` commands project validated create/update/renew transactions; `leaseClient` uses the shared Editor/Import lock, expected-record/workspace checks and a synchronous localStorage journal. PDF Blobs use a dedicated IndexedDB store; React screens render with existing PDF.js. See [TENANTS](../TENANTS.md) for cross-store/crash and mock trust limits. Real Express must own records/actors, enforce descendant interval locks, stage/scan private media, commit references/audit/outbox in PostgreSQL, and invalidate Redis read models after commit.
+
+
+## Admin access and notifications
+
+Admin UI now sends full expected configuration/workspace context to stateless `/api/mock/admin/*` contracts and commits through the existing local config/audit journal under the shared browser lock. Pure effective-access and expiry-email projections supply previews. These are configuration readiness models; Demo Admin still operates the workspace without a real identity/session. An authenticated Express adapter must enforce scopes on every endpoint, compare config revisions, transact audit/outbox writes, and use a worker/provider with server-only secrets for actual mail. [Details](../ADMIN_REFRESH.md).

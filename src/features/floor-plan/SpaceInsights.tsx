@@ -55,7 +55,7 @@ export function RevenuePanel({ revenue = [], tenant }: { revenue?: SpaceInsights
 export function UtilityPanel({ utility }: { utility?: SpaceInsights["utility"] }) {
   if (!utility?.systems.length) return <p className="floor-card-note">No utility records for this space.</p>;
   return <>
-    <section className="floor-inset">
+    {utility.widthM && utility.lengthM ? <section className="floor-inset">
       <h3>Systems Layout · {quantity.format(utility.widthM)} × {quantity.format(utility.lengthM)} m</h3>
       <div className="floor-system-diagram">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Example utility routes within the space">
@@ -65,11 +65,13 @@ export function UtilityPanel({ utility }: { utility?: SpaceInsights["utility"] }
         </svg>
         <ul>{utility.systems.map(system => <li key={system.reference}><i style={{ background: utilityTypes[system.kind].color }}/>{system.name}</li>)}</ul>
       </div>
-    </section>
+    </section> : <p className="floor-card-note">Imported meter readings · No surveyed utility layout available.</p>}
     <ul className="floor-system-list">{utility.systems.map(system => {
       const { icon: Icon, color } = utilityTypes[system.kind];
       return <li key={system.reference}><Icon size={17} style={{ color }} aria-hidden="true"/><div><strong>{system.name}</strong>
-        <small>{system.reference}{system.reading !== null && ` · ${quantity.format(system.reading)} ${system.unit ?? ""}`}</small></div>
+        <small>{system.reference}{system.reading !== null && ` · ${quantity.format(system.reading)} ${system.unit ?? ""}`}</small>
+        {system.readings && <small>{system.readings.at(-1)?.date} · {system.readings.length} imported readings{system.readings.length > 1 && ["power","water"].includes(system.kind) ? ` · Latest consumption: ${quantity.format(system.readings.at(-1)!.reading-system.readings.at(-2)!.reading)} ${system.unit}` : " · No calculated consumption"}</small>}
+        {system.readings && <details><summary>Reading history</summary>{system.readings.map(r=><small key={r.date}>{r.date}: {quantity.format(r.reading)} {system.unit}</small>)}</details>}</div>
         <span className="floor-system-status" data-system-status={system.status}>{system.status}</span>
       </li>;
     })}</ul>

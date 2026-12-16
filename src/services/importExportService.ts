@@ -1,12 +1,11 @@
 import type { DocumentData } from "@/types/editor";
 import { documentSchema } from "@/lib/validation";
-import seed from "../../data/seed/floorplan.json";
 export const importExportService={
  parse(text:string):DocumentData{return documentSchema.parse(JSON.parse(text));},
  async download(data:DocumentData){
   const snapshot=documentSchema.parse(data);
-  if(snapshot.background?.dataUrl===seed.background.dataUrl){
-   const response=await fetch(seed.background.dataUrl);
+  if(snapshot.background?.dataUrl.startsWith("/plans/")){
+   const response=await fetch(snapshot.background.dataUrl);
    if(!response.ok)throw Error("Could not load the plan image for export");
    const image=await response.blob();
    snapshot.background.dataUrl=await new Promise<string>((resolve,reject)=>{

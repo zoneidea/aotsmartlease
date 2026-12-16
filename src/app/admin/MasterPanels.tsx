@@ -1,19 +1,20 @@
 "use client";
 
+import { createBlockId } from "@/lib/seed";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { BellRing, Building2, Layers3, Lock, Plus, Save, Trash2 } from "lucide-react";
 import type { AdminData, adminUsage } from "@/lib/commercialDemo";
 import { defaultZones, type AlertRule } from "@/lib/adminMaster";
 import type { AuditChange } from "@/lib/demoAudit";
 
-export type Commit = (next: AdminData, change: Omit<AuditChange, "area">) => boolean;
+export type Commit = (next: AdminData, change: Omit<AuditChange, "area">) => Promise<boolean>;
 type Usage = ReturnType<typeof adminUsage> | null;
 const input = (fields: FormData, key: string) => String(fields.get(key) ?? "").trim();
 
-function submitForm(event: FormEvent<HTMLFormElement>, save: (fields: FormData) => boolean, clear = false) {
+async function submitForm(event: FormEvent<HTMLFormElement>, save: (fields: FormData) => boolean | Promise<boolean>, clear = false) {
   event.preventDefault();
   const form = event.currentTarget;
-  if (save(new FormData(form)) && clear) form.reset();
+  if (await save(new FormData(form)) && clear) form.reset();
 }
 
 export function PanelHeading({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
@@ -22,7 +23,7 @@ export function PanelHeading({ title, description, action }: { title: string; de
   </header>;
 }
 
-function Remove({ label, locked, title, onClick }: { label: string; locked?: boolean; title?: string; onClick: () => boolean }) {
+function Remove({ label, locked, title, onClick }: { label: string; locked?: boolean; title?: string; onClick: () => Promise<boolean> }) {
   const Icon = locked ? Lock : Trash2;
   return <button type="button" className="master-icon" aria-label={label} disabled={locked} title={title ?? label}
     onClick={() => { if (window.confirm(label + "?")) onClick(); }}><Icon size={15}/></button>;
@@ -75,6 +76,7 @@ function RuleFields({ rule }: { rule?: AlertRule }) {
     <label className="master-grow">Rule label<input name="label" required maxLength={80} defaultValue={rule?.label} placeholder="Urgent notice"/></label>
     <label>Alert color<input type="color" name="color" defaultValue={rule?.color ?? "#03a9f4"}/></label>
     <label>Channel<select name="channel" defaultValue={rule?.channel ?? "Viewer highlight"}>
+      {rule?.channel && !["Viewer highlight", "Email (demo)", "Weekly digest (demo)"].includes(rule.channel) && <option>{rule.channel}</option>}
       <option>Viewer highlight</option><option>Email (demo)</option><option>Weekly digest (demo)</option>
     </select></label>
   </>;
@@ -82,29 +84,32 @@ function RuleFields({ rule }: { rule?: AlertRule }) {
 
 export function AlertsPanel({ admin, commit }: { admin: AdminData; commit: Commit }) {
   const save = (fields: FormData, old?: AlertRule) => {
-    const rule = { id: old?.id ?? crypto.randomUUID(), label: input(fields, "label"), days: Number(input(fields, "days")),
+    const rule = { id: old?.id ?? createBlockId(), label: input(fields, "label"), days: Number(input(fields, "days")),
       color: input(fields, "color"), channel: input(fields, "channel"), enabled: old?.enabled ?? true };
     return commit({ ...admin, alerts: old ? admin.alerts.map(item => item.id === old.id ? rule : item) : [...admin.alerts, rule] },
       { action: old ? "Updated alert rule" : "Added alert rule", target: rule.label, detail: `≤ ${rule.days} days · ${rule.color} · ${rule.channel}` });
   };
   return <section className="demo-card master-panel master-alert-panel">
-    <PanelHeading title="Contract Expiry Alert Rules" description="Configure expiration thresholds and colors on the Floorplan Viewer."
+    <PanelHeading title="Contract Expiry Alert Rules" description="Configure shared Viewer highlights and expiry email tiers."
       action={<span className="master-count">Viewer sync</span>}/>
     <form className="master-form master-strip" aria-label="Add alert rule" onSubmit={event => submitForm(event, fields => save(fields), true)}>
       <RuleFields/><button className="demo-primary"><BellRing size={15}/>Add Rule</button>
     </form>
     <div className="master-stack">
-      {[...admin.alerts].sort((a, b) => a.days - b.days).map(rule => <article key={rule.id} className="master-tile">
-        <div className="master-alert-title"><i style={{ backgroundColor: rule.color }}/><strong>{rule.label}</strong>
-          <span className="master-count">≤ {rule.days} days</span></div>
-        <form className="master-form master-controls" aria-label={"Edit rule " + rule.label} onSubmit={event => submitForm(event, fields => save(fields, rule))}>
-          <RuleFields rule={rule}/>
-          <button className="demo-secondary"><Save size={14}/>Save</button>
+      {[...admin.alerts].sort((a, b) => a.days - b.days).map(rule => <article key={rule.id} className="master-tile master-alert-row">
+        <form aria-label={"Edit rule " + rule.label} onSubmit={event => submitForm(event, fields => save(fields, rule))}>
+          <div className="master-alert-inline">
+          <div className="master-alert-title"><i style={{ backgroundColor: rule.color }}/><div><strong>{rule.label} <span className="master-count">≤ {rule.days} days</span></strong><small>{rule.channel}</small></div></div>
+          <label><span className="sr-only">Alert color</span><input type="color" name="color" defaultValue={rule.color}/></label>
+          <label><span className="sr-only">Days before expiry</span><input type="number" name="days" min={1} max={365} required defaultValue={rule.days}/></label>
+          <button className="demo-secondary" aria-label={`Save rule ${rule.label}`}><Save size={14}/>Save</button>
           <button type="button" className="master-switch" aria-pressed={rule.enabled} onClick={() =>
             commit({ ...admin, alerts: admin.alerts.map(item => item.id === rule.id ? { ...item, enabled: !item.enabled } : item) },
               { action: rule.enabled ? "Disabled alert rule" : "Enabled alert rule", target: rule.label })}>{rule.enabled ? "On" : "Off"}</button>
-          <Remove label={"Delete alert " + rule.label} onClick={() => commit({ ...admin, alerts: admin.alerts.filter(item => item.id !== rule.id) },
+          <Remove label={"Delete alert " + rule.label} onClick={() => commit({ ...admin, alerts: admin.alerts.filter(item => item.id !== rule.id), emailSettings: { ...admin.emailSettings, ruleIds: admin.emailSettings.ruleIds.filter(id => id !== rule.id), enabled: admin.emailSettings.enabled && admin.emailSettings.ruleIds.some(id => id !== rule.id && admin.alerts.some(r => r.id === id && r.enabled)) } },
             { action: "Deleted alert rule", target: rule.label })}/>
+          </div>
+          <details className="master-alert-more"><summary>Edit label & channel</summary><div className="master-form"><label className="master-grow">Rule label<input name="label" defaultValue={rule.label} required maxLength={80}/></label><label>Channel<select name="channel" defaultValue={rule.channel}>{!["Viewer highlight", "Email (demo)", "Weekly digest (demo)"].includes(rule.channel) && <option>{rule.channel}</option>}<option>Viewer highlight</option><option>Email (demo)</option><option>Weekly digest (demo)</option></select></label></div></details>
         </form>
       </article>)}
       {!admin.alerts.length && <p className="demo-empty">No alert rules configured.</p>}
@@ -164,7 +169,7 @@ export function RegistryPanel({ admin, usage, commit }: { admin: AdminData; usag
                   <div><strong>{building.name}</strong><small>{building.code} · {building.floors.length} floors</small></div>
                   <form className="master-form master-controls" onSubmit={event => submitForm(event, fields => {
                     const floor = input(fields, "floor");
-                    if (!floor) return false;
+                    if (!floor) return Promise.resolve(false);
                     return commit({ ...admin, buildings: admin.buildings.map(other => other.id === building.id ? { ...building, floors: [...building.floors, floor] } : other) },
                       { action: "Added floor", target: building.name + " / " + floor });
                   }, true)}>

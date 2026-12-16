@@ -5,13 +5,16 @@ test("assigns a custom role and persists module permissions", async ({ page }) =
   await page.getByRole("button", { name: "New Role Group" }).click();
   await page.locator('[name="roleName"]').fill("Lease Auditor");
   await page.getByRole("button", { name: "Add Role Group" }).click();
+  await expect(page.getByRole("button", { name: "Lease Auditor", exact: true })).toBeVisible();
   const permission = page.getByRole("checkbox", { name: "Tenants & Lease Contracts · View", exact: true });
   await permission.check();
   await page.getByRole("button", { name: "Save Role Changes" }).click();
+  await page.getByRole("button", { name: /Users & Access Scope/ }).click();
   await page.getByLabel("Role for Commercial Viewer").selectOption({ label: "Lease Auditor" });
   await page.reload();
   await page.getByRole("button", { name: "Lease Auditor", exact: true }).click();
   await expect(permission).toBeChecked();
+  await page.getByRole("button", { name: /Users & Access Scope/ }).click();
   await expect(page.getByLabel("Role for Commercial Viewer").locator("option:checked")).toHaveText("Lease Auditor");
 });
 
@@ -39,7 +42,7 @@ test("copies zone fill and border into Editor and protects used zones", async ({
 
 test("uses enabled expiry rules and registered floors in Viewer", async ({ page }) => {
   await page.goto("/admin");
-  await page.getByRole("button", { name: /Alert & Expiry Colors/ }).click();
+  await page.getByRole("button", { name: /Alerts & Email Notify/ }).click();
   const form = page.getByRole("form", { name: "Add alert rule" });
   await form.getByLabel("Rule label").fill("Test expiry");
   await form.getByLabel("Days before expiry").fill("45");

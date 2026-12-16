@@ -22,8 +22,9 @@ function SpaceTile({ block, tenant, zone, alerts, selected, minimumDepth, onSele
   const days = daysUntilExpiry(tenant);
   const expiryColor = days === null || days < 0 ? null : alerts.find(rule => days <= rule.days)?.color;
   const { footprint, lift, walls } = planExtrusion(block, minimumDepth);
+  const displayCode = block.drawingCode ?? block.spaceCode;
   const marker = Math.min(g.width, g.height) * 0.14;
-  const fontSize = Math.min(g.height * 0.52, g.width / Math.max(3, block.spaceCode.length * 0.67));
+  const fontSize = Math.min(g.height * 0.52, g.width / Math.max(3, displayCode.length * 0.67));
   return <g className="floor-map-tile" data-selected={selected} role="button" tabIndex={0} aria-label={label} aria-pressed={selected}
     transform={`translate(${g.x} ${g.y}) rotate(${g.rotation})`} onClick={onSelect}
     onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(); } }}>
@@ -33,7 +34,7 @@ function SpaceTile({ block, tenant, zone, alerts, selected, minimumDepth, onSele
     <g transform={`translate(${lift.x} ${lift.y})`}>
       <path className="floor-map-face" d={footprint} fill={hexShade(fill, 4)} stroke={selected ? "#057bc3" : "#fbfffd"} strokeWidth={selected ? 2.1 : 1} strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
       {expiryColor && <circle pointerEvents="none" cx={g.width - marker * 1.5} cy={marker * 1.5} r={marker * 0.82} fill={expiryColor} stroke="#fff" strokeWidth="1" vectorEffect="non-scaling-stroke"/>}
-      {block.labelVisible && <text className="floor-map-text" textAnchor="middle" dominantBaseline="central" x={g.width / 2} y={g.height / 2} fontSize={fontSize}>{block.spaceCode}</text>}
+      {block.labelVisible && <text className="floor-map-text" textAnchor="middle" dominantBaseline="central" x={g.width / 2} y={g.height / 2} fontSize={fontSize}>{displayCode}</text>}
     </g>
   </g>;
 }
@@ -52,10 +53,14 @@ export default function FloorPlanMap({ plan, blocks, tenants, zones, alerts, sel
   const bg = plan.background;
   const placement = bg && backgroundPlacement(bg, world);
   const gridSize = world.width / 75;
-  // SVG paints later elements on top. Compare the floor footprints, which stay fixed as roofs rise.
+  // Paint back to front using the fixed base, so a lower roof covers the space above it.
+  // On a shared baseline, paint right to left to retain the left-over-right stacking.
   const drawOrder = useMemo(() => blocks
-    .map(block => ({ block, left: spaceExtent(block).x }))
-    .sort((a, b) => b.left - a.left), [blocks]);
+    .map(block => {
+      const base = spaceExtent(block);
+      return { block, left: base.x, bottom: base.y + base.height };
+    })
+    .sort((a, b) => a.bottom - b.bottom || b.left - a.left), [blocks]);
   const locateSpace = (id: string) => {
     const block = blocks.find(item => item.id === id);
     if (!block) return;

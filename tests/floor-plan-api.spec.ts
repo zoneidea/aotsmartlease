@@ -1,13 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-test("serves an empty Terminal 2 Floor 2 plan", async ({ request }) => {
+test("serves the supplied Terminal 2 Floor 2 reference and an explicit blank variant", async ({ request }) => {
   const response = await request.get("/api/mock/floor-plans/terminal-2/floor-2");
   expect(response.status()).toBe(200);
   const plan = await response.json();
   expect(plan.meta).toMatchObject({ building: "Terminal 2", floor: "Floor 2" });
-  expect(plan.canvas).toEqual({ width: 1040, height: 650 });
-  expect(plan.background).toBeNull();
-  expect(plan.blocks).toEqual([]);
+  expect(plan.canvas).toEqual({ width: 3157, height: 1322 });
+  expect(plan.background.dataUrl).toBe("/plans/terminal-2-floor-2.png");
+  expect(plan.blocks).toHaveLength(19);
+  const blank=await (await request.get("/api/mock/floor-plans/terminal-2/floor-2?sample=blank")).json();
+  expect(blank.background).toBeNull();expect(blank.blocks).toEqual([]);
   expect(plan.facilities).toEqual([]);
   expect(plan.settings.grid).toBe(true);
 });
@@ -22,7 +24,7 @@ test("scopes storefront insights to the requested floor", async ({ request }) =>
   expect(floorOne.floorId).toBe("floor-1");
   expect(floorOne.spaces.length).toBeGreaterThan(0);
   expect(floorTwo.floorId).toBe("floor-2");
-  expect(floorTwo.spaces).toEqual([]);
+  expect(floorTwo.spaces).toHaveLength(19);
   expect(floorTwo.photos).toEqual(floorOne.photos);
 });
 

@@ -49,6 +49,8 @@ export default function FloorCanvas() {
   const [poly, setPoly] = useState<Point[]>([]);
   const [hover, setHover] = useState<string | null>(null);
   const [showSpaces, setShowSpaces] = useState(true);
+  const [measure,setMeasure]=useState<Point[]>([]);
+  const touches=useRef(new Map<number,Point>());const pinch=useRef<{distance:number;mid:Point;zoom:number;pan:Point}|null>(null);
   const blockDrag = useRef<{id: string; position: Point} | null>(null);
   const {doc, tool, selectedId, zoom, pan, mode, setSelected, setTool, setView, addBlock, updateBlock,
     placement: facilityPlacement, addFacility, updateFacility, updateDoc} = useEditorStore();
@@ -185,8 +187,9 @@ export default function FloorCanvas() {
     }
     if (tracingOutline) {
       const outline = { points: poly };
-      const next = { ...doc, background: null, outline };
-      updateDoc(() => next);
+      const next = { ...doc, outline, boundary:{points:poly} };
+      if(!window.confirm("Use this outline as the floor boundary? Existing spaces will be checked before applying."))return;
+      if(!updateDoc(() => next))return;
       setView(fitView(size, planBounds(planFrame(next))));
       setTool("select");
       setPoly([]);
@@ -219,6 +222,7 @@ export default function FloorCanvas() {
     }
     const p = pointer();
     if (!p) return;
+    if(tool==="measure"){setMeasure(points=>points.length===1?[points[0],p]:[p]);return;}
     if (placingFacility) {
       const size = Math.max(12, Math.min(WORLD_H * .12, Math.round(24 / zoom)));
       addFacility(newFacility(facilityPlacement.type, facilityPlacement.iconType, doc.meta.floor, p, size));
@@ -249,8 +253,10 @@ export default function FloorCanvas() {
       </button>
       <button aria-pressed={showSpaces} onClick={()=>{setShowSpaces(!showSpaces);setHover(null);}}><span>{showSpaces ? "Hide spaces" : "Show spaces"}</span>{showSpaces ? <Eye size={16}/> : <EyeOff size={16}/>}</button>
     </div>
-    <div ref={container} className="canvas-shell" data-testid="canvas-shell" style={{cursor}}
+    <div ref={container} className="canvas-shell" data-testid="canvas-shell" style={{cursor,touchAction:"none"}}
+      onPointerCancelCapture={e=>{touches.current.delete(e.pointerId);pinch.current=null;setStart(null);setDraft(null);}}
       onPointerDownCapture={e=>{
+        if(e.pointerType==="touch"){touches.current.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.current.size===2){const [a,b]=[...touches.current.values()];const rect=e.currentTarget.getBoundingClientRect();pinch.current={distance:Math.hypot(a.x-b.x,a.y-b.y),mid:{x:(a.x+b.x)/2-rect.left,y:(a.y+b.y)/2-rect.top},zoom,pan};setStart(null);setDraft(null);panning.current=null;e.preventDefault();e.stopPropagation();return;}}
         if (e.button !== 1 && (tool !== "pan" || e.button !== 0)) return;
         if ((e.target as HTMLElement).closest("button")) return;
         e.preventDefault(); e.stopPropagation();
@@ -259,6 +265,8 @@ export default function FloorCanvas() {
         setDraggingView(true);
       }}
       onPointerMoveCapture={e=>{
+        if(touches.current.has(e.pointerId))touches.current.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if(pinch.current&&touches.current.size===2){const [a,b]=[...touches.current.values()],initial=pinch.current;const rect=e.currentTarget.getBoundingClientRect();const mid={x:(a.x+b.x)/2-rect.left,y:(a.y+b.y)/2-rect.top};const view=zoomAt(initial.zoom,initial.pan,initial.mid,initial.zoom*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,initial.distance));setView({...view,pan:{x:view.pan.x+mid.x-initial.mid.x,y:view.pan.y+mid.y-initial.mid.y}});e.preventDefault();e.stopPropagation();return;}
         const drag = panning.current;
         if (drag?.pointer !== e.pointerId) return;
         e.stopPropagation();
@@ -268,6 +276,7 @@ export default function FloorCanvas() {
         setView({zoom,pan:{x:drag.pan.x + x, y:drag.pan.y + y}});
       }}
       onPointerUpCapture={e=>{
+        touches.current.delete(e.pointerId);if(pinch.current){pinch.current=null;panning.current=null;setStart(null);e.stopPropagation();return;}
         const drag = panning.current;
         if (drag?.pointer !== e.pointerId) return;
         e.stopPropagation();
@@ -303,6 +312,8 @@ export default function FloorCanvas() {
    <PlanGrid frame={frame} step={step} zoom={zoom} mask={isTransparentPlan ? bg ?? undefined : undefined}/>
  </Layer>}
  <Layer x={pan.x} y={pan.y} scaleX={zoom} scaleY={zoom}>
+ {doc.boundary&&<Line points={doc.boundary.points.flatMap(p=>[p.x,p.y])} closed stroke="#0077aa" strokeWidth={2} dash={[6,4]} strokeScaleEnabled={false} listening={false}/>}
+ {tool==="measure"&&measure.length===2&&<Group listening={false}><Line points={measure.flatMap(p=>[p.x,p.y])} stroke="#db2777" strokeWidth={2} strokeScaleEnabled={false}/><Text x={measure[0].x} y={measure[0].y-20/zoom} text={`${(Math.hypot(measure[1].x-measure[0].x,measure[1].y-measure[0].y)/10).toFixed(2)} m`} fontSize={14/zoom} fill="#a01860"/></Group>}
  {showSpaces && doc.blocks.map(b => b.visible && <Group
    key={b.id} ref={node => { if (node) nodeRefs.current[b.id] = node; else delete nodeRefs.current[b.id]; }}
    listening={tool === "select" || tool === "points"}
@@ -315,7 +326,7 @@ export default function FloorCanvas() {
    onTap={event => { event.cancelBubble = true; setSelected(b.id); }}
    onMouseEnter={() => setHover(b.id)} onMouseLeave={() => setHover(null)}>
  {(b.geometry.type==="rectangle"||b.geometry.type==="rounded")?<Rect width={b.geometry.width} height={b.geometry.height} cornerRadius={b.geometry.type==="rounded"?b.geometry.cornerRadius:0} fill={b.fillColor} stroke={selectedId===b.id?"#0968dd":b.borderColor} strokeWidth={selectedId===b.id?2:b.borderWidth} strokeScaleEnabled={false} opacity={b.opacity} shadowColor="#376894" />:<Path data={pathData(b.geometry.points)} fill={b.fillColor} stroke={selectedId===b.id?"#0968dd":b.borderColor} strokeWidth={selectedId===b.id?2:b.borderWidth} strokeScaleEnabled={false} opacity={b.opacity} shadowColor="#376894" />}
- {b.labelVisible&&<Text text={b.spaceCode} x={0} height={b.geometry.height} verticalAlign="middle" width={b.geometry.width} align="center" fontSize={Math.max(5,Math.min(b.geometry.height*.55,b.geometry.width/(b.spaceCode.length*.8),14/zoom))} fontStyle="bold" fill="#102849" listening={false}/>}
+ {b.labelVisible&&<Text text={b.drawingCode ?? b.spaceCode} x={0} height={b.geometry.height} verticalAlign="middle" width={b.geometry.width} align="center" fontSize={Math.max(5,Math.min(b.geometry.height*.55,b.geometry.width/((b.drawingCode ?? b.spaceCode).length*.8),14/zoom))} fontStyle="bold" fill="#102849" listening={false}/>}
  {selectedId===b.id&&!b.locked&&tool==="points"&&(b.geometry.type==="polygon"||b.geometry.type==="curve")&&b.geometry.points.map((p,i)=><Group key={i}>
  {b.geometry.type==="curve"&&(["in","out"] as const).map(which=>{const hx=which==="in"?p.inX:p.outX,hy=which==="in"?p.inY:p.outY;if(hx===undefined||hy===undefined)return null;return <Group key={which}><Line points={[p.x,p.y,hx,hy]} stroke="#1281cb" dash={[3,3]} strokeWidth={1}/><Circle x={hx} y={hy} radius={4/zoom} strokeScaleEnabled={false} fill="#ffffff" stroke="#1281cb" draggable onDragEnd={e=>{const x=e.target.x(),y=e.target.y();const saved=updateBlock(b.id,old=>({...old,geometry:{...old.geometry,points:old.geometry.points.map((q,j)=>j===i?{...q,[which==="in"?"inX":"outX"]:x,[which==="in"?"inY":"outY"]:y}:q)}}));const point=saved?.geometry.points[i];if(point)e.target.position({x:(which==="in"?point.inX:point.outX)??hx,y:(which==="in"?point.inY:point.outY)??hy});}}/></Group>;})}
  <Circle x={p.x} y={p.y} radius={5/zoom} strokeScaleEnabled={false} fill="#ffffff" stroke="#0968dd" strokeWidth={2} draggable onDragEnd={e=>{const x=snapValue(e.target.x(),doc.settings.snap,step.x),y=snapValue(e.target.y(),doc.settings.snap,step.y);const saved=updateBlock(b.id,old=>({...old,geometry:{...old.geometry,points:old.geometry.points.map((q,j)=>j===i?{...q,x,y}:q)}}));e.target.position(saved?.geometry.points[i]??p);}} onDblClick={e=>{e.cancelBubble=true;if(b.geometry.points.length<=3)return;updateBlock(b.id,old=>({...old,geometry:{...old.geometry,points:old.geometry.points.filter((_,j)=>j!==i)}}));}}/>

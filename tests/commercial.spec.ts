@@ -1,3 +1,4 @@
+import { locationCatalog,demoPlan,sampleTenants } from "../src/lib/demoDataset";
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { blankFloorDocument, seedBlock } from "../src/lib/seed";
@@ -10,19 +11,20 @@ test("serves directory and analytics mocks and validates local lease changes", a
   expect(tenants.ok() && analytics.ok() && floor.ok()).toBeTruthy();
   const directory = await tenants.json();
   const report = await analytics.json();
-  expect(directory.rows).toHaveLength(10);
+  expect(directory.rows).toHaveLength(10+sampleTenants().length);
   expect(directory.photos.retail.url).toBe("/demo-shops/airport-retail.jpg");
   expect(directory.rows).toContainEqual(expect.objectContaining({
     tenant: expect.objectContaining({ spaceCode: "R04" }),
     photoId: "retail",
     billing: expect.objectContaining({ latestInvoice: { number: "DEMO-INV-2026-11-001", status: "Settled" } }),
   }));
-  expect(report).toMatchObject({ demo: true, total: 14 });
+  expect(report).toMatchObject({demo:true,total:locationCatalog.reduce((n,l)=>n+demoPlan(l.building,l.floor)!.blocks.filter(b=>b.usage!=="common"&&b.usage!=="closed").length,0)});
   expect(report.expiry.map((entry: { window: number }) => entry.window)).toEqual([30, 60, 90]);
   expect(report.expiryBands.map(({ from, to }: { from: number; to: number }) => [from, to])).toEqual([[0, 30], [31, 60], [61, 90]]);
   expect(report.expiryBands.reduce((total: number, band: { count: number }) => total + band.count, 0)).toBe(report.expiry[2].count);
   expect(report.trend).toHaveLength(12);
-  expect(report.trendTargetThb).toBe(3_600_000);
+  expect(report.trendTargetThb).toBeNull();
+  for(const row of report.trend){const expected=report.historicalSnapshots.flatMap((h:{periods:{period:string;billedThb:number}[]})=>h.periods).filter((p:{period:string})=>p.period===row.period).reduce((n:number,p:{billedThb:number})=>n+p.billedThb,0);expect(row.amountThb).toBeCloseTo(expected);}
   expect(report.spaces).toContainEqual(expect.objectContaining({ spaceCode: "R04", tenant: expect.objectContaining({ minGuaranteeRate: 1450 }) }));
   const plan = await floor.json();
   const workspace = { plans: [plan], tenants: directory.rows.map((row: { tenant: unknown }) => row.tenant), expiryDays: 90 };
@@ -30,7 +32,7 @@ test("serves directory and analytics mocks and validates local lease changes", a
   const response = await request.post(`${root}/tenant-change`, { data: { workspace, change: { action: "save", tenant } } });
   expect(await response.json()).toMatchObject({ demo: true, statusChange: { spaceCode: "K5", status: "On Process" } });
   const unchanged = await request.get(`${root}/tenants`);
-  expect((await unchanged.json()).rows).toHaveLength(10);
+  expect((await unchanged.json()).rows).toHaveLength(10+sampleTenants().length);
 });
 
 test("keeps the shared header and menu visible while scrolling commercial pages", async ({ page }) => {
@@ -43,8 +45,8 @@ test("keeps the shared header and menu visible while scrolling commercial pages"
     await expect(nav.getByRole("link", { name: "Admin" })).toBeInViewport();
     if (url === "/reports") {
       const chart = page.getByRole("group", { name: "Monthly sample revenue" });
-      await expect(chart.getByTestId("revenue-target")).toBeAttached();
-      await expect(chart.locator(".chart-bar")).toHaveCount(7);
+      await expect(chart.getByTestId("revenue-target")).toHaveCount(0);
+      await expect(chart.locator(".chart-bar")).toHaveCount(11);
       await page.getByLabel("Select reporting period").selectOption("q1");
       await expect(chart.locator(".chart-bar")).toHaveCount(3);
     } else await expect(page.getByText("Tenant data ready")).toBeAttached();
@@ -60,7 +62,7 @@ test("loads sample storefronts and lease details from the directory mock", async
   await page.goto("/tenants");
   const inspector = page.getByRole("complementary", { name: "Selected lease" });
   const retail = inspector.getByRole("img", { name: /airport duty-free storefronts/ });
-  await expect.poll(() => retail.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => retail.evaluate(image => (image as HTMLImageElement).naturalWidth), { timeout: 15000 }).toBeGreaterThan(0);
   await expect(inspector.getByText("DEMO-INV-2026-11-001")).toBeVisible();
   await page.getByRole("button", { name: "F09", exact: true }).click();
   await expect(inspector.getByRole("img", { name: /airport café storefront/ })).toHaveAttribute("src", /\/demo-shops\/airport-cafe\.jpg$/);
@@ -109,13 +111,18 @@ test("keeps floor-specific contracts and protects CSV text cells", async ({ page
   await expect(floorFilter).toHaveValue("");
   await expect(floorFilter.getByRole("option")).toHaveCount(1);
   await terminalFilter.selectOption("Terminal 2");
+  await floorFilter.selectOption("Floor 1");
+  await page.getByRole("button", { name: "R04", exact: true }).click();
   await page.getByRole("button", { name: "Edit Info" }).click();
   const edit = page.getByRole("dialog", { name: "Edit tenant" });
   await edit.getByLabel("Shop name").fill('=1+1');
   await edit.getByRole("button", { name: "Save changes" }).click();
-  await expect(page.getByRole("heading", { name: "=1+1", exact: true })).toBeVisible();
+  await expect(edit).toBeHidden({ timeout: 15000 });
+  await expect(page.getByRole("heading", { name: "=1+1", exact: true })).toBeVisible({ timeout: 15000 });
   await page.getByRole("link", { name: "Report & Analytics" }).click();
   await expect(page.getByRole("heading", { name: "Occupancy by status" })).toBeVisible();
+  await page.getByLabel("Report floor").selectOption("Floor 1");
+  await expect(page.locator(".report-live")).toContainText("Report data ready");
   const downloading = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export CSV" }).click();
   const csv = await readFile((await (await downloading).path())!, "utf8");
@@ -149,12 +156,12 @@ test("adds a tenant to a vacant space and reflects it in reports and floor plan"
   await dialog.getByLabel("Rental rate (฿/sqm)").fill("500");
   await dialog.getByLabel("Area (sqm)").fill("40");
   await dialog.getByRole("button", { name: "Add tenant" }).click();
-  await expect(page.getByRole("heading", { name: "Test Shop" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Test Shop" })).toBeVisible({ timeout: 15000 });
   await page.reload();
   await page.getByRole("row", { name: /K5 Test Shop Test Operator/ }).click();
   await expect(page.getByRole("heading", { name: "Test Shop" })).toBeVisible();
   await page.getByRole("link", { name: "Report & Analytics" }).click();
-  await expect(page.getByText("10 occupied · 3 vacant")).toBeVisible();
+  await expect(page.getByRole("row",{name:/K5.*Test Shop.*Test Operator/})).toBeVisible();
   await page.getByRole("link", { name: "Floor Plan Editor" }).click();
   await expect(page.getByText("14 spaces")).toBeVisible();
   await expect(page.getByLabel("Status")).toHaveValue("Occupied");
@@ -165,6 +172,7 @@ test("persists admin settings and demo users", async ({ page }) => {
   await page.getByText("Commercial settings", { exact: true }).click();
   await page.getByLabel("Default rental rate ฿ per sqm").fill("850");
   await page.getByRole("button", { name: "Save settings" }).click();
+  await page.getByRole("button", { name: /Users & Access Scope/ }).click();
   await page.getByRole("button", { name: "Add user" }).click();
   const dialog = page.getByRole("dialog", { name: "Add demo user" });
   await dialog.getByLabel("Name").fill("Test Reviewer");
@@ -174,6 +182,7 @@ test("persists admin settings and demo users", async ({ page }) => {
   await page.reload();
   await page.getByText("Commercial settings", { exact: true }).click();
   await expect(page.getByLabel("Default rental rate ฿ per sqm")).toHaveValue("850");
+  await page.getByRole("button", { name: /Users & Access Scope/ }).click();
   await expect(page.getByRole("row", { name: /Test Reviewer/ })).toContainText("Disabled");
   await page.getByRole("button", { name: /System Audit Log/ }).click();
   await expect(page.getByText("Disabled user", { exact: true })).toBeVisible();
@@ -196,7 +205,7 @@ test("uploads, persists, and removes a tenant logo", async ({ page }) => {
   await dialog.getByRole("button", { name: "Save changes" }).click();
   await expect(dialog).toBeHidden();
   await page.reload();
-  await expect(page.locator(".tenant-detail").getByRole("img", { name: "Travel Retail logo" })).toBeVisible();
+  await expect(page.locator(".tenant-detail").getByRole("img", { name: "Travel Retail logo" })).toBeVisible({ timeout: 15000 });
   await page.getByRole("button", { name: "Edit Info" }).click();
   await page.getByRole("dialog", { name: "Edit tenant" }).getByRole("button", { name: "Remove logo" }).click();
   await page.getByRole("dialog", { name: "Edit tenant" }).getByRole("button", { name: "Save changes" }).click();

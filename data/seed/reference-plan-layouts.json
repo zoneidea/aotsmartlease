@@ -1,0 +1,2259 @@
+{
+  "schemaVersion": 1,
+  "source": "User supplied drawings; visually traced demo overlays, not survey-certified",
+  "coordinateUnit": "source-image-pixel",
+  "planUnitsPerImagePixel": 1,
+  "layouts": {
+    "t2-main-f2": {
+      "image": "/plans/terminal-2-floor-2.png",
+      "width": 3157,
+      "height": 1322,
+      "rooms": [
+        {
+          "drawingCode": "LAD-201-01",
+          "points": [
+            [
+              40,
+              703
+            ],
+            [
+              166,
+              703
+            ],
+            [
+              166,
+              773
+            ],
+            [
+              74,
+              773
+            ],
+            [
+              74,
+              846
+            ],
+            [
+              40,
+              846
+            ]
+          ],
+          "drawingAreaSqm": 158,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LAD-201-02",
+          "rect": [
+            78,
+            778,
+            44,
+            67
+          ],
+          "drawingAreaSqm": 68,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LAD-201-03",
+          "rect": [
+            126,
+            778,
+            42,
+            67
+          ],
+          "drawingAreaSqm": 74,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "LAD-201-04",
+          "rect": [
+            173,
+            702,
+            79,
+            65
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "LAD-201-05",
+          "rect": [
+            257,
+            703,
+            143,
+            64
+          ],
+          "drawingAreaSqm": 510,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LAD-201-06",
+          "rect": [
+            257,
+            772,
+            45,
+            73
+          ],
+          "drawingAreaSqm": 58,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LAD-201-07",
+          "rect": [
+            307,
+            772,
+            48,
+            73
+          ],
+          "drawingAreaSqm": 25,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LAD-201-08",
+          "rect": [
+            2015,
+            704,
+            76,
+            128
+          ],
+          "drawingAreaSqm": 415,
+          "zone": "Lounge"
+        },
+        {
+          "drawingCode": "LAD-201-09",
+          "rect": [
+            2121,
+            1044,
+            44,
+            35
+          ],
+          "drawingAreaSqm": 21,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LAD-201-10",
+          "rect": [
+            2169,
+            1044,
+            38,
+            35
+          ],
+          "drawingAreaSqm": 24,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LAD-201-11",
+          "rect": [
+            2251,
+            1043,
+            90,
+            37
+          ],
+          "drawingAreaSqm": 132,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LAD-202-01",
+          "rect": [
+            500,
+            773,
+            131,
+            73
+          ],
+          "drawingAreaSqm": 192,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "LAD-202-02",
+          "rect": [
+            707,
+            619,
+            155,
+            55
+          ],
+          "drawingAreaSqm": 158,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LAD-202-03",
+          "rect": [
+            1786,
+            619,
+            188,
+            53
+          ],
+          "drawingAreaSqm": 166,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LAD-202-04",
+          "rect": [
+            1981,
+            620,
+            29,
+            51
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "LAD-202-05",
+          "rect": [
+            2418,
+            940,
+            225,
+            78
+          ],
+          "drawingAreaSqm": 276,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LAD-202-06",
+          "rect": [
+            2649,
+            940,
+            437,
+            78
+          ],
+          "drawingAreaSqm": 685,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LAD-202-07",
+          "rect": [
+            1943,
+            479,
+            71,
+            58
+          ],
+          "drawingAreaSqm": 254,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LAD-202-08",
+          "rect": [
+            2173,
+            479,
+            68,
+            58
+          ],
+          "drawingAreaSqm": 78,
+          "zone": "Bank"
+        }
+      ]
+    },
+    "t2-main-f3": {
+      "image": "/plans/terminal-2-floor-3-reference.svg",
+      "width": 6332,
+      "height": 1623,
+      "panels": [
+        {
+          "id": "west",
+          "image": "/plans/terminal-2-floor-3-west.png",
+          "x": 0,
+          "y": 60,
+          "width": 3156,
+          "height": 1563
+        },
+        {
+          "id": "east",
+          "image": "/plans/terminal-2-floor-3-east.png",
+          "x": 3236,
+          "y": 60,
+          "width": 3096,
+          "height": 1392
+        }
+      ],
+      "rooms": [
+        {
+          "drawingCode": "ADD-301-01",
+          "rect": [
+            445,
+            394,
+            130,
+            76
+          ],
+          "drawingAreaSqm": 157,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-02",
+          "rect": [
+            575,
+            394,
+            81,
+            76
+          ],
+          "drawingAreaSqm": 70,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-03",
+          "rect": [
+            660,
+            394,
+            74,
+            76
+          ],
+          "drawingAreaSqm": 96,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-04",
+          "rect": [
+            740,
+            394,
+            38,
+            76
+          ],
+          "drawingAreaSqm": 50,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-05",
+          "rect": [
+            783,
+            394,
+            36,
+            76
+          ],
+          "drawingAreaSqm": 50,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-06",
+          "rect": [
+            824,
+            394,
+            40,
+            76
+          ],
+          "drawingAreaSqm": 50,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-07",
+          "rect": [
+            1035,
+            394,
+            35,
+            76
+          ],
+          "drawingAreaSqm": 50,
+          "zone": "Bank",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-08",
+          "rect": [
+            1075,
+            394,
+            36,
+            76
+          ],
+          "drawingAreaSqm": 50,
+          "zone": "Service",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-09",
+          "rect": [
+            1116,
+            394,
+            35,
+            76
+          ],
+          "drawingAreaSqm": 50,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-10",
+          "rect": [
+            1156,
+            394,
+            37,
+            76
+          ],
+          "drawingAreaSqm": 50,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-11",
+          "rect": [
+            1202,
+            394,
+            80,
+            76
+          ],
+          "drawingAreaSqm": 75,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-12",
+          "rect": [
+            1287,
+            394,
+            124,
+            76
+          ],
+          "drawingAreaSqm": 150,
+          "zone": "Lounge",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-301-13",
+          "rect": [
+            1416,
+            394,
+            34,
+            76
+          ],
+          "drawingAreaSqm": 50,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-306-02",
+          "rect": [
+            2210,
+            395,
+            48,
+            77
+          ],
+          "drawingAreaSqm": 50,
+          "zone": "Service",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-306-04",
+          "rect": [
+            2472,
+            395,
+            71,
+            76
+          ],
+          "drawingAreaSqm": 80,
+          "zone": "Service",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-306-06",
+          "rect": [
+            1793,
+            611,
+            161,
+            195
+          ],
+          "drawingAreaSqm": 452,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-306-07",
+          "rect": [
+            1960,
+            611,
+            165,
+            195
+          ],
+          "drawingAreaSqm": 500,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-306-08",
+          "rect": [
+            2296,
+            646,
+            110,
+            77
+          ],
+          "drawingAreaSqm": 140,
+          "zone": "Lounge",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-306-10",
+          "rect": [
+            2574,
+            646,
+            76,
+            77
+          ],
+          "drawingAreaSqm": 307,
+          "zone": "Service",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-302-01",
+          "rect": [
+            896,
+            1205,
+            53,
+            28
+          ],
+          "drawingAreaSqm": 22,
+          "zone": "Service",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-302-02",
+          "rect": [
+            837,
+            1205,
+            53,
+            28
+          ],
+          "drawingAreaSqm": 21,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-01",
+          "rect": [
+            144,
+            1020,
+            58,
+            42
+          ],
+          "drawingAreaSqm": 78,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-02",
+          "rect": [
+            206,
+            1020,
+            44,
+            42
+          ],
+          "drawingAreaSqm": 83,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-03",
+          "rect": [
+            278,
+            1020,
+            38,
+            42
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-04",
+          "rect": [
+            321,
+            1020,
+            37,
+            42
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-05",
+          "rect": [
+            363,
+            1020,
+            37,
+            42
+          ],
+          "drawingAreaSqm": 31,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-06",
+          "rect": [
+            405,
+            1020,
+            35,
+            42
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-07",
+          "rect": [
+            444,
+            1020,
+            39,
+            42
+          ],
+          "drawingAreaSqm": 59,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-08",
+          "rect": [
+            487,
+            1020,
+            35,
+            42
+          ],
+          "drawingAreaSqm": 59,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-09",
+          "rect": [
+            526,
+            1020,
+            38,
+            42
+          ],
+          "drawingAreaSqm": 59,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-10",
+          "rect": [
+            569,
+            1020,
+            37,
+            42
+          ],
+          "drawingAreaSqm": 59,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-11",
+          "rect": [
+            618,
+            1020,
+            29,
+            42
+          ],
+          "drawingAreaSqm": 48,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-12",
+          "rect": [
+            618,
+            1068,
+            29,
+            66
+          ],
+          "drawingAreaSqm": 26,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-13",
+          "rect": [
+            618,
+            1139,
+            29,
+            57
+          ],
+          "drawingAreaSqm": 55,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-14",
+          "rect": [
+            618,
+            1200,
+            74,
+            32
+          ],
+          "drawingAreaSqm": 21,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-18",
+          "rect": [
+            470,
+            928,
+            34,
+            19
+          ],
+          "drawingAreaSqm": 6,
+          "zone": "Service",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-301-16",
+          "rect": [
+            302,
+            928,
+            33,
+            19
+          ],
+          "drawingAreaSqm": 6,
+          "zone": "Service",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-303-01",
+          "rect": [
+            101,
+            1200,
+            29,
+            48
+          ],
+          "drawingAreaSqm": 32,
+          "zone": "Bank",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-303-02",
+          "rect": [
+            96,
+            1100,
+            35,
+            44
+          ],
+          "drawingAreaSqm": 34,
+          "zone": "Service",
+          "source": "west"
+        },
+        {
+          "drawingCode": "LDD-303-05",
+          "rect": [
+            2436,
+            985,
+            25,
+            73
+          ],
+          "drawingAreaSqm": 36,
+          "zone": "Service",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-306-01",
+          "points": [
+            [
+              1626,
+              395
+            ],
+            [
+              2039,
+              395
+            ],
+            [
+              2039,
+              472
+            ],
+            [
+              1835,
+              472
+            ],
+            [
+              1835,
+              434
+            ],
+            [
+              1787,
+              434
+            ],
+            [
+              1787,
+              472
+            ],
+            [
+              1626,
+              472
+            ]
+          ],
+          "drawingAreaSqm": 475,
+          "zone": "Retail",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-306-03",
+          "points": [
+            [
+              2263,
+              395
+            ],
+            [
+              2466,
+              395
+            ],
+            [
+              2466,
+              471
+            ],
+            [
+              2425,
+              471
+            ],
+            [
+              2425,
+              434
+            ],
+            [
+              2379,
+              434
+            ],
+            [
+              2379,
+              471
+            ],
+            [
+              2263,
+              471
+            ]
+          ],
+          "drawingAreaSqm": 225,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-306-05",
+          "points": [
+            [
+              1619,
+              643
+            ],
+            [
+              1639,
+              643
+            ],
+            [
+              1639,
+              620
+            ],
+            [
+              1684,
+              620
+            ],
+            [
+              1684,
+              643
+            ],
+            [
+              1708,
+              643
+            ],
+            [
+              1708,
+              687
+            ],
+            [
+              1619,
+              687
+            ]
+          ],
+          "drawingAreaSqm": 86,
+          "zone": "F&B",
+          "source": "west"
+        },
+        {
+          "drawingCode": "ADD-311-01",
+          "rect": [
+            551,
+            464,
+            189,
+            84
+          ],
+          "drawingAreaSqm": 203,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "ADD-311-02",
+          "rect": [
+            745,
+            464,
+            243,
+            84
+          ],
+          "drawingAreaSqm": 300,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "ADD-311-03",
+          "rect": [
+            993,
+            464,
+            265,
+            84
+          ],
+          "drawingAreaSqm": 280,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "ADD-311-04",
+          "rect": [
+            1560,
+            464,
+            201,
+            84
+          ],
+          "drawingAreaSqm": 292,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "ADD-311-05",
+          "rect": [
+            1766,
+            464,
+            195,
+            84
+          ],
+          "drawingAreaSqm": 292,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "ADD-311-06",
+          "rect": [
+            2087,
+            464,
+            92,
+            84
+          ],
+          "drawingAreaSqm": 268,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "ADD-311-07",
+          "rect": [
+            2184,
+            464,
+            198,
+            84
+          ],
+          "drawingAreaSqm": 212,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "ADD-311-08",
+          "rect": [
+            2506,
+            464,
+            244,
+            83
+          ],
+          "drawingAreaSqm": 300,
+          "zone": "F&B",
+          "source": "east"
+        },
+        {
+          "drawingCode": "LDD-303-07",
+          "rect": [
+            33,
+            1231,
+            42,
+            32
+          ],
+          "drawingAreaSqm": 20,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "LDD-303-08",
+          "rect": [
+            80,
+            1231,
+            45,
+            32
+          ],
+          "drawingAreaSqm": 20,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "LDD-303-09",
+          "rect": [
+            130,
+            1231,
+            45,
+            32
+          ],
+          "drawingAreaSqm": 20,
+          "zone": "Retail",
+          "source": "east"
+        },
+        {
+          "drawingCode": "LDD-303-10",
+          "rect": [
+            180,
+            1231,
+            44,
+            32
+          ],
+          "drawingAreaSqm": 20,
+          "zone": "Retail",
+          "source": "east"
+        }
+      ]
+    },
+    "t2-main-f4": {
+      "image": "/plans/terminal-2-floor-4.png",
+      "width": 2952,
+      "height": 1022,
+      "rooms": [
+        {
+          "drawingCode": "LDD-402-01",
+          "points": [
+            [
+              531,
+              366
+            ],
+            [
+              603,
+              366
+            ],
+            [
+              607,
+              420
+            ],
+            [
+              595,
+              446
+            ],
+            [
+              577,
+              458
+            ],
+            [
+              550,
+              455
+            ],
+            [
+              531,
+              442
+            ]
+          ],
+          "drawingAreaSqm": 102,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-02",
+          "rect": [
+            531,
+            239,
+            72,
+            127
+          ],
+          "drawingAreaSqm": 150,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-403-01",
+          "rect": [
+            1320,
+            366,
+            54,
+            53
+          ],
+          "drawingAreaSqm": 54,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LDD-403-02",
+          "rect": [
+            1380,
+            366,
+            53,
+            53
+          ],
+          "drawingAreaSqm": 54,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "LDD-403-03",
+          "rect": [
+            1459,
+            366,
+            34,
+            53
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "LDD-403-04",
+          "rect": [
+            1499,
+            366,
+            33,
+            53
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LDD-404-01",
+          "rect": [
+            1578,
+            366,
+            76,
+            54
+          ],
+          "drawingAreaSqm": 103,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-404-02",
+          "rect": [
+            1662,
+            366,
+            72,
+            54
+          ],
+          "drawingAreaSqm": 106,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-404-03",
+          "rect": [
+            1742,
+            366,
+            74,
+            54
+          ],
+          "drawingAreaSqm": 106,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-404-04",
+          "rect": [
+            1824,
+            366,
+            74,
+            54
+          ],
+          "drawingAreaSqm": 103,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-404-05",
+          "rect": [
+            1946,
+            366,
+            33,
+            53
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LDD-404-06",
+          "rect": [
+            1986,
+            366,
+            31,
+            53
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LDD-407-01A",
+          "rect": [
+            2055,
+            366,
+            45,
+            52
+          ],
+          "drawingAreaSqm": 46,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "LDD-407-01B",
+          "rect": [
+            2105,
+            366,
+            45,
+            52
+          ],
+          "drawingAreaSqm": 46,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LDD-405-01",
+          "rect": [
+            2476,
+            242,
+            298,
+            117
+          ],
+          "drawingAreaSqm": 730,
+          "zone": "Lounge"
+        },
+        {
+          "drawingCode": "LDD-406-01",
+          "rect": [
+            2518,
+            478,
+            102,
+            45
+          ],
+          "drawingAreaSqm": 103,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-406-02",
+          "rect": [
+            2567,
+            531,
+            55,
+            72
+          ],
+          "drawingAreaSqm": 94,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LDD-406-03",
+          "rect": [
+            2567,
+            609,
+            55,
+            73
+          ],
+          "drawingAreaSqm": 86,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LDD-407-01",
+          "rect": [
+            852,
+            802,
+            76,
+            51
+          ],
+          "drawingAreaSqm": 80,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "LDD-407-02",
+          "rect": [
+            1260,
+            802,
+            271,
+            57
+          ],
+          "drawingAreaSqm": 340,
+          "zone": "Lounge"
+        },
+        {
+          "drawingCode": "LDD-407-03",
+          "rect": [
+            1538,
+            802,
+            61,
+            57
+          ],
+          "drawingAreaSqm": 85,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "LDD-407-04",
+          "rect": [
+            1606,
+            802,
+            59,
+            57
+          ],
+          "drawingAreaSqm": 85,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "LDD-407-05",
+          "rect": [
+            1671,
+            802,
+            62,
+            57
+          ],
+          "drawingAreaSqm": 85,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "LDD-407-06",
+          "rect": [
+            1739,
+            802,
+            61,
+            57
+          ],
+          "drawingAreaSqm": 85,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "LDD-407-07",
+          "rect": [
+            1908,
+            802,
+            470,
+            58
+          ],
+          "drawingAreaSqm": 510,
+          "zone": "Lounge"
+        },
+        {
+          "drawingCode": "LDD-407-08",
+          "rect": [
+            2391,
+            803,
+            40,
+            52
+          ],
+          "drawingAreaSqm": 25,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "LDI-403-03",
+          "rect": [
+            49,
+            208,
+            231,
+            151
+          ],
+          "drawingAreaSqm": 646,
+          "zone": "Lounge"
+        },
+        {
+          "drawingCode": "LDD-402-03",
+          "rect": [
+            608,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 36,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-04",
+          "rect": [
+            649,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 28,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-05",
+          "rect": [
+            690,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-06",
+          "rect": [
+            731,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 34,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-07",
+          "rect": [
+            772,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 34,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-08",
+          "rect": [
+            813,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-09",
+          "rect": [
+            854,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 23,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-10",
+          "rect": [
+            895,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 27,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-11",
+          "rect": [
+            936,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 24,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-12",
+          "rect": [
+            977,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 26,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-13",
+          "rect": [
+            1018,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-14",
+          "rect": [
+            1059,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 34,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-15",
+          "rect": [
+            1100,
+            241,
+            37,
+            43
+          ],
+          "drawingAreaSqm": 39,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-16",
+          "points": [
+            [
+              853,
+              412
+            ],
+            [
+              897,
+              370
+            ],
+            [
+              979,
+              370
+            ],
+            [
+              979,
+              419
+            ],
+            [
+              853,
+              419
+            ]
+          ],
+          "drawingAreaSqm": 109,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "LDD-402-17",
+          "rect": [
+            1096,
+            383,
+            105,
+            65
+          ],
+          "drawingAreaSqm": 132,
+          "zone": "F&B"
+        }
+      ]
+    },
+    "t2-p3": {
+      "image": "/plans/terminal-2-pier-3.png",
+      "width": 2064,
+      "height": 1147,
+      "rooms": [
+        {
+          "drawingCode": "ADD-305-04",
+          "rect": [
+            207,
+            494,
+            86,
+            30
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-305-02",
+          "rect": [
+            298,
+            726,
+            86,
+            27
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-305-01",
+          "rect": [
+            390,
+            726,
+            88,
+            27
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-304-05",
+          "rect": [
+            594,
+            491,
+            62,
+            32
+          ],
+          "drawingAreaSqm": 28,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-304-04",
+          "rect": [
+            625,
+            526,
+            31,
+            65
+          ],
+          "drawingAreaSqm": 28,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "ADD-304-03",
+          "rect": [
+            751,
+            495,
+            26,
+            93
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "ADD-304-02",
+          "rect": [
+            847,
+            497,
+            82,
+            28
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-303-01",
+          "rect": [
+            1298,
+            499,
+            91,
+            27
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-302-04",
+          "rect": [
+            1578,
+            499,
+            86,
+            27
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-303-03",
+          "rect": [
+            846,
+            727,
+            84,
+            27
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-303-02",
+          "rect": [
+            1092,
+            656,
+            25,
+            99
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-302-03",
+          "rect": [
+            1473,
+            727,
+            86,
+            27
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-302-02",
+          "rect": [
+            1565,
+            727,
+            85,
+            27
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-302-01",
+          "rect": [
+            1790,
+            700,
+            52,
+            25
+          ],
+          "drawingAreaSqm": 23,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-302-05",
+          "rect": [
+            1764,
+            735,
+            79,
+            24
+          ],
+          "drawingAreaSqm": 20,
+          "zone": "Service"
+        }
+      ]
+    },
+    "t2-p4": {
+      "image": "/plans/terminal-2-pier-4.png",
+      "width": 2112,
+      "height": 1130,
+      "rooms": [
+        {
+          "drawingCode": "ADD-309-04",
+          "rect": [
+            21,
+            394,
+            29,
+            93
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "ADD-309-03",
+          "rect": [
+            605,
+            395,
+            65,
+            31
+          ],
+          "drawingAreaSqm": 28,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-309-02",
+          "rect": [
+            634,
+            430,
+            35,
+            64
+          ],
+          "drawingAreaSqm": 28,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-309-01",
+          "rect": [
+            770,
+            398,
+            24,
+            96
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "ADD-309-05",
+          "rect": [
+            398,
+            619,
+            86,
+            26
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-308-04",
+          "rect": [
+            864,
+            619,
+            86,
+            26
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-308-03",
+          "rect": [
+            957,
+            619,
+            87,
+            26
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-308-02",
+          "rect": [
+            1115,
+            554,
+            26,
+            90
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "ADD-308-01",
+          "rect": [
+            1233,
+            555,
+            25,
+            89
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-307-05",
+          "rect": [
+            1427,
+            398,
+            77,
+            18
+          ],
+          "drawingAreaSqm": 20,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-307-04",
+          "rect": [
+            1510,
+            398,
+            93,
+            18
+          ],
+          "drawingAreaSqm": 28,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "ADD-307-03",
+          "rect": [
+            1518,
+            620,
+            85,
+            25
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-307-02",
+          "rect": [
+            1610,
+            620,
+            88,
+            25
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-307-01",
+          "rect": [
+            1799,
+            595,
+            84,
+            24
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-307-06",
+          "rect": [
+            1856,
+            627,
+            28,
+            24
+          ],
+          "drawingAreaSqm": 22,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-307-07",
+          "rect": [
+            1890,
+            596,
+            76,
+            23
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Retail"
+        }
+      ]
+    },
+    "t2-p5": {
+      "image": "/plans/terminal-2-pier-5.png",
+      "width": 2094,
+      "height": 1040,
+      "rooms": [
+        {
+          "drawingCode": "ADD-315-01",
+          "rect": [
+            4,
+            473,
+            32,
+            75
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-314-01",
+          "rect": [
+            524,
+            713,
+            47,
+            24
+          ],
+          "drawingAreaSqm": 32,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-313-01",
+          "rect": [
+            1122,
+            713,
+            48,
+            24
+          ],
+          "drawingAreaSqm": 32,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-312-01",
+          "rect": [
+            1844,
+            549,
+            48,
+            156
+          ],
+          "drawingAreaSqm": 102,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-311-07",
+          "rect": [
+            1983,
+            993,
+            82,
+            47
+          ],
+          "drawingAreaSqm": 242,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-312-05",
+          "rect": [
+            1645,
+            272,
+            42,
+            25
+          ],
+          "drawingAreaSqm": 32,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "ADD-312-04",
+          "rect": [
+            1823,
+            272,
+            67,
+            25
+          ],
+          "drawingAreaSqm": 32,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "ADD-312-03",
+          "rect": [
+            1864,
+            302,
+            27,
+            75
+          ],
+          "drawingAreaSqm": 30,
+          "zone": "Bank"
+        },
+        {
+          "drawingCode": "ADD-311-06",
+          "rect": [
+            2036,
+            470,
+            24,
+            61
+          ],
+          "drawingAreaSqm": 63,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-311-05",
+          "rect": [
+            2036,
+            537,
+            24,
+            103
+          ],
+          "drawingAreaSqm": 52,
+          "zone": "Service"
+        },
+        {
+          "drawingCode": "ADD-311-04",
+          "rect": [
+            2035,
+            645,
+            25,
+            67
+          ],
+          "drawingAreaSqm": 32,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-311-03",
+          "rect": [
+            2038,
+            743,
+            25,
+            50
+          ],
+          "drawingAreaSqm": 37,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-314-05",
+          "points": [
+            [
+              686,
+              346
+            ],
+            [
+              734,
+              395
+            ],
+            [
+              764,
+              435
+            ],
+            [
+              734,
+              465
+            ],
+            [
+              688,
+              465
+            ]
+          ],
+          "drawingAreaSqm": 44,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-314-04",
+          "points": [
+            [
+              314,
+              443
+            ],
+            [
+              361,
+              396
+            ],
+            [
+              389,
+              376
+            ],
+            [
+              389,
+              439
+            ],
+            [
+              364,
+              464
+            ],
+            [
+              344,
+              464
+            ]
+          ],
+          "drawingAreaSqm": 44,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-314-03",
+          "points": [
+            [
+              688,
+              546
+            ],
+            [
+              735,
+              546
+            ],
+            [
+              764,
+              575
+            ],
+            [
+              734,
+              615
+            ],
+            [
+              688,
+              660
+            ]
+          ],
+          "drawingAreaSqm": 44,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-314-02",
+          "points": [
+            [
+              314,
+              568
+            ],
+            [
+              344,
+              546
+            ],
+            [
+              366,
+              546
+            ],
+            [
+              391,
+              570
+            ],
+            [
+              391,
+              631
+            ],
+            [
+              361,
+              614
+            ]
+          ],
+          "drawingAreaSqm": 44,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-313-05",
+          "points": [
+            [
+              1286,
+              346
+            ],
+            [
+              1334,
+              395
+            ],
+            [
+              1363,
+              435
+            ],
+            [
+              1333,
+              465
+            ],
+            [
+              1287,
+              465
+            ]
+          ],
+          "drawingAreaSqm": 44,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-313-04",
+          "points": [
+            [
+              914,
+              443
+            ],
+            [
+              961,
+              396
+            ],
+            [
+              990,
+              376
+            ],
+            [
+              990,
+              439
+            ],
+            [
+              965,
+              464
+            ],
+            [
+              944,
+              464
+            ]
+          ],
+          "drawingAreaSqm": 44,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-313-03",
+          "points": [
+            [
+              1287,
+              546
+            ],
+            [
+              1334,
+              546
+            ],
+            [
+              1363,
+              575
+            ],
+            [
+              1334,
+              615
+            ],
+            [
+              1288,
+              660
+            ]
+          ],
+          "drawingAreaSqm": 44,
+          "zone": "F&B"
+        },
+        {
+          "drawingCode": "ADD-313-02",
+          "points": [
+            [
+              914,
+              568
+            ],
+            [
+              944,
+              546
+            ],
+            [
+              966,
+              546
+            ],
+            [
+              990,
+              570
+            ],
+            [
+              990,
+              631
+            ],
+            [
+              961,
+              614
+            ]
+          ],
+          "drawingAreaSqm": 44,
+          "zone": "Retail"
+        },
+        {
+          "drawingCode": "ADD-312-02",
+          "drawingAreaSqm": 321,
+          "zone": "Lounge",
+          "rect": [
+            1612,
+            634,
+            225,
+            103
+          ]
+        }
+      ]
+    }
+  }
+}

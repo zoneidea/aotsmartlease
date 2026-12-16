@@ -67,9 +67,9 @@ export function FacilityTools() {
 }
 
 export function FacilityProperties({ facility }: { facility: Facility }) {
-  const { updateFacility, deleteFacility, duplicateFacility, save } = useEditorStore();
+  const { updateFacility, deleteFacility, duplicateFacility, save, historyBusy } = useEditorStore();
   const patch = (changes: Partial<Facility>) => updateFacility(facility.id, item => ({ ...item, ...changes }));
-  return <aside className="right-panel">
+  return <aside className="right-panel" inert={historyBusy}>
     <div className="properties-header">
       <strong>Facility properties</strong><span className="property-id">{facility.floorId}</span>
     </div>
@@ -119,7 +119,7 @@ export function FacilityProperties({ facility }: { facility: Facility }) {
       </div>
     </div>
     <div className="properties-actions">
-      <Button size="sm" onClick={save}><Save size={17}/>Save</Button>
+      <Button size="sm" className="demo-primary" onClick={save}><Save size={17}/>Save</Button>
       <button type="button" className="light-button" onClick={() => duplicateFacility(facility.id)}><Copy size={17}/>Duplicate</button>
       <button type="button" className="light-button danger-text" onClick={() => deleteFacility(facility.id)}><Trash2 size={17}/>Delete</button>
     </div>

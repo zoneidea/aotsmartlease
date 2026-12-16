@@ -1,0 +1,2800 @@
+{
+  "schemaVersion": 1,
+  "demo": true,
+  "note": "Reviewable example only; not automatically inserted into a browser. Hash identifies the typed demonstration sheet payload, not an uploaded physical file.",
+  "request": {
+    "workspace": {
+      "plans": [
+        {
+          "meta": {
+            "projectName": "DMK Smart Commercial Space Management",
+            "building": "Terminal 2",
+            "floor": "Floor 1",
+            "version": "1.1.0",
+            "published": false,
+            "updatedAt": "2026-12-16T00:00:00.000Z"
+          },
+          "canvas": {
+            "width": 6160,
+            "height": 2784
+          },
+          "background": {
+            "name": "AOT Terminal 2 · Floor 1",
+            "type": "image",
+            "dataUrl": "/plans/terminal-2-floor-1.webp",
+            "width": 6160,
+            "height": 2784,
+            "keepAspect": true,
+            "opacity": 1,
+            "locked": true,
+            "visible": true,
+            "x": 0,
+            "y": 0,
+            "rotation": 0
+          },
+          "settings": {
+            "snap": false,
+            "grid": true,
+            "gridSize": 8,
+            "scale": 100
+          },
+          "blocks": [
+            {
+              "id": "r04",
+              "spaceCode": "R04",
+              "name": "Travel Retail",
+              "zoning": "Retail",
+              "status": "Occupied",
+              "geometry": {
+                "type": "rectangle",
+                "x": 456,
+                "y": 1528,
+                "width": 176,
+                "height": 56,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#9fe2b9",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "f09",
+              "spaceCode": "F09",
+              "name": "Quick Bites",
+              "zoning": "F&B",
+              "status": "Occupied",
+              "geometry": {
+                "type": "rectangle",
+                "x": 636,
+                "y": 1528,
+                "width": 176,
+                "height": 56,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#ffd984",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "l02",
+              "spaceCode": "L02",
+              "name": "Premium Lounge",
+              "zoning": "Lounge",
+              "status": "Occupied",
+              "geometry": {
+                "type": "rectangle",
+                "x": 816,
+                "y": 1528,
+                "width": 176,
+                "height": 56,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#b6a0f3",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "b11",
+              "spaceCode": "B11",
+              "name": "Currency Exchange",
+              "zoning": "Bank",
+              "status": "Occupied",
+              "geometry": {
+                "type": "rectangle",
+                "x": 1088,
+                "y": 1976,
+                "width": 100,
+                "height": 92,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#8bd3f5",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "k16",
+              "spaceCode": "K16",
+              "name": "Gate Kiosk",
+              "zoning": "F&B",
+              "status": "Vacant",
+              "geometry": {
+                "type": "rectangle",
+                "x": 1684,
+                "y": 1728,
+                "width": 72,
+                "height": 104,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#ffe08c",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "k17",
+              "spaceCode": "K17",
+              "name": "Dining Point",
+              "zoning": "F&B",
+              "status": "Occupied",
+              "geometry": {
+                "type": "rectangle",
+                "x": 1760,
+                "y": 1728,
+                "width": 68,
+                "height": 104,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#ffd984",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "r18",
+              "spaceCode": "R18",
+              "name": "Retail Corner",
+              "zoning": "Retail",
+              "status": "Occupied",
+              "geometry": {
+                "type": "rectangle",
+                "x": 1832,
+                "y": 1728,
+                "width": 72,
+                "height": 104,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#9fe2b9",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "k20",
+              "spaceCode": "K20",
+              "name": "Gate Café",
+              "zoning": "F&B",
+              "status": "On Process",
+              "geometry": {
+                "type": "rectangle",
+                "x": 3024,
+                "y": 1756,
+                "width": 80,
+                "height": 80,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#ffe08c",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "k5",
+              "spaceCode": "K5",
+              "name": "Commercial Kiosk",
+              "zoning": "F&B",
+              "status": "Vacant",
+              "geometry": {
+                "type": "rectangle",
+                "x": 4080,
+                "y": 1968,
+                "width": 136,
+                "height": 48,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#ffe078",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "k6",
+              "spaceCode": "K6",
+              "name": "Snack Point",
+              "zoning": "F&B",
+              "status": "Occupied",
+              "geometry": {
+                "type": "rectangle",
+                "x": 3108,
+                "y": 1756,
+                "width": 64,
+                "height": 80,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#ffd984",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "k10",
+              "spaceCode": "K10",
+              "name": "Food Court",
+              "zoning": "F&B",
+              "status": "Vacant",
+              "geometry": {
+                "type": "rectangle",
+                "x": 3624,
+                "y": 1676,
+                "width": 144,
+                "height": 156,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#ffe08c",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "k12",
+              "spaceCode": "K12",
+              "name": "Coffee Bar",
+              "zoning": "F&B",
+              "status": "Occupied",
+              "geometry": {
+                "type": "rectangle",
+                "x": 3772,
+                "y": 1676,
+                "width": 72,
+                "height": 156,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#ffd984",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "k25",
+              "spaceCode": "K25",
+              "name": "Retail Unit",
+              "zoning": "Retail",
+              "status": "Vacant",
+              "geometry": {
+                "type": "rectangle",
+                "x": 3848,
+                "y": 1676,
+                "width": 68,
+                "height": 156,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#9fe2b9",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            },
+            {
+              "id": "k31",
+              "spaceCode": "K31",
+              "name": "Service Desk",
+              "zoning": "Service",
+              "status": "Occupied",
+              "geometry": {
+                "type": "rectangle",
+                "x": 4280,
+                "y": 1284,
+                "width": 244,
+                "height": 492,
+                "rotation": 0,
+                "points": [],
+                "cornerRadius": 24,
+                "extrusionHeight": 22
+              },
+              "fillColor": "#8bd3f5",
+              "borderColor": "#145d88",
+              "borderWidth": 2,
+              "opacity": 0.4,
+              "visible": true,
+              "locked": false,
+              "labelVisible": true,
+              "notes": "",
+              "tags": []
+            }
+          ]
+        }
+      ],
+      "tenants": [
+        {
+          "id": "tenant-r04",
+          "ptaxMonthlyThb": 2000,
+          "tscMonthlyThb": 3000,
+          "revenueSharePct": 12,
+          "concessionRule": "max-share-minimum",
+          "spaceCode": "R04",
+          "tenantName": "King Power Duty Free",
+          "shopName": "Travel Retail",
+          "contact": "02-535-1001",
+          "contractNumber": "DMK-2026-001",
+          "contractStatus": "Active",
+          "startDate": "2025-01-01",
+          "endDate": "2028-12-31",
+          "rentalRate": 980,
+          "minGuaranteeRate": 1450,
+          "areaSqm": 86,
+          "remark": ""
+        },
+        {
+          "id": "tenant-f09",
+          "ptaxMonthlyThb": 1200,
+          "tscMonthlyThb": 1800,
+          "revenueSharePct": 15,
+          "concessionRule": "max-share-minimum",
+          "spaceCode": "F09",
+          "tenantName": "Minor Food Group",
+          "shopName": "Quick Bites",
+          "contact": "02-535-1002",
+          "contractNumber": "DMK-2026-002",
+          "contractStatus": "Active",
+          "startDate": "2025-04-01",
+          "endDate": "2027-03-31",
+          "rentalRate": 760,
+          "minGuaranteeRate": 1850,
+          "areaSqm": 68,
+          "remark": ""
+        },
+        {
+          "id": "tenant-l02",
+          "ptaxMonthlyThb": 2500,
+          "tscMonthlyThb": 4000,
+          "concessionRule": "fixed-only",
+          "spaceCode": "L02",
+          "tenantName": "Airport Lounge Co.",
+          "shopName": "Premium Lounge",
+          "contact": "02-535-1003",
+          "contractNumber": "DMK-2026-003",
+          "contractStatus": "Active",
+          "startDate": "2024-10-01",
+          "endDate": "2027-09-30",
+          "rentalRate": 1180,
+          "areaSqm": 92,
+          "remark": ""
+        },
+        {
+          "id": "tenant-b11",
+          "spaceCode": "B11",
+          "tenantName": "Siam Exchange",
+          "shopName": "Currency Exchange",
+          "contact": "02-535-1004",
+          "contractNumber": "DMK-2026-004",
+          "contractStatus": "Expiring",
+          "startDate": "2024-01-01",
+          "endDate": "2026-12-31",
+          "rentalRate": 840,
+          "minGuaranteeRate": 2100,
+          "areaSqm": 58,
+          "remark": "Renewal discussion in progress"
+        },
+        {
+          "id": "tenant-k17",
+          "spaceCode": "K17",
+          "tenantName": "S&P Syndicate",
+          "shopName": "Dining Point",
+          "contact": "02-535-1005",
+          "contractNumber": "DMK-2026-005",
+          "contractStatus": "Active",
+          "startDate": "2025-01-01",
+          "endDate": "2028-01-31",
+          "rentalRate": 720,
+          "areaSqm": 64,
+          "remark": ""
+        },
+        {
+          "id": "tenant-r18",
+          "spaceCode": "R18",
+          "tenantName": "Central Retail",
+          "shopName": "Retail Corner",
+          "contact": "02-535-1006",
+          "contractNumber": "DMK-2026-006",
+          "contractStatus": "Active",
+          "startDate": "2025-07-01",
+          "endDate": "2028-06-30",
+          "rentalRate": 930,
+          "areaSqm": 72,
+          "remark": ""
+        },
+        {
+          "id": "tenant-k20",
+          "spaceCode": "K20",
+          "tenantName": "Cafe Amazon",
+          "shopName": "Gate Café",
+          "contact": "02-535-1007",
+          "contractNumber": "DMK-2026-007",
+          "contractStatus": "Pending",
+          "startDate": "2026-12-01",
+          "endDate": "2029-11-30",
+          "rentalRate": 690,
+          "areaSqm": 61,
+          "remark": "Awaiting handover"
+        },
+        {
+          "id": "tenant-k6",
+          "spaceCode": "K6",
+          "tenantName": "McThai",
+          "shopName": "Snack Point",
+          "contact": "02-535-1008",
+          "contractNumber": "DMK-2026-008",
+          "contractStatus": "Active",
+          "startDate": "2025-01-01",
+          "endDate": "2027-12-31",
+          "rentalRate": 710,
+          "areaSqm": 52,
+          "remark": ""
+        },
+        {
+          "id": "tenant-k12",
+          "spaceCode": "K12",
+          "tenantName": "The Coffee Club",
+          "shopName": "Coffee Bar",
+          "contact": "02-535-1009",
+          "contractNumber": "DMK-2026-009",
+          "contractStatus": "Active",
+          "startDate": "2025-01-01",
+          "endDate": "2028-12-31",
+          "rentalRate": 750,
+          "areaSqm": 70,
+          "remark": ""
+        },
+        {
+          "id": "tenant-k31",
+          "spaceCode": "K31",
+          "tenantName": "AOT Service Partner",
+          "shopName": "Service Desk",
+          "contact": "02-535-1010",
+          "contractNumber": "DMK-2026-010",
+          "contractStatus": "Active",
+          "startDate": "2025-01-01",
+          "endDate": "2027-12-31",
+          "rentalRate": 600,
+          "areaSqm": 48,
+          "remark": ""
+        }
+      ],
+      "expiryDays": 90,
+      "defaultRate": 700,
+      "asOf": "2026-12-16",
+      "operationalData": {
+        "schemaVersion": 1,
+        "revision": 1,
+        "revenue": [
+          {
+            "batchId": "reports-example-2026-12",
+            "row": 2,
+            "building": "Terminal 2",
+            "floor": "Floor 1",
+            "spaceCode": "R04",
+            "spaceId": "r04",
+            "period": "2026-12",
+            "amountThb": 269280,
+            "paidThb": 250000,
+            "grossSalesThb": 1500000,
+            "contractNumber": "DMK-2026-001",
+            "sourceReference": "REPORT-DEMO-INVOICE",
+            "remark": "Illustrative signed terms / reported source reconciliation"
+          }
+        ],
+        "meters": [],
+        "batches": [
+          {
+            "id": "reports-example-2026-12",
+            "dataset": "Monthly_Revenue",
+            "mode": "insert",
+            "fileName": "reports-demo.csv",
+            "fileHash": "56964c5d717907693ce0666c4681b5e8f912331c21dadf482b0d1b45cd5429a4",
+            "sheetName": "Monthly_Revenue",
+            "at": "2026-12-16T00:00:00.000Z",
+            "actor": "Demo Admin",
+            "imported": 1,
+            "skipped": 0,
+            "requestHash": "3aace9019ffee04623fbcbc057f822f8c6084b8faef4bad33fd9b2ae56724b47",
+            "status": "Completed",
+            "rows": [
+              {
+                "row": 2,
+                "status": "Imported",
+                "issues": [],
+                "before": null,
+                "after": {
+                  "revenue": {
+                    "batchId": "reports-example-2026-12",
+                    "row": 2,
+                    "spaceCode": "R04",
+                    "spaceId": "r04",
+                    "building": "Terminal 2",
+                    "floor": "Floor 1",
+                    "period": "2026-12",
+                    "amountThb": 269280,
+                    "paidThb": 250000,
+                    "grossSalesThb": 1500000,
+                    "contractNumber": "DMK-2026-001",
+                    "sourceReference": "REPORT-DEMO-INVOICE",
+                    "remark": "Illustrative signed terms / reported source reconciliation"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "filters": {
+      "building": "Terminal 2",
+      "floor": "Floor 1",
+      "year": 2026,
+      "query": "R04",
+      "period": "year",
+      "month": "2026-12"
+    }
+  },
+  "response": {
+    "demo": true,
+    "asOf": "2026-12-16",
+    "filters": {
+      "building": "Terminal 2",
+      "floor": "Floor 1",
+      "year": 2026,
+      "period": "year",
+      "month": "2026-12",
+      "query": "R04",
+      "zoning": "",
+      "status": "",
+      "expiryTier": "",
+      "billingRule": "",
+      "transition": "",
+      "auditModule": "",
+      "auditAction": "",
+      "auditDays": "90",
+      "occupancyBand": "",
+      "sort": "asc"
+    },
+    "calculationMonth": "2026-12",
+    "catalog": [
+      {
+        "id": "overview",
+        "label": "Executive Overview",
+        "group": "Summary",
+        "source": "TOR 4.7.4.1"
+      },
+      {
+        "id": "revenue",
+        "label": "12M Revenue & Forecast",
+        "group": "Revenue & Financial",
+        "source": "TOR 4.7.4.2(1)"
+      },
+      {
+        "id": "zoning",
+        "label": "Zoning & Tenant",
+        "group": "Revenue & Financial",
+        "source": "Survey 3.3.1"
+      },
+      {
+        "id": "concession",
+        "label": "Rent vs. % Rev Share",
+        "group": "Revenue & Financial",
+        "source": "Survey 3.2.1"
+      },
+      {
+        "id": "occupancy",
+        "label": "Occupancy Rate",
+        "group": "Space & Lease Risk",
+        "source": "TOR 4.7.4.2(2)"
+      },
+      {
+        "id": "vacancy",
+        "label": "Vacant Space & 12M Trend",
+        "group": "Space & Lease Risk",
+        "source": "TOR 4.7.4.2(2)"
+      },
+      {
+        "id": "expiry",
+        "label": "Expiring 30/60/90d",
+        "group": "Space & Lease Risk",
+        "source": "TOR 4.7.4.2(3), Survey 3.2.2"
+      },
+      {
+        "id": "history",
+        "label": "Space & Tenant History",
+        "group": "Space & Lease Risk",
+        "source": "TOR 4.7.3.3"
+      },
+      {
+        "id": "audit",
+        "label": "Audit Log (90+ Days)",
+        "group": "System & Compliance",
+        "source": "TOR 4.7.8"
+      },
+      {
+        "id": "utilities",
+        "label": "Utility Meter Readings",
+        "group": "System & Compliance",
+        "source": "Existing operational import model"
+      },
+      {
+        "id": "quality",
+        "label": "Data Quality & Coverage",
+        "group": "System & Compliance",
+        "source": "TOR 4.7.6 validation; source reconciliation"
+      }
+    ],
+    "dashboard": {
+      "demo": true,
+      "asOf": "2026-12-16",
+      "filters": {
+        "query": "R04",
+        "building": "Terminal 2",
+        "floor": "Floor 1",
+        "zoning": "",
+        "spaceStatus": "",
+        "contractStatus": "",
+        "year": 2026
+      },
+      "readSources": [
+        "legacy-preview"
+      ],
+      "options": {
+        "locations": [
+          {
+            "building": "Terminal 2",
+            "floor": "Floor 1"
+          }
+        ],
+        "zonings": [
+          "Bank",
+          "F&B",
+          "Lounge",
+          "Retail",
+          "Service"
+        ],
+        "years": [
+          2026,
+          2025
+        ]
+      },
+      "occupancy": {
+        "rate": 100,
+        "occupiedSqm": 98.56,
+        "rentableSqm": 98.56,
+        "occupiedUnits": 1,
+        "totalUnits": 1
+      },
+      "averageRentalRate": 980,
+      "monthlyFixedRentThb": 84280,
+      "expiringContracts": 0,
+      "expiry": [
+        {
+          "from": 0,
+          "to": 30,
+          "count": 0
+        },
+        {
+          "from": 31,
+          "to": 60,
+          "count": 0
+        },
+        {
+          "from": 61,
+          "to": 90,
+          "count": 0
+        }
+      ],
+      "contracts": {
+        "active": 1,
+        "pending": 0,
+        "expired": 0,
+        "total": 1
+      },
+      "forecast": {
+        "opened": {
+          "contracts": 0,
+          "amountThb": 0
+        },
+        "notOpened": {
+          "contracts": 0,
+          "amountThb": 0
+        },
+        "unspecified": {
+          "contracts": 1,
+          "amountThb": 84280
+        },
+        "contracts": 1,
+        "totalThb": 84280,
+        "basis": "Fixed rent estimate only; minimum guarantee and revenue share are not applied without confirmed contract rules."
+      },
+      "billingEstimate": {
+        "month": "2026-12",
+        "known": 1,
+        "expected": 1,
+        "knownSubtotalThb": 269280,
+        "amountThb": 269280
+      },
+      "revenueYtd": {
+        "amountThb": 6038780,
+        "recordedMonths": 12,
+        "lastPeriod": "2026-12"
+      },
+      "vacant": {
+        "units": 0,
+        "areaSqm": 0,
+        "inProcessSqm": 0
+      },
+      "zoning": [
+        {
+          "name": "Retail",
+          "units": 1,
+          "areaSqm": 98.56
+        }
+      ],
+      "months": [
+        {
+          "period": "2026-01",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-02",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-03",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-04",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-05",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-06",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-07",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-08",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-09",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-10",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-11",
+          "scopes": 1,
+          "expectedScopes": 1,
+          "billedThb": 524500,
+          "vacantSqm": 470.88,
+          "vacantUnits": 4
+        },
+        {
+          "period": "2026-12",
+          "scopes": 0,
+          "expectedScopes": 1,
+          "billedThb": 269280,
+          "vacantSqm": null,
+          "vacantUnits": null
+        }
+      ],
+      "historicalAsOf": "2026-12-14",
+      "historicalFilterScope": "Building, Floor and Revenue Year only. Other filters apply to current indicators; frozen history is not rewritten by current edits."
+    },
+    "totals": {
+      "fixed": {
+        "amountThb": 84280,
+        "knownSubtotalThb": 84280,
+        "known": 1,
+        "expected": 1
+      },
+      "ptax": {
+        "amountThb": 2000,
+        "knownSubtotalThb": 2000,
+        "known": 1,
+        "expected": 1
+      },
+      "tsc": {
+        "amountThb": 3000,
+        "knownSubtotalThb": 3000,
+        "known": 1,
+        "expected": 1
+      },
+      "concession": {
+        "amountThb": 180000,
+        "knownSubtotalThb": 180000,
+        "known": 1,
+        "expected": 1
+      },
+      "total": {
+        "amountThb": 269280,
+        "knownSubtotalThb": 269280,
+        "known": 1,
+        "expected": 1
+      },
+      "opened": {
+        "amountThb": 0,
+        "knownSubtotalThb": 0,
+        "known": 0,
+        "expected": 0
+      },
+      "pipeline": {
+        "amountThb": 0,
+        "knownSubtotalThb": 0,
+        "known": 0,
+        "expected": 0
+      },
+      "unspecified": {
+        "amountThb": 269280,
+        "knownSubtotalThb": 269280,
+        "known": 1,
+        "expected": 1
+      }
+    },
+    "financeRows": [
+      {
+        "tenant": {
+          "id": "tenant-r04",
+          "ptaxMonthlyThb": 2000,
+          "tscMonthlyThb": 3000,
+          "revenueSharePct": 12,
+          "concessionRule": "max-share-minimum",
+          "spaceCode": "R04",
+          "tenantName": "King Power Duty Free",
+          "shopName": "Travel Retail",
+          "contact": "02-535-1001",
+          "contractNumber": "DMK-2026-001",
+          "contractStatus": "Active",
+          "startDate": "2025-01-01",
+          "endDate": "2028-12-31",
+          "rentalRate": 980,
+          "minGuaranteeRate": 1450,
+          "areaSqm": 86,
+          "remark": ""
+        },
+        "location": {
+          "building": "Terminal 2",
+          "floor": "Floor 1"
+        },
+        "zoning": "Retail",
+        "daysUntilEnd": 746,
+        "monthlyRent": 84280,
+        "currentSpaceIds": [
+          "R04"
+        ],
+        "finance": {
+          "fixedRent": 84280,
+          "ptax": 2000,
+          "tsc": 3000,
+          "minimum": 124700,
+          "share": 180000,
+          "grossSalesThb": 1500000,
+          "concession": 180000,
+          "appliedRule": "% Revenue share",
+          "total": 269280,
+          "missing": []
+        },
+        "operating": "unspecified"
+      }
+    ],
+    "months": [
+      {
+        "period": "2026-01",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-02",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-03",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-04",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-05",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-06",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-07",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-08",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-09",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-10",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-11",
+        "billedThb": 524500,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "DEMO baseline",
+        "vacantSqm": 470.88,
+        "vacantUnits": 4,
+        "vacancyScopes": 1,
+        "fixedRunRateThb": null
+      },
+      {
+        "period": "2026-12",
+        "billedThb": 269280,
+        "recordedScopes": 1,
+        "expectedScopes": 1,
+        "source": "Imported records only (no baseline)",
+        "vacantSqm": null,
+        "vacantUnits": null,
+        "vacancyScopes": 0,
+        "fixedRunRateThb": 84280
+      }
+    ],
+    "occupancy": [
+      {
+        "building": "Terminal 2",
+        "floor": "Floor 1",
+        "total": 1,
+        "totalArea": 98.56,
+        "occupiedArea": 98.56,
+        "inProcessArea": 0,
+        "vacantArea": 0,
+        "occupied": 1,
+        "inProcess": 0,
+        "vacant": 0,
+        "rate": 100
+      }
+    ],
+    "vacancies": [],
+    "expiry": [],
+    "history": [
+      {
+        "record": {
+          "id": "tenant-r04",
+          "spaceCode": "R04",
+          "contractNumber": "DMK-2026-001",
+          "tenantName": "Travel Retail",
+          "startDate": "2025-01-01",
+          "endDate": "2028-12-31",
+          "areaSqm": 86,
+          "rentalRate": 980,
+          "companyName": "King Power Duty Free",
+          "monthlyRentThb": 84280,
+          "status": "Active"
+        },
+        "contractSpaceId": "R04",
+        "currentSpaceIds": [
+          "R04"
+        ],
+        "history": [],
+        "relatedSpaceIds": [
+          "r04"
+        ],
+        "location": {
+          "building": "Terminal 2",
+          "floor": "Floor 1"
+        },
+        "currentOperators": [],
+        "transition": "unknown",
+        "rateUplift": null
+      },
+      {
+        "record": {
+          "id": "r04-lease-2020",
+          "contractNumber": "DMK-1042",
+          "tenantName": "Terminal Retail Co.",
+          "startDate": "2020-04-01",
+          "endDate": "2022-12-31",
+          "monthlyRentThb": 70000,
+          "spaceCode": "R04",
+          "status": "Expired"
+        },
+        "contractSpaceId": "R04",
+        "currentSpaceIds": [
+          "R04"
+        ],
+        "history": [],
+        "relatedSpaceIds": [
+          "r04"
+        ],
+        "location": {
+          "building": "Terminal 2",
+          "floor": "Floor 1"
+        },
+        "currentOperators": [],
+        "transition": "unknown",
+        "rateUplift": null
+      },
+      {
+        "record": {
+          "id": "r04-lease-2019",
+          "contractNumber": "DMK-0811",
+          "tenantName": "Airport Gift Shop",
+          "startDate": "2019-03-01",
+          "endDate": "2020-03-31",
+          "monthlyRentThb": 62000,
+          "spaceCode": "R04",
+          "status": "Expired"
+        },
+        "contractSpaceId": "R04",
+        "currentSpaceIds": [
+          "R04"
+        ],
+        "history": [],
+        "relatedSpaceIds": [
+          "r04"
+        ],
+        "location": {
+          "building": "Terminal 2",
+          "floor": "Floor 1"
+        },
+        "currentOperators": [],
+        "transition": "unknown",
+        "rateUplift": null
+      }
+    ],
+    "audit": [],
+    "meters": [],
+    "quality": [
+      {
+        "severity": "Info",
+        "subject": "Audit",
+        "issue": "Trusted IP / retention not verified",
+        "detail": "Browser-local Demo Admin events are not authenticated production audit records or a 90-day retention guarantee.",
+        "href": "/admin?module=audit"
+      }
+    ],
+    "occupancySummary": {
+      "total": 1,
+      "totalArea": 98.56,
+      "occupiedArea": 98.56,
+      "inProcessArea": 0,
+      "vacantArea": 0
+    },
+    "scopedRentableArea": 2432.16,
+    "importedRevenue": [
+      {
+        "batchId": "reports-example-2026-12",
+        "row": 2,
+        "building": "Terminal 2",
+        "floor": "Floor 1",
+        "spaceCode": "R04",
+        "spaceId": "r04",
+        "period": "2026-12",
+        "amountThb": 269280,
+        "paidThb": 250000,
+        "grossSalesThb": 1500000,
+        "contractNumber": "DMK-2026-001",
+        "sourceReference": "REPORT-DEMO-INVOICE",
+        "remark": "Illustrative signed terms / reported source reconciliation"
+      }
+    ],
+    "historicalSnapshots": [
+      {
+        "locationId": "t2-main-f1",
+        "building": "Terminal 2",
+        "floor": "Floor 1",
+        "source": "DEMO historical snapshot - fixed baseline, not live geometry",
+        "periods": [
+          {
+            "period": "2025-12",
+            "asOf": "2025-12-31",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-01",
+            "asOf": "2026-01-31",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-02",
+            "asOf": "2026-02-28",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-03",
+            "asOf": "2026-03-31",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-04",
+            "asOf": "2026-04-30",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-05",
+            "asOf": "2026-05-31",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-06",
+            "asOf": "2026-06-30",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-07",
+            "asOf": "2026-07-31",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-08",
+            "asOf": "2026-08-31",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-09",
+            "asOf": "2026-09-30",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-10",
+            "asOf": "2026-10-31",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          },
+          {
+            "period": "2026-11",
+            "asOf": "2026-11-30",
+            "vacantUnits": 4,
+            "vacantSqm": 470.87999999999994,
+            "billedThb": 524500,
+            "paidThb": 498275,
+            "salesThb": 2622500,
+            "spaceStates": [
+              {
+                "spaceId": "r04",
+                "spaceCode": "R04",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "f09",
+                "spaceCode": "F09",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "l02",
+                "spaceCode": "L02",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 98.56
+              },
+              {
+                "spaceId": "b11",
+                "spaceCode": "B11",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 92
+              },
+              {
+                "spaceId": "k16",
+                "spaceCode": "K16",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k17",
+                "spaceCode": "K17",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 70.72
+              },
+              {
+                "spaceId": "r18",
+                "spaceCode": "R18",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 74.88
+              },
+              {
+                "spaceId": "k20",
+                "spaceCode": "K20",
+                "status": "On Process",
+                "usage": "rentable",
+                "geometryAreaSqm": 64
+              },
+              {
+                "spaceId": "k5",
+                "spaceCode": "K5",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 65.28
+              },
+              {
+                "spaceId": "k6",
+                "spaceCode": "K6",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 51.2
+              },
+              {
+                "spaceId": "k10",
+                "spaceCode": "K10",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 224.64
+              },
+              {
+                "spaceId": "k12",
+                "spaceCode": "K12",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 112.32
+              },
+              {
+                "spaceId": "k25",
+                "spaceCode": "K25",
+                "status": "Vacant",
+                "usage": "rentable",
+                "geometryAreaSqm": 106.08
+              },
+              {
+                "spaceId": "k31",
+                "spaceCode": "K31",
+                "status": "Occupied",
+                "usage": "rentable",
+                "geometryAreaSqm": 1200.48
+              }
+            ],
+            "contractIds": [
+              "tenant-r04",
+              "tenant-f09",
+              "tenant-l02",
+              "tenant-b11",
+              "tenant-k17",
+              "tenant-r18",
+              "tenant-k6",
+              "tenant-k12",
+              "tenant-k31"
+            ]
+          }
+        ]
+      }
+    ],
+    "recordedRevenue": 6038780,
+    "options": {
+      "locations": [
+        {
+          "building": "Terminal 2",
+          "floor": "Floor 1"
+        }
+      ],
+      "zonings": [
+        "Bank",
+        "F&B",
+        "Lounge",
+        "Retail",
+        "Service"
+      ],
+      "years": [
+        2026,
+        2025
+      ],
+      "auditModules": [],
+      "auditActions": []
+    },
+    "basis": "Recorded history: Building / Floor / Year / Quarter only. Current estimates: signed terms and selected-month imported sales. Unknown inputs remain null; no retrospective invoice breakdown is inferred.",
+    "readSources": [
+      "legacy-preview"
+    ]
+  }
+}

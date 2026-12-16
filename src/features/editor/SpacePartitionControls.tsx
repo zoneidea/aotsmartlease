@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Combine, SplitSquareHorizontal, X } from "lucide-react";
 import { mergeSpaces, originalMerge, splitSpaceGeometry } from "@/lib/spaceLineage";
+import { geometryAreaSqm } from "@/lib/planDomain";
+import { worldSpaceBoundary } from "@/lib/spaceCollision";
+import { commercialDemo } from "@/lib/commercialDemo";
+import type { Block } from "@/types/editor";
 import { clipLayout, mergeGeometry, sameFootprint } from "@/lib/spaceTopology";
 import { splitLayouts, type SplitLayout } from "@/lib/spacePartition";
 import { usedSpaceCodes, useEditorStore } from "@/stores/editorStore";
@@ -13,6 +17,7 @@ export default function SpacePartitionControls() {
   const [layout, setLayout] = useState<SplitLayout | "restore">("columns");
   const [extraIds, setExtraIds] = useState<string[]>([]);
   const [reason, setReason] = useState("");
+  const [resultZone,setResultZone]=useState("");const [resultUsage,setResultUsage]=useState<NonNullable<Block["usage"]>>("rentable");const [resultStatus,setResultStatus]=useState<Block["status"]>("Vacant");
   const [error, setError] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const eligible = doc.blocks.filter(block => block.visible && !block.locked);
@@ -33,11 +38,15 @@ export default function SpacePartitionControls() {
     if (operation && !dialog.current?.open) dialog.current?.showModal();
   }, [operation]);
 
+  let preview:Block["geometry"][]=[];
+  try{if(selected&&operation==="merge"&&extraIds.length&&!mergeError)preview=[mergeGeometry(mergeSelection)];if(selected&&operation==="split")preview=layout==="restore"?previousMerge?.before.map(b=>b.geometry)??[]:clipLayout(selected.geometry,splitLayouts[layout].cells);}catch{/* Invalid geometry is reported on apply. */}
+  const previewPoints=preview.map(worldSpaceBoundary),all=previewPoints.flat();const minX=Math.min(...all.map(p=>p.x)),minY=Math.min(...all.map(p=>p.y));const width=Math.max(1,Math.max(...all.map(p=>p.x))-minX),height=Math.max(1,Math.max(...all.map(p=>p.y))-minY);
+  const masters=commercialDemo.loadAdmin();const affected=selected?commercialDemo.loadTenants().filter(t=>[selected,...mergeSelection].some(b=>[t.spaceCode,...(t.spaceCodes??[])].includes(b.spaceCode))):[];
   const close = () => { dialog.current?.close(); setOperation(null); };
   const open = (next: "split" | "merge") => {
     setLayout(canRestore ? "restore" : "columns");
     setExtraIds([]);
-    setReason("");
+    setReason("");setResultUsage(selected?.usage??"rentable");setResultZone(selected?.zoning??masters.zones[0].name);setResultStatus(selected?.status??"Vacant");
     setError("");
     setOperation(next);
   };
@@ -50,13 +59,14 @@ export default function SpacePartitionControls() {
       const anchor = current.blocks.find(space => space.id === selected.id);
       if (!anchor) throw new Error("This space is no longer available.");
       const reserved = usedSpaceCodes(current);
-      const details = { actor: "Demo Admin", reason };
+      const details = { actor: "Demo Admin", reason,resultUsage };
       const others = extraIds.map(id => current.blocks.find(space => space.id === id));
       if (others.some(space => !space)) throw new Error("A selected space is no longer available.");
       const result = operation === "merge" ?
         mergeSpaces(current, [anchor.spaceCode, ...others.map(space => space!.spaceCode)], details, reserved) :
         splitSpaceGeometry(current, anchor.spaceCode, layout === "restore" ? { restore: true } :
           { geometries: clipLayout(anchor.geometry, splitLayouts[layout].cells) }, details, reserved);
+      if(operation==="merge"){const zone=masters.zones.find(z=>z.name===resultZone);if(!zone)throw new Error("Select a valid zone.");for(const b of result.change.after)Object.assign(b,{zoning:zone.name,fillColor:zone.fill,borderColor:zone.edge,status:resultStatus});result.plan.blocks=result.plan.blocks.map(b=>result.change.after.find(a=>a.id===b.id)??b);}
       if (!updateDoc(() => result.plan)) return;
       setSelected(result.change.after[0].id);
       setTool("select");
@@ -100,6 +110,8 @@ export default function SpacePartitionControls() {
             </label>)}</div>
             <p role="status">{mergeError || (extraIds.length ? `${mergeSelection.length} spaces ready to merge.` : "Select at least one adjoining space.")}</p>
           </fieldset>}
+          {preview.length>0&&<div className="partition-preview"><strong>Result preview ? {preview.length} pieces</strong><svg viewBox={`${minX-5} ${minY-5} ${width+10} ${height+10}`} width="100%" height="140" aria-label="Merge split result preview">{previewPoints.map((points,i)=><polygon key={i} points={points.map(p=>`${p.x},${p.y}`).join(" ")} fill={["#d6e2bc","#ffffcb","#c4d8ef","#fbcced"][i%4]} stroke="#166189" strokeWidth={1}/>)}</svg><p>Before: {(operation==="merge"?mergeSelection:[selected]).reduce((n,b)=>n+geometryAreaSqm(b),0).toFixed(3)} m? ? After: {preview.reduce((n,g)=>n+geometryAreaSqm({...selected,geometry:g}),0).toFixed(3)} m?</p><p>Signing references retained: {affected.map(t=>`${t.contractNumber} (${t.spaceCode})`).join(", ")||"No saved contracts"}</p></div>}
+          {operation==="merge"&&<div className="two-cols"><label className="field-label">Result zone<select value={resultZone} onChange={e=>setResultZone(e.target.value)}>{masters.zones.map(z=><option key={z.name}>{z.name}</option>)}</select></label><label className="field-label">Result use<select value={resultUsage} onChange={e=>setResultUsage(e.target.value as NonNullable<Block["usage"]>)}>{["rentable","common","closed"].map(v=><option key={v}>{v}</option>)}</select></label><label className="field-label">Result status<select value={resultStatus} onChange={e=>setResultStatus(e.target.value as Block["status"])}>{["Vacant","Occupied","On Process"].map(v=><option key={v}>{v}</option>)}</select></label></div>}
           <label className="field-label">Reason<textarea required maxLength={500} rows={2} value={reason} onChange={event => setReason(event.target.value)}/></label>
           {error && <p className="demo-error" role="alert">{error}</p>}
         </div>

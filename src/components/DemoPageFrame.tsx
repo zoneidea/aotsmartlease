@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import AppChrome from "@/components/AppChrome";
 
 export default function DemoPageFrame({ page, title, subtitle, icon, filters, action, children, building = "Terminal 2" }: {
-  page: "tenants" | "reports" | "admin"; title: string; subtitle: string; icon: ReactNode;
+  page: "dashboard" | "tenants" | "reports" | "admin" | "imports"; title: string; subtitle: string; icon: ReactNode;
   filters?: ReactNode; action?: ReactNode; children: ReactNode; building?: string;
 }) {
   return <main className={`app demo-page ${page}-page`}>

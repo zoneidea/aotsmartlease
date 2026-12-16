@@ -1,3 +1,4 @@
+import { validatePlan } from "@/lib/planDomain";
 import { z } from "zod";
 import { contractHistory } from "@/lib/spaceContracts";
 import { assertSpaceIdentity, mergeSpaces, spaceHistory, splitSpaceGeometry } from "@/lib/spaceLineage";
@@ -15,6 +16,7 @@ const contract = z.object({
 });
 const payload = z.object({ plan: documentSchema.optional(), scenario: scenarioSchema.optional() });
 const mutation = payload.extend({
+  resultUsage:z.enum(["rentable","common","closed"]).optional(),
   actor: z.string().trim().min(1).max(100), reason: z.string().trim().min(1).max(500),
   reservedSpaceIds: z.array(code).max(25000).default([]),
 });
@@ -75,6 +77,7 @@ export async function POST(request: Request, { params }: Context) {
       const body = splitPayload.parse(input);
       return splitSpaceGeometry(plan, body.sourceSpaceId, body.restoreOriginal ? { restore: true } : { pieces: body.pieces! }, body, body.reservedSpaceIds);
     })();
+    const issues=validatePlan(result.plan);if(issues.length)return error(422,"INVALID_PLAN_CHANGE",issues[0].message);
     return Response.json({ demo: true, ...result, sourceSpaceIds: result.change.before.map(space => space.spaceCode),
       resultSpaceIds: result.change.after.map(space => space.spaceCode) });
   } catch (cause) {

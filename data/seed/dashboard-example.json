@@ -1,0 +1,257 @@
+{
+  "demo": true,
+  "asOf": "2026-12-14",
+  "filters": {
+    "query": "",
+    "building": "Terminal 2",
+    "floor": "main",
+    "zoning": "",
+    "spaceStatus": "",
+    "contractStatus": "",
+    "year": 2026
+  },
+  "readSources": [
+    "legacy-preview"
+  ],
+  "options": {
+    "locations": [
+      {
+        "building": "Terminal 2",
+        "floor": "Floor 1"
+      },
+      {
+        "building": "Terminal 2",
+        "floor": "Floor 2"
+      },
+      {
+        "building": "Terminal 2",
+        "floor": "Floor 3"
+      },
+      {
+        "building": "Terminal 2",
+        "floor": "Floor 4"
+      },
+      {
+        "building": "Terminal 2",
+        "floor": "Floor 3 - Pier 3"
+      },
+      {
+        "building": "Terminal 2",
+        "floor": "Floor 3 - Pier 4"
+      },
+      {
+        "building": "Terminal 2",
+        "floor": "Floor 3 - Pier 5"
+      },
+      {
+        "building": "Terminal 2",
+        "floor": "Floor 1 - Bus Gate"
+      }
+    ],
+    "zonings": [
+      "Bank",
+      "F&B",
+      "Lounge",
+      "Retail",
+      "Service"
+    ],
+    "years": [
+      2026,
+      2025
+    ]
+  },
+  "occupancy": {
+    "rate": 19.95,
+    "occupiedSqm": 3340.28,
+    "rentableSqm": 16744.16,
+    "occupiedUnits": 21,
+    "totalUnits": 130
+  },
+  "averageRentalRate": 711.84,
+  "monthlyFixedRentThb": 1461400,
+  "expiringContracts": 7,
+  "expiry": [
+    {
+      "from": 0,
+      "to": 30,
+      "count": 4
+    },
+    {
+      "from": 31,
+      "to": 60,
+      "count": 3
+    },
+    {
+      "from": 61,
+      "to": 90,
+      "count": 0
+    }
+  ],
+  "contracts": {
+    "active": 11,
+    "pending": 4,
+    "expired": 3,
+    "total": 25
+  },
+  "forecast": {
+    "opened": {
+      "contracts": 9,
+      "amountThb": 936900
+    },
+    "notOpened": {
+      "contracts": 4,
+      "amountThb": 221290
+    },
+    "unspecified": {
+      "contracts": 9,
+      "amountThb": 524500
+    },
+    "contracts": 22,
+    "totalThb": 1682690,
+    "basis": "Fixed rent estimate only; minimum guarantee and revenue share are not applied without confirmed contract rules."
+  },
+  "billingEstimate": {
+    "month": "2026-12",
+    "known": 1,
+    "expected": 22,
+    "knownSubtotalThb": 115060,
+    "amountThb": null
+  },
+  "revenueYtd": {
+    "amountThb": 16075400,
+    "recordedMonths": 11,
+    "lastPeriod": "2026-11"
+  },
+  "vacant": {
+    "units": 105,
+    "areaSqm": 13115.88,
+    "inProcessSqm": 288
+  },
+  "zoning": [
+    {
+      "name": "Retail",
+      "units": 45,
+      "areaSqm": 6754.52
+    },
+    {
+      "name": "F&B",
+      "units": 51,
+      "areaSqm": 4019.6
+    },
+    {
+      "name": "Lounge",
+      "units": 8,
+      "areaSqm": 3029.56
+    },
+    {
+      "name": "Bank",
+      "units": 11,
+      "areaSqm": 746
+    },
+    {
+      "name": "Service",
+      "units": 15,
+      "areaSqm": 2194.48
+    }
+  ],
+  "months": [
+    {
+      "period": "2026-01",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-02",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-03",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-04",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-05",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-06",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-07",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-08",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-09",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-10",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-11",
+      "scopes": 4,
+      "expectedScopes": 4,
+      "billedThb": 1461400,
+      "vacantSqm": 13115.88,
+      "vacantUnits": 105
+    },
+    {
+      "period": "2026-12",
+      "scopes": 0,
+      "expectedScopes": 4,
+      "billedThb": null,
+      "vacantSqm": null,
+      "vacantUnits": null
+    }
+  ],
+  "historicalAsOf": "2026-12-14",
+  "historicalFilterScope": "Building, Floor and Revenue Year only. Other filters apply to current indicators; frozen history is not rewritten by current edits."
+}

@@ -4,3 +4,13 @@ playwright-report
 test-results
 coverage
 *.tsbuildinfo
+
+# Local recovery snapshots and isolated verification output
+artifacts/
+.next-*/
+/.next*.zip
+
+# Keep local environment values out of commits; retain the public template.
+.env
+.env.*
+!.env.example

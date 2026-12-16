@@ -8,6 +8,7 @@ async function exportPlan(page: Page) {
   return readFile(await (await downloading).path()!);
 }
 
+test.beforeEach(async({page})=>{page.on("dialog",dialog=>dialog.accept());});
 test("places facility symbols without changing the shop tools or space count", async ({ page }) => {
   test.setTimeout(90000);
   await page.goto("/");

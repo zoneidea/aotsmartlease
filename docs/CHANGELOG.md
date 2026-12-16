@@ -1,6 +1,138 @@
 # Project change log
 
+## 2026-12-16 - GitHub publication preparation
+
+- Reconnected the workspace to the existing zoneidea/aotsmartlease main history. Added root Build ZIP and local environment exclusions while retaining .env.example; source, fixtures, tests, documentation and assets remain included. Added publication guidance and its index link. No runtime/API/database changes.
+- Backed up .gitignore and documentation originals under artifacts/github-publish-1797414562984. High-confidence credential-pattern scans found no matches in publishable text or the staged index. Lint, typecheck, all 104 unit tests and the isolated production build passed before commit. The prior full 75-test browser run and latest two focused Drawing/Editor checks remain recorded in their feature entries. Publication changes affect only Git exclusions/documentation; the remote commit identity is retained in the local receipt after pushing.
+
+## 2026-12-16 - Four-column Drawing action tiles
+
+- Arranged Undo/Redo/Snap/Grid and Rotate/Resize/Duplicate/Delete in four columns and two rows. Tiles are 60px high with 18px icons and 10px labels, with wrapping on narrow sidebars. Preserved existing cyan active state, red Delete and disabled colors. API, data and database are unchanged.
+- Backed up four originals under artifacts/drawing-four-columns-1797412013778 before editing (4/4 hashes verified). Lint, typecheck, 104 unit tests, isolated production build and two focused browser regressions passed. Bounds/colors checked at 1440px and 1100px; Editor rotate/resize/duplicate/delete behavior passed. Screenshots retained with the backups.
+
+## 2026-12-16 - Readable Drawing actions and scoped workspace reads
+
+- Drawing actions use a two-column 44px tile with icon and label fully visible, rather than compressing stacked content into the generic 28px icon-only height. Main drawing tiles and 36px command groups are preserved.
+- Removed the implicit Floor 1 geometry read from Admin and resource pages. Admin uses its master hook; commercial resources use a complete local workspace hook, while selected-floor screens retain location loading. Existing event refresh, errors/retry, local persistence and published/draft semantics remain. The default local seed now matches API seed metadata without replacing saved plans. Endpoint/payload/database schemas are unchanged.
+- Backed up affected originals under artifacts/editor-workspace-loading-1797411247916 (14/14 hashes verified). Lint, typecheck, 104 unit tests, isolated production build and full 75/75 Edge regression passed. New checks block geometry lookup requests while opening all eleven reports, six Admin modules, Dashboard, Tenant directory/contract/history/PDF and Import: zero implicit lookups, all screens remain functional. Drawing action icon/label bounds passed at 1440px and 1100px. Cross-page updates, publication/draft isolation, stale writes and rollback tests passed. All 287 local documentation links were valid; no SQL execution or packages added.
+
+## 2026-12-16 - Equal command heights and restored Remove outline
+
+- Replaced the 36px-primary/32px-secondary split with a shared 36px command height, equal horizontal padding, border-box sizing and 16px icons. Removed the Tenant footer's 28px override; Viewer footer, Editor Properties, page bars and text-bearing Editor header commands align. Dense table controls/navigation and icon-only commands retain 28px.
+- Restored Tenant Remove's visible red border, pale red surface and hover border. Removed its legacy borderless/small-text rule. No API, data or database changes.
+- Backed up seven affected files before editing under artifacts/control-sizing-1797409668988 (7/7 original hashes verified). Lint, typecheck, 104 unit tests, isolated build and 32 relevant browser regressions passed. After the final equal 10px horizontal-padding adjustment, rebuilt and reran the shared control regression successfully (1/1).
+- Measured 227 rendered command controls across 33 desktop/mobile views: Dashboard, Viewer/detail, Editor, Tenant directory/detail/contract/history/PDF, all eleven reports, Import/sample and six Admin modules. Standard/compact heights and fonts matched; Editor Properties commands share one row at 1440px, five mobile views have no horizontal overflow, and Remove's outline remains visible normally and on hover. Screenshots and JSON measurements are saved with the backups. Read-only Admin Audit has no command buttons; mobile Viewer checks activate Details before measuring its footer.
+
+## 2026-12-16 - Semantic controls and responsive Tenant interactions
+
+- Editor Delete and Tenant Remove use red text; shop/facility Properties Save uses shared cyan. Selected Viewer information tabs use #03a9f4 and white text. Corrected destructive action selector priority over shared secondary styles.
+- Profiled slow Tenant interactions: the shared business date helper repeatedly constructed Intl formatters inside nested availability scans. Reused the formatter, indexed operational descendants per plan, memoized workspace/location projections and kept the form close callback stable. API/data/database contracts, local persistence, audit and write conflict guards are unchanged.
+- Source/docs backed up under artifacts/tenant-interactions-1797408451485 (15/15 original hashes verified; 11 affected files). Lint, typecheck, 104 unit tests, isolated production build and full 73/73 Edge regression passed. Direct browser checks confirmed red Delete/Remove including hover, cyan Save and all four selected Viewer tabs.
+- Same local Edge profiling setup: row selection 560–697 ms before vs. 44–61 ms after; New Lease Contract 597–1,479 ms vs. 89–156 ms. Four selections/two opens per version, observational demo timings. Full CPU profiles, timing JSON and screenshots are retained with the backups; no directory requests were issued by these interactions.
+
+## 2026-12-16 - White checkbox marks
+
+- Standardized workspace checkboxes with a white tick on cyan #03a9f4, a white mixed-state dash, visible keyboard focus, faded disabled states and a native Windows forced-colors fallback. Preserved native checkbox/label/keyboard behavior. No API, data or database changes.
+- Backed up the three affected files under artifacts/checkbox-white-1797407220610 before editing (3/3 hashes verified). Lint, typecheck, 103 unit tests, isolated production build and 7 existing Admin/browser regressions passed. Edge visual checks confirmed the 15px white-tick control, keyboard toggling, unchecked/mixed states and native Windows forced-colors fallback; screenshot and check results are saved in that backup directory.
+
+## 2026-12-16 - Admin scopes, expiry email mock and shared cyan controls
+
+- Split Role and User modules; added Dashboard/Imports matrix entries, eleven report scopes, three dataset scopes, structured user locations, narrower user overrides and an effective-access mock preview. Preserve legacy configs and last enabled administrator.
+- Added Admin config/command/access/email-preview/email-test HTTP mocks, expected config/workspace checks and local config+audit persistence. Added schedule/recipient/template designer with sandboxed preview and explicit simulated tests; no real mail or jobs run.
+- Standardized cyan #03a9f4 commands and shared 36/32/28px control sizes across all pages while preserving business/status colors and Editor tool tile layout.
+- Updated guides, JSON examples, API contracts and migration 007; baseline SQL/Markdown DDL are synchronized. Original files backed up under artifacts/admin-system-refresh-1797400428197.
+- Plan links in expiry previews resolve current visible Merge/Split descendants while retaining signing codes. Corrected Full Detail button assertions and allowed observed asynchronous Tenant/image loads 15 seconds without weakening persistence checks.
+- Verification: lint/typecheck, 103 unit tests and isolated production build passed. Full Edge regression passed 72/73; the remaining logo reload assertion hit its former 5-second wait, then passed after the targeted wait adjustment (1/1). All 73 scenarios are verified across those runs. Backups verified 227/227, supplied references unchanged, SQL/Markdown DDL matched and 285 local documentation links passed. Final evidence is recorded in ADMIN_IMPLEMENTATION.md.
+
+## 2026-12-16 - Bottom-aligned detail card actions
+
+- Moved Contract/PDF and Full Lease History links into shared card action footers. Buttons fill the card width and align at the bottom, preserving card padding and a 14px content gap on responsive layouts.
+- Updated the Tenant guide and backed up the four changed files before editing. API, data and database contracts are unchanged. Passed lint, typecheck, all 93 unit tests, isolated production build and both selected desktop/mobile lease workflows. Direct Edge layout checks passed for Tenant and Viewer detail at 1440px and 390px: buttons align on desktop with 16px card insets and a 14px minimum content gap. The long PDF workflow exceeded its initial 30-second test budget while the visual check ran concurrently, then passed with --timeout=60000. Backup: artifacts/detail-card-actions-1797395809540 (4/4 hashes verified).
+
+## 2026-12-16 - Tenant contracts, renewal and PDF workflows
+
+- Refreshed the Tenant directory with 20-row pages, scoped filters/KPIs, contract identifiers in rows and full filtered export. Added grouped create/edit and a separate renewal form with contact/profile, financial terms, deposit, alert preferences, reason and PDF attachments.
+- Added full detail, Contract & PDF, full-page multi-page PDF viewer and full history/timeline/ledger/export routes. Actual files persist in IndexedDB with retained replacement versions; absent originals use clearly unsigned four-page DEMO previews.
+- Added lease mock command/directory/history/PDF APIs, expected-record/workspace conflict checks and a local write journal. Renewal creates a successor and retains original contracts, signing IDs/shapes, documents and accounting references. Shared Bangkok effective-date rules keep future renewals out of current Viewer/Report/Dashboard metrics.
+- Added API/model/storage guides, sample JSON and migration 006, synchronized full SQL/Markdown DDL and updated related guides. No database or real backend connected; no dependencies added. Original files backed up in artifacts/tenants-workflow-1797390698006 (204/204 hashes verified).
+- Verification: lint, typecheck and 93 unit tests passed; isolated production build passed. Full Edge browser regression passed 69/69, including storage rollback and concurrent-change protection. SQL/Markdown DDL matched and documentation links passed. See TENANTS_IMPLEMENTATION.md for the complete inventory and limits.
+
+## 2026-12-16 - Viewer sidebar matches Editor
+
+- Increased the Viewer left column to the Editor width using a shared responsive CSS token (250px desktop, 205px compact desktop, 170px tablet). Editor dimensions stay the same; existing Viewer mobile panes remain available.
+- Matched the main left scrollbar to the Editor native thin scrollbar. Updated the feature guide and backed up all five modified files. No API/data/database changes. Verified lint, typecheck, all 83 unit tests, isolated production build and both desktop/mobile Viewer gesture/viewport tests. Backup: artifacts/viewer-sidebar-1797386653603 (5/5 copies verified).
+
+## 2026-12-16 - Subtle report menu scrollbar
+
+- Made the Reports sidebar scrollbar transparent at rest and softly visible on hover or keyboard focus. Uses a slim rounded thumb, transparent track and stable gutter; touch/high-contrast modes retain a visible accessible indicator.
+- Updated the Reports guide and backed up the three modified files before editing. API/data/database behavior is unchanged. Verified lint, typecheck, all 83 unit tests, isolated production build and the existing report catalog/browser navigation/mobile test. Backup: artifacts/menu-scrollbar-1797363558031 (3/3 copies verified).
+
+## 2026-12-16 - Reports catalog and explicit financial terms
+
+- Rebuilt Reports with the supplied sidebar, cards, charts and report tables; 11 selectable reports, responsive navigation, scope/time filters, URL/back/anchor compatibility, genuine Excel/CSV exports and browser print/PDF layout. Executive Excel includes seven source sheets. Existing reports API remains available.
+- Added analytics and XLSX export mocks. Contract terms now include optional PTAX/TSC, revenue share and explicit concession rule, shared by Tenant editing, Import, Reports, Dashboard coverage and Viewer details. Missing inputs stay unknown; recorded history is not restated by current terms.
+- Added utility and data-quality reports, actual local audit filtering/events, known signing-rate comparisons and protected original/current Space ID relationships. Corrected per-floor occupancy area to exclude non-rentable space consistently.
+- Updated mock fixtures/seed SQL, full MD/SQL schema with proposed migration 005, requirement matrix and source/field/API/database guides. Existing frozen archives remain unchanged; seed generation preserves the legacy source. No package installs, DB execution, deployment or Git push.
+- Backup verified 186/186 files. Lint/typecheck, all 83 unit tests, isolated production build and all 64 Edge browser/API tests passed. Report views/mobile and print output reviewed; new links and MD/SQL consistency checked. [Guide](REPORTS.md) · [File inventory and verification](REPORTS_IMPLEMENTATION.md).
+
+## 2026-12-16 - Validated Data Import
+
+- Added Data Import and three-sheet Excel sample pages matching the supplied cyan workspace reference. Actual XLSX/CSV upload, worksheet selection, typed preview, field rules, errors/warnings and explicit confirmation are implemented. Added server-only ExcelJS dependency.
+- Added schema/template/parse/preview/commit mock endpoints and a persistent operational ledger. Explicit insert/update/skip choices, stale-state checks, batch idempotency, journal rollback, per-row before/after receipts and Audit Log linking protect existing data.
+- Imported leases preserve signing geometry/IDs and update current descendant status. Shared Reports/Dashboard revenue uses confirmed source/month replacements over frozen DEMO billing; current rent forecast and historical vacancy remain independent. Viewer and Full Detail show imported revenue/meter history without inventing utility routes; original source IDs survive Merge/Split. Concurrent logo edits are preserved at confirmation.
+- Added JSON examples, reproducible fixture generation, complete field/API/DB documentation and proposed migration 004 with import batches/rows, reported paid/sales/provenance and meter reading history. No real backend/DB was connected or SQL executed.
+- Backed up 166 original files with verified hashes. Lint/typecheck, all 74 unit tests, isolated production build and complete 60-test Edge regression suite passed; final targeted import coverage is 5 passing browser/API tests. Desktop/mobile reviewed; new links and SQL/Markdown consistency checked. [Workflow](DATA_IMPORT.md) · [File inventory and verification](DATA_IMPORT_IMPLEMENTATION.md).
+
+## 2026-12-16 - Executive Dashboard
+
+- Added /dashboard and shared Dashboard navigation with the supplied filter/KPI/forecast/chart/vacancy/expiry layout, responsive cards and existing cyan chrome. Original Editor route remains unchanged.
+- Added GET/POST commercial/dashboard mocks and shared adapter support. Current indicators reuse Reports geometry/lease/lineage projections and effective publications. Unknown opening status is explicit; forecasts use available fixed-rent data. Frozen scope/year history discloses missing months and partial coverage.
+- Added reproducible dashboard-example.json generation, API/feature documentation and explicit database mapping (derived fields only; no DDL migration or DB execution). [Dashboard](DASHBOARD.md).
+- Backup: artifacts/dashboard-2026-12-16-1797354499043 with verified checksum manifest. Lint, TypeScript, all 64 unit tests, isolated production build and all 56 Edge integration/E2E tests passed. Reviewed Desktop/Mobile screenshots; verified actual tenant additions and effective publications update Dashboard, while later drafts/frozen historical bills remain independent. Documentation links and MD/SQL DDL match verified; no packages installed or DB executed.
+
+
+## 2026-12-15 - Functional Plan history and validation
+
+- Reworked history into readable numbered snapshots/comparisons, required-input guidance, timestamped mock-API validation and inline error/recovery states. Corrupt or foreign-scope browser history no longer crashes the Editor and can be exported unchanged.
+- Restore commits the reconciled draft and new snapshot together, updates the visible draft only after success, retains contracts/publications, and allows retry after a failed command. History writes pause edits/navigation; previews/form state reset by location. Reused the HTTP-compatible getRandomValues ID helper.
+- Removed the duplicate sidebar Save draft button. Header/Properties Save and Autosave remain; Save does not create a history snapshot. [Workflow](EDITOR_WORKFLOW.md), [API mapping](api/editor-workflow.md), [DB mapping](database/editor-data-model.md). Existing schemas/tables are reused.
+- Backup: artifacts/plan-history-2026-12-15-1797270152824 with verified checksum manifest. Lint (no warnings), TypeScript, all 59 unit tests, isolated production build and all 52 Edge integration/E2E tests passed. Coverage includes mock API validation, snapshot creation/restore without randomUUID, exact backup/history export, location reset, failed restore/retry, corrupt-history recovery, sample upgrades and existing cross-page behavior. Relative doc links checked; no database execution.
+
+
+## 2026-12-15 - Viewer lower blocks in front
+
+- Order raised Viewer blocks by the bottom edge of their fixed footprints, then right to left on a shared baseline. Lower roofs now cover upper blocks while the existing left-over-right behavior remains on the same baseline.
+- Added a browser hit-test and selection regression check at the overlapping roof before/after zoom. Existing horizontal overlap coverage is retained. Geometry, persisted documents, APIs and database schema are unchanged. [Feature behavior](README_FEATURES.md).
+- Pre-change backup: artifacts/viewer-stacking-2026-12-15-1797268272670 with SHA-256 manifest (verified). Lint, TypeScript, 53 unit tests, isolated production build and all 49 Edge integration/E2E tests passed. Checked the rendered overlap screenshot at artifacts/viewer-lower-front.png and relative documentation links.
+
+## 2026-12-15 - Supplied reference plans and related mock data
+
+- Copied seven supplied PNG drawings unchanged; traced demo overlays for Floor 2/3/4 and Pier 3/4/5. Floor 3 has two separate reference panels. Original Floor 1 and Bus Gate remain unchanged. Full pack now contains 187 spaces and 45 contracts.
+- Fresh Floor 2 now uses its supplied reference; explicit sample=blank and saved custom blank drafts remain supported. Existing browser drafts, publications, signing snapshots and old v2 historical baselines are preserved.
+- Added drawing provenance/area DTOs, shared reference fixture generation, allocated mock billed revenue/history, portable bundled-image exports, and clearing printed identity on new Merge/Split/duplicate shapes.
+- Updated API/JSON/data docs and prepared additive migration 003 plus matching baseline DDL and insert-only seed. SQL not executed. [Reference details](REFERENCE_PLANS.md).
+- Validation: lint, TypeScript, 53/53 unit tests, isolated production build and 48/48 Edge integration/E2E tests passed. Reviewed rendered screenshots for all six reference scopes. Relative documentation links, asset hashes, fixture/SQL row counts and exact MD/SQL DDL checked. SQL not executed. [File inventory](REFERENCE_IMPLEMENTATION_REPORT.md). Backup: artifacts/reference-plans-1797265799410.
+
+
+## 2026-12-14 — Measured Editor, publications and complete DEMO scopes
+
+- Added metre-based Properties/measurement, separate geometry/rentable/contract areas, business boundaries, consistent Lock and retained retired identities. Merge sums rentable areas; new partitions allocate them proportionally without duplicating contracts or signing data.
+- Added revision-conflict checks, persistent snapshots/restore/effective immutable publications, replacement previews/backups and shared workspace refresh. Editor/Viewer navigation retains location.
+- Added eight documented plan scopes (Terminal 2 Floors 1–4, Pier 3–5, Bus Gate), 55 full-pack spaces, 45 lease records and 12 completed-month snapshots per scope. Floor 2 remains blank unless opted into its sample. Custom plans do not acquire unrelated sample leases; Merge lineage retains original sample contracts.
+- Extended mock catalog/command APIs, shared URL adapter, multi-space projections and area/unit occupancy. Revenue charts aggregate scoped frozen billed snapshots; the older independent chart is preserved separately as legacyTrend. No approved target/fiscal policy is invented.
+- Prepared additive PostgreSQL migration/seed and data dictionary. Updated API/schema/workflow/coverage/acceptance documentation. SQL not executed against PostgreSQL.
+- Validation: lint and TypeScript passed; 47/47 unit tests (7 suites), isolated Next.js production build and 45/45 Edge integration/E2E tests passed. Markdown relative links, exact MD/SQL DDL and migration copy verified. Physical devices, other browsers, PostgreSQL and real backend not validated.
+- Default .next initially hit sandbox permissions and was observed changing during server tests; isolated .next-editor-verify avoids interference with an existing dev server. Verification runner closes its own server. No deployment/push/runtime dependency installation or browser-data reset.
+- Source backup: artifacts/editor-upgrade-2026-12-14T12-13-20-877Z with checksum manifest. See [implementation report](EDITOR_IMPLEMENTATION_REPORT.md) for files, findings and remaining production work.
+
+
 Dates use Asia/Bangkok time. Add an entry for each project change, with links to the affected documentation and the checks performed.
+
+## 2026-12-14 · Reverted the latest commercial workspace expansion
+
+- Restored 60 pre-existing files and moved 44 added files out of the active project using the pre-change/recovery backup. Restored prior source, tests, configuration, package manifests, API documentation and database DDL.
+- Preserved the reverted implementation in a ZIP recovery archive. Browser and server runtime data were not cleared. [Rollback details](ROLLBACK.md)
+- Verification passed: lint, typecheck, production build, 25 original unit tests and 40 original Edge E2E tests. All 104 archived files have verified checksums; documentation links and original SQL/Markdown DDL match. [Rollback details](ROLLBACK.md)
 
 ## 2026-12-12 · Admin sidebar width
 

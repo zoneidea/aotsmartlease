@@ -1,3 +1,9 @@
+import { versionsSchema } from "@/lib/planCommands";
+import legacyLeases from "../../data/seed/legacy-lease-snapshot.json";
+import { requestPlanCommand } from "@/lib/planGateway";
+import { demoPlan, locationCatalog, sampleTenants } from "@/lib/demoDataset";
+import { PlanConflict, selectPublished, createVersion, emptyVersions, type VersionState, type PlanVersion } from "@/lib/planVersions";
+import { validatePlan,businessDate } from "@/lib/planDomain";
 import type { DocumentData } from "@/types/editor";
 import { defaultPlanLocation, locationId, type PlanLocation } from "@/lib/floorPlanApi";
 import { documentSchema } from "@/lib/validation";
@@ -10,6 +16,16 @@ import { recordAudit, type AuditChange } from "@/lib/demoAudit";
 const KEY = "dmk-floorplan-document-v1";
 const ACTIVE_KEY = "dmk-floorplan-active-location-v1";
 const locationKey = ({ building, floor }: PlanLocation) => `${KEY}:${locationId(building)}:${locationId(floor)}`;
+export const versionKey = (location: PlanLocation) => "dmk-plan-versions-v2:" + locationId(location.building) + ":" + locationId(location.floor);
+export function readVersions(location: PlanLocation): VersionState {
+ const raw=localStorage.getItem(versionKey(location));if(!raw)return emptyVersions();
+ try {
+  const state=versionsSchema.parse(JSON.parse(raw));
+  if(state.versions.some(v=>!sameLocation(v.plan.meta,location)))throw new Error("History scope mismatch");
+  return state;
+ } catch { throw new Error("Saved plan history is invalid or unsupported. It has been kept unchanged."); }
+}
+export const workspaceChanged = () => window.dispatchEvent(new Event("dmk-workspace-change"));
 const assetKey = (location: PlanLocation) => "background:" + locationKey(location);
 const sameLocation = (a: PlanLocation, b: PlanLocation) => a.building === b.building && a.floor === b.floor;
 const different = (a: unknown, b: unknown) => JSON.stringify(a) !== JSON.stringify(b);
@@ -83,9 +99,10 @@ export function storedFloorPlans() {
     if (key?.startsWith(KEY + ":")) read(key);
   }
   if (!documents.has(locationKey(defaultPlanLocation))) {
-    documents.set(locationKey(defaultPlanLocation), seedDocument());
+    documents.set(locationKey(defaultPlanLocation), demoPlan(defaultPlanLocation.building, defaultPlanLocation.floor) ?? seedDocument());
   }
 
+  for(const l of locationCatalog){const k=locationKey(l);if(!documents.has(k)){const p=demoPlan(l.building,l.floor);if(p)documents.set(k,p);}}
   return [...documents.values()];
 }
 
@@ -145,28 +162,45 @@ export const editorRepository = {
     return this.load();
   },
 
-  save: (data: DocumentData, rememberLocation = true) => writePlan(async () => {
+  save: (data: DocumentData, rememberLocation = true, version?: {kind:PlanVersion["kind"];reason:string;operationId:string;effectiveDate:string}) => writePlan(async () => {
     const parsed = documentSchema.parse(data);
     assertUniqueSpaceCodes(parsed);
     const previous = await editorRepository.load(parsed.meta.building, parsed.meta.floor);
-    if (previous) assertPreservesSpaceHistory(previous, parsed);
+    if(version){const existing=readVersions(parsed.meta);if(existing.operations[version.operationId]){createVersion(existing,parsed,version.kind,version.reason,version.operationId,version.effectiveDate);return previous??parsed;}}
+    if (previous) { assertPreservesSpaceHistory(previous, parsed); if((parsed.meta.revision??0)!==(previous.meta.revision??0))throw new PlanConflict(); }
+    const beforeIssues=previous?validatePlan(previous):[]; const oldIssues=new Set(beforeIssues.map(i=>i.code+":"+i.spaceId));
+    const introduced=validatePlan(parsed).filter(i=>!oldIssues.has(i.code+":"+i.spaceId));if(introduced.length)throw new Error(introduced[0].message);
+    const state=readVersions(parsed.meta);
+    const contractRecords=JSON.parse(localStorage.getItem("dmk-tenants-v1")??JSON.stringify([...legacyLeases,...sampleTenants()])) as {spaceCode:string;spaceCodes?:string[];location?:PlanLocation}[];
+    const response=await requestPlanCommand({command:version?(version.kind==="published"?"publish":"version"):"save",plan:parsed,previous,expectedRevision:parsed.meta.revision??0,versions:state,reason:version?.reason??"",operationId:version?.operationId??"",effectiveDate:version?.effectiveDate??businessDate(),reservedCodes:[...otherFloorSpaceCodes(parsed.meta).keys()],signedCodes:contractRecords.filter(t=>sameLocation(t.location??defaultPlanLocation,parsed.meta)).flatMap(t=>[t.spaceCode,...(t.spaceCodes??[])])});
+    const versions=response.versions;
+    if(version&&state.operations[version.operationId])return previous??parsed;
+    parsed.schemaVersion=2;parsed.meta.revision=(previous?.meta.revision??0)+1;parsed.meta.published=false;
     let legacy: DocumentData | null = null;
     try { legacy = readDocument(KEY); } catch { /* Ignore invalid legacy JSON. */ }
     if (rememberLocation && legacy && !sameLocation(legacy.meta, parsed.meta) && !readDocument(locationKey(legacy.meta))) {
       await saveLocation(await restoreBackground(legacy, true));
     }
+    const keys=[locationKey(parsed.meta),KEY,ACTIVE_KEY,versionKey(parsed.meta),"dmk-audit-v1"];
+    const journal=keys.map(key=>[key,localStorage.getItem(key)] as const);
+    const previousAsset=await backgroundRepository.load(assetKey(parsed.meta));
+    try {
     const slim = await saveLocation(parsed);
     if (rememberLocation) {
       localStorage.setItem(KEY, JSON.stringify(slim));
       const { building, floor } = parsed.meta;
       localStorage.setItem(ACTIVE_KEY, JSON.stringify({ building, floor }));
     }
-    recordAudit(...planAudit(previous, parsed));
+    if(version)localStorage.setItem(versionKey(parsed.meta),JSON.stringify(versions));
+    recordAudit(...planAudit(previous, parsed),...(version?[{area:"Editor" as const,action:version.kind==="published"?"Published revision":"Created version",target:parsed.meta.building+" / "+parsed.meta.floor,detail:version.reason}]:[]));
+    } catch(error){for(const [key,raw] of journal){if(raw===null)localStorage.removeItem(key);else localStorage.setItem(key,raw);}await backgroundRepository.store(previousAsset,assetKey(parsed.meta));throw error;}
+    workspaceChanged();return parsed;
   }),
 
   clear: (building = defaultPlanLocation.building, floor = defaultPlanLocation.floor, replacement?: DocumentData) => writePlan(async () => {
     const location = { building, floor };
     const previous = await editorRepository.load(building, floor);
+    if(readVersions(location).versions.length)throw new Error("Reset is disabled for a versioned floor. Use Version History to restore.");
     if (previous?.spaceChanges?.length) throw new Error("Reset is disabled for a floor with Merge / Split history.");
     if (replacement) assertUniqueSpaceCodes(replacement);
     await backgroundRepository.store(null, assetKey(location));
@@ -184,5 +218,8 @@ export const editorRepository = {
       localStorage.removeItem(ACTIVE_KEY);
     }
     recordAudit({ area: "Editor", action: "Reset floor plan", target: `${building} / ${floor}` });
+    workspaceChanged();
   }),
 };
+
+export function publishedPlan(draft:DocumentData,asOf=businessDate()):DocumentData {return selectPublished(draft,readVersions(draft.meta),asOf);}

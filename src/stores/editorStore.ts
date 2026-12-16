@@ -1,3 +1,4 @@
+import { validatePlan,businessDate, insideBoundary } from "@/lib/planDomain";
 import { create } from "zustand";
 import type { Block, DocumentData, Facility, Tool } from "@/types/editor";
 import type { FacilitySymbol, FacilityType } from "@/lib/facilitySymbols";
@@ -6,10 +7,10 @@ import { assertUniqueSpaceCodes, editorRepository, otherFloorSpaceCodes, spaceCo
 import { documentSchema } from "@/lib/validation";
 import { adjacentCopyPosition, spaceCanFit, spaceFootprint } from "@/lib/spaceCollision";
 import { getMockFloorPlan } from "@/lib/floorPlanApi";
-import { commercialDemo } from "@/lib/commercialDemo";
+import { commercialDemo,tenantMatchesLocation } from "@/lib/commercialDemo";
 import { spaceCodeKey } from "@/lib/spaceCodes";
 import { assertPreservesSpaceHistory, knownSpaces, reconcileSpaceHistory } from "@/lib/spaceLineage";
-type State={doc:DocumentData;selectedId:string|null;tool:Tool;mode:"2d"|"isometric";zoom:number;pan:{x:number;y:number};past:DocumentData[];future:DocumentData[];dirty:boolean;savedAt:string|null;message:string; hydrated:boolean;locationBusy:boolean;
+type State={saveStatus:"idle"|"saving"|"saved"|"failed";doc:DocumentData;selectedId:string|null;tool:Tool;mode:"2d"|"isometric";zoom:number;pan:{x:number;y:number};past:DocumentData[];future:DocumentData[];dirty:boolean;savedAt:string|null;message:string; hydrated:boolean;locationBusy:boolean;historyBusy:boolean;
  hydrate:()=>Promise<void>;switchLocation:(building:string,floor:string)=>Promise<boolean>;setTool:(tool:Tool)=>void;setMode:(mode:"2d"|"isometric")=>void;setSelected:(id:string|null)=>void;setView:(view:{zoom:number;pan:{x:number;y:number}})=>void;updateDoc:(fn:(doc:DocumentData)=>DocumentData)=>boolean;replaceDoc:(doc:DocumentData)=>void;updateBlock:(id:string,fn:(block:Block)=>Block)=>Block|undefined;addBlock:(block:Block)=>boolean;deleteBlock:(id:string)=>void;duplicateBlock:(id:string)=>void;moveLayer:(id:string,amount:number)=>void;undo:()=>void;redo:()=>void;save:()=>Promise<boolean>;publish:()=>Promise<boolean>;reset:()=>Promise<void>;setMessage:(message:string)=>void
  placement:{type:FacilityType;iconType:FacilitySymbol};
  setFacilityPlacement:(type:FacilityType,iconType:FacilitySymbol,boundary?:boolean)=>void;
@@ -53,7 +54,7 @@ let pendingSave = Promise.resolve(true);
 let resetting = false;
 
 export const useEditorStore=create<State>((set,get)=>({
- doc:seedDocument(),selectedId:"k5",tool:"select",mode:"2d",zoom:1,pan:{x:0,y:0},past:[],future:[],dirty:false,savedAt:null,message:"",hydrated:false,locationBusy:false,
+ saveStatus:"idle",doc:seedDocument(),selectedId:"k5",tool:"select",mode:"2d",zoom:1,pan:{x:0,y:0},past:[],future:[],dirty:false,savedAt:null,message:"",hydrated:false,locationBusy:false,historyBusy:false,
  placement:{type:"lift",iconType:"lift"},
  setFacilityPlacement:(type,iconType,boundary=false)=>set({placement:{type,iconType},tool:boundary?"restroom-boundary":"place-facility"}),
  hydrate:async()=>{
@@ -61,7 +62,7 @@ export const useEditorStore=create<State>((set,get)=>({
   set({doc,hydrated:true,dirty:false,savedAt:doc.meta.updatedAt||null,selectedId:doc.blocks.some(block=>block.id==="k5")?"k5":null});
  },
  switchLocation:async(building,floor)=>{
-  if (get().locationBusy) return false;
+  if (get().locationBusy || get().historyBusy) return false;
   const { meta } = get().doc;
   if (meta.building === building && meta.floor === floor) return true;
   set({ locationBusy: true });
@@ -79,8 +80,14 @@ export const useEditorStore=create<State>((set,get)=>({
  },
  setTool:tool=>set({tool}),setMode:mode=>set({mode,tool:"select"}),setSelected:selectedId=>set({selectedId}),setView:view=>set(view),setMessage:message=>set({message}),
  updateDoc:fn=>{
+  if(get().historyBusy)return false;
   const before = get().doc;
   const next = fn(clone(before));
+  for(const old of before.blocks){const changed=next.blocks.find(b=>b.id===old.id);if(old.locked&&(!changed||JSON.stringify({...old,locked:false})!==JSON.stringify({...changed,locked:false}))){set({message:"Unlock this space before editing or retiring it."});return false;}}
+  const oldIssues=new Set(validatePlan(before).map(i=>i.code+":"+i.spaceId));
+  const introduced=validatePlan(next).filter(i=>!oldIssues.has(i.code+":"+i.spaceId));if(introduced.length){set({message:introduced[0].message});return false;}
+  if(JSON.stringify(before)===JSON.stringify(next))return true;
+  next.meta.published=false;
   const error = changedSpaceCodeError(before, next);
   if (error) {
    set({ message: error });
@@ -90,6 +97,7 @@ export const useEditorStore=create<State>((set,get)=>({
   return true;
  },
  replaceDoc:doc=>{
+  if(get().historyBusy)throw new Error("Wait for the plan history operation to finish.");
   const parsed = documentSchema.parse(doc);
   const current = get().doc;
   if (current.meta.building === parsed.meta.building && current.meta.floor === parsed.meta.floor) {
@@ -103,6 +111,10 @@ export const useEditorStore=create<State>((set,get)=>({
   const previous=blocks.find(block=>block.id===id);
   if(!previous)return;
   const next=fn(structuredClone(previous));
+  if(previous.locked&&JSON.stringify({...previous,locked:false})!==JSON.stringify({...next,locked:false})){set({message:"Unlock this space before editing it."});return previous;}
+  if(!insideBoundary(next,get().doc.boundary?.points))return previous;
+  const signed=commercialDemo.loadTenants().some(t=>tenantMatchesLocation(t,get().doc.meta)&&[t.spaceCode,...(t.spaceCodes??[])].some(code=>spaceCodeKey(code)===spaceCodeKey(previous.spaceCode)));
+  if(signed&&spaceCodeKey(next.spaceCode)!==spaceCodeKey(previous.spaceCode)){set({message:"A signed space keeps its original Space ID."});return previous;}
   const footprintChanged=footprintKey(previous.geometry)!==footprintKey(next.geometry);
   if(footprintChanged&&!spaceCanFit(next.geometry,footprints(blocks),id))return previous;
   if(JSON.stringify(previous)!==JSON.stringify(next)){
@@ -111,12 +123,12 @@ export const useEditorStore=create<State>((set,get)=>({
   return next;
  },
  addBlock:block=>{
-  if(!spaceCanFit(block.geometry,footprints(get().doc.blocks)))return false;
+  if(!spaceCanFit(block.geometry,footprints(get().doc.blocks))||!insideBoundary(block,get().doc.boundary?.points))return false;
   if (!get().updateDoc(d=>({...d,blocks:[...d.blocks,block]}))) return false;
   set({selectedId:block.id,tool:"select"});
   return true;
  },
- deleteBlock:id=>{get().updateDoc(d=>({...d,blocks:d.blocks.filter(b=>b.id!==id)}));set({selectedId:null});},
+ deleteBlock:id=>{const block=get().doc.blocks.find(b=>b.id===id);if(!block)return;if(block.locked){set({message:"Unlock this space before retiring it."});return;}if(commercialDemo.loadTenants().some(t=>tenantMatchesLocation(t,get().doc.meta)&&[t.spaceCode,...(t.spaceCodes??[])].some(c=>spaceCodeKey(c)===spaceCodeKey(block.spaceCode)))){set({message:"This space has a contract. Keep it and use an effective lease amendment before retirement."});return;}if(get().updateDoc(d=>({...d,blocks:d.blocks.filter(b=>b.id!==id),retiredSpaces:[...(d.retiredSpaces??[]),{...block,lifecycle:"retired" as const}]})))set({selectedId:null});},
  duplicateBlock:id=>{
   const {blocks}=get().doc;
   const original=blocks.find(block=>block.id===id);
@@ -128,6 +140,7 @@ export const useEditorStore=create<State>((set,get)=>({
   while(existing.has(spaceCodeKey(`${original.spaceCode}-${number}`)))number++;
   copy.spaceCode=`${original.spaceCode}-${number}`;
   copy.name+=` Copy`;
+  delete copy.drawingCode;delete copy.drawingAreaSqm;delete copy.sourceDrawingId;
   Object.assign(copy.geometry,adjacentCopyPosition(copy.geometry,footprints(blocks)));
   get().addBlock(copy);
  },
@@ -148,6 +161,7 @@ export const useEditorStore=create<State>((set,get)=>({
   set({selectedId:null});
  },
  undo:()=>{
+  if(get().historyBusy)return;
   const s = get();
   const prior = s.past.at(-1);
   if (!prior) return;
@@ -156,6 +170,7 @@ export const useEditorStore=create<State>((set,get)=>({
   set({doc:reconcileSpaceHistory(s.doc, clone(prior)),past:s.past.slice(0,-1),future:[clone(s.doc),...s.future],dirty:true});
  },
  redo:()=>{
+  if(get().historyBusy)return;
   const s = get();
   const next = s.future[0];
   if (!next) return;
@@ -164,17 +179,19 @@ export const useEditorStore=create<State>((set,get)=>({
   set({doc:reconcileSpaceHistory(s.doc, clone(next)),past:[...s.past,clone(s.doc)],future:s.future.slice(1),dirty:true});
  },
  save:()=>{
-  if (resetting) return Promise.resolve(false);
+  if (resetting || get().historyBusy) return Promise.resolve(false);
   pendingSave = pendingSave.then(async () => {
+   set({saveStatus:"saving"});
    try {
     const source = get().doc;
     const doc = clone(source);
     doc.meta.updatedAt = new Date().toISOString();
-    await editorRepository.save(doc);
-    if (get().doc === source) set({doc,dirty:false,savedAt:doc.meta.updatedAt,message:"Saved locally"});
+    const committed=await editorRepository.save(doc);
+    if(get().doc!==source&&get().doc.meta.building===source.meta.building&&get().doc.meta.floor===source.meta.floor)set({doc:{...get().doc,meta:{...get().doc.meta,revision:committed.meta.revision}}});
+    if (get().doc === source) set({doc:committed,saveStatus:"saved",dirty:false,savedAt:doc.meta.updatedAt,message:"Saved locally"});
     return true;
    } catch (error) {
-    set({ message:error instanceof Error ? error.message : "Save failed" });
+    set({saveStatus:"failed", message:error instanceof Error ? error.message : "Save failed" });
     return false;
    }
   });
@@ -187,9 +204,10 @@ export const useEditorStore=create<State>((set,get)=>({
   }
   return true;
  },
- publish:async()=>{get().updateDoc(d=>({...d,meta:{...d.meta,published:true}}));const ok=await get().save();if(ok)set({message:"Demo publish status saved locally"});return ok;},
+ publish:async()=>{try{if(!await get().savePendingEdits())return false;const source=get().doc;const committed=await editorRepository.save(source,true,{kind:"published",reason:"Published from Editor",operationId:createBlockId(),effectiveDate:businessDate()});set({doc:committed,message:"Published immutable demo revision locally"});return true;}catch(error){set({message:error instanceof Error?error.message:"Publish failed"});return false;}},
  reset:async()=>{
-  if (get().locationBusy) return;
+  if (get().locationBusy || get().historyBusy) return;
+  if (get().doc.retiredSpaces?.length) {set({message:"Reset is disabled for a floor with retired identities."});return;}
   if (get().doc.spaceChanges?.length) {
    set({ message: "Reset is disabled for a floor with Merge / Split history." });
    return;

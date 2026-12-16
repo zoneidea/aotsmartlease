@@ -1,9 +1,10 @@
+import { rentableArea,geometryAreaSqm } from "./planDomain";
 import type { Block, DocumentData, Point, SpaceChange } from "@/types/editor";
 import { createBlockId } from "./seed";
 import { spaceCodeKey } from "./spaceCodes";
 import { footprintsIntersect, mergeGeometry, polygonGeometry, sameFootprint, validatePartition } from "./spaceTopology";
 
-export type ChangeDetails = { actor: string; reason: string };
+export type ChangeDetails = { actor: string; reason: string;resultUsage?:Block["usage"] };
 export type SplitRequest = { restore: true } | { pieces: Point[][] } | { geometries: Block["geometry"][] };
 
 export function knownSpaces(plan: DocumentData) {
@@ -11,14 +12,14 @@ export function knownSpaces(plan: DocumentData) {
   for (const change of plan.spaceChanges ?? []) {
     for (const space of [...change.before, ...change.after]) owners.set(spaceCodeKey(space.spaceCode), space);
   }
-  for (const space of plan.blocks) owners.set(spaceCodeKey(space.spaceCode), space);
+  for (const space of [...(plan.retiredSpaces??[]),...plan.blocks]) owners.set(spaceCodeKey(space.spaceCode), space);
   return owners;
 }
 
 export function assertSpaceIdentity(plan: DocumentData) {
   const owners = new Map<string, string>();
   const codesById = new Map<string, string>();
-  for (const space of [...(plan.spaceChanges ?? []).flatMap(change => [...change.before, ...change.after]), ...plan.blocks]) {
+  for (const space of [...(plan.spaceChanges ?? []).flatMap(change => [...change.before, ...change.after]), ...(plan.retiredSpaces??[]), ...plan.blocks]) {
     const code = spaceCodeKey(space.spaceCode);
     const owner = owners.get(code);
     if (owner && owner !== space.id) throw new Error(`Space ID "${space.spaceCode}" belongs to a different space in this floor's history.`);
@@ -30,6 +31,7 @@ export function assertSpaceIdentity(plan: DocumentData) {
 }
 
 export function assertPreservesSpaceHistory(previous: DocumentData, next: DocumentData) {
+  for(const retired of previous.retiredSpaces??[]){if(![...(next.retiredSpaces??[]),...next.blocks].some(b=>b.id===retired.id&&b.spaceCode===retired.spaceCode))throw new Error("This update would erase a reserved retired Space ID.");}
   const changes = new Map(next.spaceChanges?.map(change => [change.id, change]));
   for (const saved of previous.spaceChanges ?? []) {
     const candidate = changes.get(saved.id);
@@ -42,7 +44,7 @@ export function assertPreservesSpaceHistory(previous: DocumentData, next: Docume
 export function reconcileSpaceHistory(current: DocumentData, snapshot: DocumentData): DocumentData {
   const entries = new Map(snapshot.spaceChanges?.map(change => [change.id, change]));
   const changes = (current.spaceChanges ?? []).map(change => entries.get(change.id) ?? { ...change, reverted: true });
-  return { ...snapshot, spaceChanges: changes };
+  return { ...snapshot,meta:{...snapshot.meta,revision:current.meta.revision},retiredSpaces:[...new Map([...(current.retiredSpaces??[]),...(snapshot.retiredSpaces??[])].map(b=>[b.id,b])).values()].filter(b=>!snapshot.blocks.some(a=>a.id===b.id)), spaceChanges: changes };
 }
 
 function freshBlock(template: Block, geometry: Block["geometry"], reserved: Set<string>): Block {
@@ -50,7 +52,7 @@ function freshBlock(template: Block, geometry: Block["geometry"], reserved: Set<
   let spaceCode: string;
   do { spaceCode = `N${String(sequence++).padStart(2, "0")}`; } while (reserved.has(spaceCodeKey(spaceCode)));
   reserved.add(spaceCodeKey(spaceCode));
-  return { ...template, id: createBlockId(), spaceCode, geometry, locked: false };
+  return { ...template, id: createBlockId(), spaceCode, geometry, drawingCode:undefined, drawingAreaSqm:undefined, sourceDrawingId:undefined, locked: false };
 }
 
 function selectedSpaces(plan: DocumentData, codes: string[]) {
@@ -89,6 +91,9 @@ export function mergeSpaces(plan: DocumentData, codes: string[], details: Change
   const before = selectedSpaces(plan, codes);
   const geometry = mergeGeometry(before);
   const block = freshBlock(before[0], geometry, reservedCodes(plan, reserved));
+  const uses=new Set(before.map(b=>b.usage??"rentable"));if(uses.size>1&&!details.resultUsage)throw new Error("Select the result space use when merging different usage categories.");
+  block.usage=details.resultUsage??before[0].usage??"rentable";
+  block.rentableAreaSqm=before.reduce((n,b)=>n+rentableArea(b),0);
   block.status = before.some(space => space.status === "Occupied") ? "Occupied" :
     before.some(space => space.status === "On Process") ? "On Process" : "Vacant";
   block.tags = [...new Set(before.flatMap(space => space.tags))];
@@ -113,7 +118,9 @@ export function splitSpaceGeometry(plan: DocumentData, code: string, request: Sp
     return applyChange(plan, "split", [source], structuredClone(restored), details, merge.id);
   }
   const used = reservedCodes(plan, reserved);
-  return applyChange(plan, "split", [source], shapes.map(shape => freshBlock(source, shape, used)), details);
+  const pieces=shapes.map(shape => freshBlock(source, shape, used));
+  if(source.rentableAreaSqm!==undefined){const total=pieces.reduce((n,b)=>n+geometryAreaSqm(b),0);let allocated=0;pieces.forEach((b,i)=>{b.rentableAreaSqm=i===pieces.length-1?source.rentableAreaSqm!-allocated:source.rentableAreaSqm!*geometryAreaSqm(b)/total;allocated+=b.rentableAreaSqm;});}
+  return applyChange(plan, "split", [source], pieces, details);
 }
 
 export function traceSpace(plan: DocumentData, code: string) {
@@ -162,13 +169,16 @@ export function spaceHistory(plan: DocumentData, code: string) {
   }
   const history = (plan.spaceChanges ?? []).filter(change => related.has(change.id));
   const lastChange = history.findLast(change => !change.reverted && change.before.some(item => item.id === space.id));
-  const status = plan.blocks.some(item => item.id === space.id) ? "active" :
+  const status = plan.blocks.some(item => item.id === space.id) ? "active" : plan.retiredSpaces?.some(item=>item.id===space.id)?"retired":
     lastChange?.kind === "merge" ? "merged" : "superseded";
   return { space, status, currentSpaceIds: currentSpaces.map(item => item.spaceCode), history };
 }
 
-export function contractLineage<T extends { spaceCode: string }>(plan: DocumentData, record: T) {
-  const { currentSpaces, history, visited } = traceSpace(plan, record.spaceCode);
+export function contractLineage<T extends { spaceCode: string; spaceCodes?:string[] }>(plan: DocumentData, record: T) {
+  const traces=[...new Set([record.spaceCode,...(record.spaceCodes??[])])].map(c=>traceSpace(plan,c));
+  const currentSpaces=[...new Map(traces.flatMap(t=>t.currentSpaces).map(b=>[b.id,b])).values()];
+  const history=[...new Map(traces.flatMap(t=>t.history).map(e=>[e.id,e])).values()];
+  const visited=new Set(traces.flatMap(t=>[...t.visited]));
   return {
     record, contractSpaceId: record.spaceCode,
     currentSpaceIds: currentSpaces.map(space => space.spaceCode), history, visited,

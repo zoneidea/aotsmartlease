@@ -1,0 +1,131 @@
+{
+  "demo": true,
+  "role": {
+    "id": "example-leasing",
+    "name": "Example Scoped Leasing",
+    "permissions": {
+      "dashboard": {
+        "view": true,
+        "edit": false,
+        "publish": false,
+        "export": false
+      },
+      "editor": {
+        "view": true,
+        "edit": false,
+        "publish": false,
+        "export": false
+      },
+      "viewer": {
+        "view": true,
+        "edit": false,
+        "publish": false,
+        "export": false
+      },
+      "tenants": {
+        "view": true,
+        "edit": true,
+        "publish": false,
+        "export": false
+      },
+      "reports": {
+        "view": true,
+        "edit": false,
+        "publish": false,
+        "export": false
+      },
+      "imports": {
+        "view": true,
+        "edit": true,
+        "publish": false,
+        "export": false
+      },
+      "admin": {
+        "view": false,
+        "edit": false,
+        "publish": false,
+        "export": false
+      }
+    },
+    "reportIds": [
+      "overview",
+      "revenue",
+      "occupancy",
+      "expiry",
+      "history"
+    ],
+    "importDatasets": [
+      "Tenants_Contracts",
+      "Monthly_Revenue"
+    ]
+  },
+  "user": {
+    "id": "example-user",
+    "name": "Demo Leasing User",
+    "email": "leasing@example.test",
+    "role": "example-leasing",
+    "enabled": true,
+    "accessScope": {
+      "kind": "floor",
+      "buildingId": "t2-main",
+      "floor": "Floor 3"
+    },
+    "reportIds": [
+      "expiry",
+      "history"
+    ],
+    "importDatasets": [
+      "Tenants_Contracts"
+    ]
+  },
+  "emailSettings": {
+    "enabled": false,
+    "to": [
+      "leasing@example.test"
+    ],
+    "cc": [],
+    "roleIds": [],
+    "frequency": "weekdays",
+    "time": "08:00",
+    "timezone": "Asia/Bangkok",
+    "weekday": 1,
+    "monthday": 1,
+    "ruleIds": [
+      "critical",
+      "warning",
+      "notice"
+    ],
+    "senderName": "DMK Space Alerts",
+    "replyTo": "leasing@example.test",
+    "format": "html",
+    "language": "en",
+    "priority": "normal",
+    "subject": "[DMK Alert] {{tier_label}}: {{count}} contracts",
+    "message": "Review {{space_id}} before expiry.",
+    "columns": [
+      "spaceId",
+      "tenant",
+      "contractNumber",
+      "expiryDate",
+      "floorplanLink"
+    ]
+  },
+  "reportIds": [
+    "overview",
+    "revenue",
+    "zoning",
+    "concession",
+    "occupancy",
+    "vacancy",
+    "expiry",
+    "history",
+    "audit",
+    "utilities",
+    "quality"
+  ],
+  "delivery": {
+    "sent": false,
+    "mode": "simulated"
+  },
+  "note": "Partial domain examples, not a complete Admin command or a real delivery receipt. No credentials or SMTP connection."
+}

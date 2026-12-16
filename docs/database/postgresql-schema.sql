@@ -534,3 +534,426 @@ CREATE TABLE IF NOT EXISTS expiry_alert_rules (
 );
 
 COMMIT;
+
+-- Editor revision upgrade, kept in sync with migrations/002_editor_revisions.sql
+-- Additive upgrade after postgresql-schema.sql baseline. No production execution by this repository.
+BEGIN;
+SET LOCAL search_path TO dmk_smartspace, public;
+CREATE TABLE IF NOT EXISTS schema_migrations(version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS plan_areas (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), external_id text NOT NULL UNIQUE,
+ level_id uuid NOT NULL REFERENCES levels(id) ON DELETE RESTRICT,
+ name text NOT NULL, survey_status text NOT NULL DEFAULT 'survey_required'
+ CHECK(survey_status IN ('survey_required','verified')), notes text NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS plan_scopes (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), external_id text NOT NULL UNIQUE,
+ level_id uuid NOT NULL REFERENCES levels(id) ON DELETE RESTRICT,
+ area_id uuid UNIQUE REFERENCES plan_areas(id) ON DELETE RESTRICT,
+ source_building text NOT NULL, source_floor text NOT NULL,
+ UNIQUE(source_building,source_floor)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS plan_scopes_main_level_uq ON plan_scopes(level_id) WHERE area_id IS NULL;
+INSERT INTO plan_scopes(external_id,level_id,source_building,source_floor)
+ SELECT 'legacy-level-'||l.id,l.id,b.name,l.name FROM levels l JOIN buildings b ON b.id=l.building_id
+ ON CONFLICT DO NOTHING;
+ALTER TABLE floor_plan_revisions ADD COLUMN IF NOT EXISTS scope_id uuid REFERENCES plan_scopes(id) ON DELETE RESTRICT;
+UPDATE floor_plan_revisions r SET scope_id=s.id FROM plan_scopes s WHERE r.scope_id IS NULL AND r.level_id=s.level_id AND s.area_id IS NULL;
+ALTER TABLE floor_plan_revisions ADD COLUMN IF NOT EXISTS boundary_geometry jsonb;
+ALTER TABLE floor_plan_revisions ADD COLUMN IF NOT EXISTS effective_on date;
+-- Areas are plan scopes within a level, not fictitious additional buildings or levels.
+ALTER TABLE floor_plan_revisions DROP CONSTRAINT IF EXISTS floor_plan_revisions_level_id_revision_no_key;
+CREATE UNIQUE INDEX IF NOT EXISTS floor_plan_scope_revision_uq ON floor_plan_revisions(scope_id,revision_no);
+DROP INDEX IF EXISTS floor_plan_one_published_revision_per_level_uq;
+CREATE TABLE IF NOT EXISTS plan_publications (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), scope_id uuid NOT NULL REFERENCES plan_scopes(id) ON DELETE RESTRICT,
+ revision_id uuid NOT NULL REFERENCES floor_plan_revisions(id) ON DELETE RESTRICT,
+ effective_on date NOT NULL, published_at timestamptz NOT NULL DEFAULT now(),
+ actor_id uuid REFERENCES app_users(id) ON DELETE RESTRICT, reason text NOT NULL CHECK(btrim(reason)<>''),
+ UNIQUE(scope_id,revision_id)
+);
+CREATE INDEX IF NOT EXISTS publications_effective_idx ON plan_publications(scope_id,effective_on DESC,published_at DESC);
+CREATE TABLE IF NOT EXISTS plan_drafts (
+ scope_id uuid PRIMARY KEY REFERENCES plan_scopes(id) ON DELETE RESTRICT,
+ revision_no bigint NOT NULL DEFAULT 0 CHECK(revision_no>=0),
+ base_revision_id uuid REFERENCES floor_plan_revisions(id) ON DELETE RESTRICT,
+ document jsonb NOT NULL CHECK(jsonb_typeof(document)='object'),
+ schema_version integer NOT NULL DEFAULT 2, updated_at timestamptz NOT NULL DEFAULT now(),
+ updated_by uuid REFERENCES app_users(id) ON DELETE RESTRICT
+);
+ALTER TABLE spaces DROP CONSTRAINT IF EXISTS spaces_lifecycle_status_check;
+ALTER TABLE spaces ADD CONSTRAINT spaces_lifecycle_status_check CHECK(lifecycle_status IN ('active','merged','superseded','retired'));
+ALTER TABLE spaces ADD COLUMN IF NOT EXISTS usage_kind text NOT NULL DEFAULT 'rentable'
+ CHECK(usage_kind IN ('rentable','common','closed'));
+ALTER TABLE spaces ADD COLUMN IF NOT EXISTS rentable_area_sqm numeric(14,4) CHECK(rentable_area_sqm>=0);
+CREATE TABLE IF NOT EXISTS space_code_reservations (
+ code_key text PRIMARY KEY CHECK(code_key=lower(btrim(code_key)) AND code_key<>''),
+ space_id uuid NOT NULL REFERENCES spaces(id) ON DELETE RESTRICT,
+ reserved_at timestamptz NOT NULL DEFAULT now()
+);
+INSERT INTO space_code_reservations(code_key,space_id) SELECT lower(btrim(space_code)),id FROM spaces ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS space_revision_geometry (
+ revision_id uuid NOT NULL REFERENCES floor_plan_revisions(id) ON DELETE RESTRICT,
+ space_id uuid NOT NULL REFERENCES spaces(id) ON DELETE RESTRICT,
+ geometry jsonb NOT NULL CHECK(jsonb_typeof(geometry)='object'),
+ measured_area_sqm numeric(14,4) NOT NULL CHECK(measured_area_sqm>0),
+ rentable_area_sqm numeric(14,4) CHECK(rentable_area_sqm>=0),
+ usage_kind text NOT NULL CHECK(usage_kind IN ('rentable','common','closed')),
+ PRIMARY KEY(revision_id,space_id)
+);
+CREATE TABLE IF NOT EXISTS lease_space_assignments (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), lease_id uuid NOT NULL REFERENCES leases(id) ON DELETE RESTRICT,
+ space_id uuid NOT NULL REFERENCES spaces(id) ON DELETE RESTRICT,
+ starts_on date NOT NULL, ends_on date, space_code_at_signing text NOT NULL,
+ footprint_at_signing jsonb, contract_area_sqm numeric(14,4) CHECK(contract_area_sqm>0),
+ CHECK(ends_on IS NULL OR ends_on>=starts_on),UNIQUE(lease_id,space_id,starts_on)
+);
+INSERT INTO lease_space_assignments(lease_id,space_id,starts_on,ends_on,space_code_at_signing,footprint_at_signing,contract_area_sqm)
+ SELECT l.id,l.space_id,l.starts_on,l.ends_on,coalesce(l.space_code_at_signing,s.space_code),l.footprint_at_signing,l.area_sqm
+ FROM leases l JOIN spaces s ON s.id=l.space_id ON CONFLICT DO NOTHING;
+CREATE INDEX IF NOT EXISTS lease_space_dates_idx ON lease_space_assignments(space_id,starts_on,ends_on);
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS opening_status text CHECK(opening_status IN ('open','not-open'));
+CREATE UNIQUE INDEX IF NOT EXISTS leases_contract_normalized_uq ON leases(lower(btrim(contract_number)));
+CREATE TABLE IF NOT EXISTS plan_command_receipts (
+ scope_id uuid NOT NULL REFERENCES plan_scopes(id) ON DELETE RESTRICT,
+ operation_id text NOT NULL, request_hash text NOT NULL,response jsonb NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(scope_id,operation_id)
+);
+CREATE TABLE IF NOT EXISTS occupancy_snapshots (
+ scope_id uuid NOT NULL REFERENCES plan_scopes(id) ON DELETE RESTRICT,
+ period date NOT NULL CHECK(extract(day FROM period)=1),
+ revision_id uuid REFERENCES floor_plan_revisions(id) ON DELETE RESTRICT,
+ rentable_units integer NOT NULL CHECK(rentable_units>=0), occupied_units integer NOT NULL CHECK(occupied_units BETWEEN 0 AND rentable_units),
+ vacant_units integer NOT NULL CHECK(vacant_units>=0),rentable_sqm numeric(14,4) NOT NULL CHECK(rentable_sqm>=0),
+ occupied_sqm numeric(14,4) NOT NULL CHECK(occupied_sqm BETWEEN 0 AND rentable_sqm),vacant_sqm numeric(14,4) NOT NULL CHECK(vacant_sqm>=0),
+ source text NOT NULL, billed_thb numeric(16,2) CHECK(billed_thb>=0), paid_thb numeric(16,2) CHECK(paid_thb>=0), sales_thb numeric(16,2) CHECK(sales_thb>=0),
+ space_states jsonb NOT NULL DEFAULT '[]'::jsonb CHECK(jsonb_typeof(space_states)='array'),contract_ids jsonb NOT NULL DEFAULT '[]'::jsonb CHECK(jsonb_typeof(contract_ids)='array'), PRIMARY KEY(scope_id,period)
+);
+CREATE OR REPLACE FUNCTION reject_immutable_change() RETURNS trigger LANGUAGE plpgsql AS $$
+ BEGIN RAISE EXCEPTION 'Immutable history cannot be updated or deleted'; END; $$;
+DO $$ DECLARE t text; BEGIN
+ FOREACH t IN ARRAY ARRAY['plan_publications','space_revision_geometry','space_code_reservations'] LOOP
+  IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgname=t||'_immutable') THEN
+   EXECUTE format('CREATE TRIGGER %I BEFORE UPDATE OR DELETE ON %I FOR EACH ROW EXECUTE FUNCTION reject_immutable_change()',t||'_immutable',t);
+  END IF;
+ END LOOP;
+END $$;
+CREATE OR REPLACE FUNCTION protect_published_revision() RETURNS trigger LANGUAGE plpgsql AS $$
+ BEGIN IF OLD.status='published' OR EXISTS(SELECT 1 FROM plan_publications WHERE revision_id=OLD.id)
+ THEN RAISE EXCEPTION 'Published revision is immutable; create a new revision'; END IF;
+ IF TG_OP='DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF; END; $$;
+DROP TRIGGER IF EXISTS published_revision_immutable ON floor_plan_revisions;
+CREATE TRIGGER published_revision_immutable BEFORE UPDATE OR DELETE ON floor_plan_revisions FOR EACH ROW EXECUTE FUNCTION protect_published_revision();
+CREATE OR REPLACE FUNCTION protect_assignment_signing() RETURNS trigger LANGUAGE plpgsql AS $$
+ BEGIN IF TG_OP='DELETE' OR ROW(OLD.lease_id,OLD.space_id,OLD.space_code_at_signing,OLD.footprint_at_signing,OLD.contract_area_sqm,OLD.starts_on)
+ IS DISTINCT FROM ROW(NEW.lease_id,NEW.space_id,NEW.space_code_at_signing,NEW.footprint_at_signing,NEW.contract_area_sqm,NEW.starts_on)
+ THEN RAISE EXCEPTION 'Signing assignment is immutable; record an amendment'; END IF; RETURN NEW; END; $$;
+DROP TRIGGER IF EXISTS assignment_signing_immutable ON lease_space_assignments;
+CREATE TRIGGER assignment_signing_immutable BEFORE UPDATE OR DELETE ON lease_space_assignments FOR EACH ROW EXECUTE FUNCTION protect_assignment_signing();
+INSERT INTO schema_migrations(version) VALUES('002_editor_revisions') ON CONFLICT DO NOTHING;
+COMMIT;
+
+-- Reference drawing upgrade, kept in sync with migrations/003_reference_drawings.sql
+-- Additive reference-image provenance; never changes space IDs or signed contracts.
+BEGIN;
+SET LOCAL search_path TO dmk_smartspace, public;
+ALTER TABLE media_assets ADD COLUMN IF NOT EXISTS pixel_width integer CHECK(pixel_width > 0);
+ALTER TABLE media_assets ADD COLUMN IF NOT EXISTS pixel_height integer CHECK(pixel_height > 0);
+ALTER TABLE spaces ADD COLUMN IF NOT EXISTS drawing_code text;
+ALTER TABLE spaces ADD COLUMN IF NOT EXISTS drawing_area_sqm numeric(14,4) CHECK(drawing_area_sqm >= 0);
+ALTER TABLE spaces ADD COLUMN IF NOT EXISTS source_drawing_asset_id uuid REFERENCES media_assets(id) ON DELETE RESTRICT;
+-- A drawing code is not a globally unique Space ID. Preserve duplicate printed codes across drawings.
+CREATE INDEX IF NOT EXISTS spaces_drawing_code_idx ON spaces(drawing_code);
+CREATE TABLE IF NOT EXISTS plan_reference_panels (
+ scope_id uuid NOT NULL REFERENCES plan_scopes(id) ON DELETE RESTRICT,
+ panel_key text NOT NULL,
+ asset_id uuid NOT NULL REFERENCES media_assets(id) ON DELETE RESTRICT,
+ x_plan_units numeric NOT NULL, y_plan_units numeric NOT NULL,
+ width_plan_units numeric NOT NULL CHECK(width_plan_units > 0),
+ height_plan_units numeric NOT NULL CHECK(height_plan_units > 0),
+ calibration_status text NOT NULL DEFAULT 'unverified' CHECK(calibration_status IN ('unverified','verified')),
+ notes text NOT NULL DEFAULT '',
+ PRIMARY KEY(scope_id,panel_key)
+);
+INSERT INTO schema_migrations(version) VALUES('003_reference_drawings') ON CONFLICT DO NOTHING;
+COMMIT;
+
+
+-- Data Import: proposed production migration; not executed by the browser demo.
+BEGIN;
+SET LOCAL search_path TO dmk_smartspace, public;
+
+CREATE TABLE IF NOT EXISTS import_batches (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  external_id text NOT NULL UNIQUE,
+  dataset text NOT NULL CHECK (dataset IN ('Tenants_Contracts','Monthly_Revenue','Utility_Meters')),
+  mode text NOT NULL CHECK (mode IN ('insert','update')),
+  file_name text NOT NULL,
+  file_sha256 char(64) NOT NULL,
+  sheet_name text NOT NULL,
+  request_sha256 char(64) NOT NULL,
+  workspace_fingerprint char(64) NOT NULL,
+  imported_by uuid REFERENCES app_users(id) ON DELETE RESTRICT,
+  actor_label text NOT NULL,
+  imported_at timestamptz NOT NULL DEFAULT now(),
+  imported_rows integer NOT NULL CHECK (imported_rows >= 0),
+  skipped_rows integer NOT NULL CHECK (skipped_rows >= 0),
+  status text NOT NULL CHECK (status IN ('Completed','Completed with skips')),
+  CHECK (file_sha256 ~ '^[a-f0-9]{64}$'),
+  CHECK (request_sha256 ~ '^[a-f0-9]{64}$')
+);
+CREATE INDEX IF NOT EXISTS import_batches_date_idx ON import_batches(imported_at DESC);
+
+CREATE TABLE IF NOT EXISTS import_rows (
+  batch_id uuid NOT NULL REFERENCES import_batches(id) ON DELETE RESTRICT,
+  row_number integer NOT NULL CHECK (row_number >= 2),
+  status text NOT NULL CHECK (status IN ('Imported','Skipped')),
+  issues jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(issues) = 'array'),
+  before_snapshot jsonb,
+  after_snapshot jsonb,
+  PRIMARY KEY (batch_id, row_number)
+);
+
+ALTER TABLE monthly_revenue ADD COLUMN IF NOT EXISTS paid_thb numeric(14,2) CHECK (paid_thb >= 0);
+ALTER TABLE monthly_revenue ADD COLUMN IF NOT EXISTS gross_sales_thb numeric(14,2) CHECK (gross_sales_thb >= 0);
+ALTER TABLE monthly_revenue ADD COLUMN IF NOT EXISTS lease_id uuid REFERENCES leases(id) ON DELETE RESTRICT;
+ALTER TABLE monthly_revenue ADD COLUMN IF NOT EXISTS source_reference text;
+ALTER TABLE monthly_revenue ADD COLUMN IF NOT EXISTS remark text NOT NULL DEFAULT '';
+ALTER TABLE monthly_revenue ADD COLUMN IF NOT EXISTS import_batch_id uuid REFERENCES import_batches(id) ON DELETE RESTRICT;
+ALTER TABLE monthly_revenue ADD COLUMN IF NOT EXISTS import_row_number integer;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS import_batch_id uuid REFERENCES import_batches(id) ON DELETE RESTRICT;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS import_row_number integer;
+
+CREATE TABLE IF NOT EXISTS utility_meter_readings (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  utility_system_id uuid NOT NULL REFERENCES utility_systems(id) ON DELETE RESTRICT,
+  reading_date date NOT NULL,
+  reading numeric(16,4) NOT NULL CHECK (reading >= 0),
+  unit text NOT NULL CHECK (unit IN ('kWh','m3','RT','m3/h')),
+  status text NOT NULL CHECK (status IN ('Normal','Active','Available','Offline')),
+  import_batch_id uuid NOT NULL REFERENCES import_batches(id) ON DELETE RESTRICT,
+  import_row_number integer NOT NULL CHECK (import_row_number >= 2),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (utility_system_id, reading_date),
+  FOREIGN KEY (import_batch_id, import_row_number) REFERENCES import_rows(batch_id, row_number) ON DELETE RESTRICT
+);
+CREATE INDEX IF NOT EXISTS utility_meter_readings_date_idx ON utility_meter_readings(utility_system_id, reading_date DESC);
+
+-- Service transaction requirements (not implemented as fake database guarantees):
+-- 1. Authenticate/RBAC; lock scope revisions and the meter's entire reading range.
+-- 2. Resolve global Space_ID to spaces.id, preserving original lease identities.
+-- 3. Revalidate preview fingerprint, duplicates, contract dates and meter assignment.
+-- 4. Insert batch + row snapshots, apply accepted rows, and append audit_log atomically.
+-- 5. Use monthly_revenue.source='imported'; update only with explicit reviewed mode.
+-- 6. A meter reference is globally assigned to a single space/kind by the service.
+--    Cumulative power/water readings must be checked against both neighboring dates.
+-- 7. Retain before/after snapshots; restrict direct DELETE/UPDATE grants on audit tables.
+-- 8. No source files or credentials are stored by the demo. Production file retention
+--    belongs in private object storage with an approved access/retention policy.
+COMMIT;
+
+
+-- Proposed production extension; the browser DEMO does not execute SQL.
+BEGIN;
+SET LOCAL search_path TO dmk_smartspace, public;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS ptax_monthly_thb numeric(14,2) CHECK (ptax_monthly_thb >= 0);
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS tsc_monthly_thb numeric(14,2) CHECK (tsc_monthly_thb >= 0);
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS revenue_share_pct numeric(5,2) CHECK (revenue_share_pct BETWEEN 0 AND 100);
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS concession_rule text CHECK (concession_rule IN ('fixed-only','max-share-minimum','share-only','minimum-only'));
+ALTER TABLE audit_log ADD COLUMN IF NOT EXISTS actor_label text;
+ALTER TABLE audit_log ADD COLUMN IF NOT EXISTS actor_ip inet;
+ALTER TABLE audit_log ADD COLUMN IF NOT EXISTS module_key text;
+CREATE INDEX IF NOT EXISTS audit_log_module_created_idx ON audit_log(module_key,created_at DESC);
+-- NULL financial inputs mean unknown; do not backfill with zero or inferred rates.
+-- Monthly charges are signed THB/month amounts, not statutory percentage defaults.
+-- Current terms support estimates only. Historical invoices need immutable line
+-- items/effective terms in the real service; never recalculate past invoices from
+-- an edited lease. Reported monthly_revenue and frozen snapshots stay unchanged.
+-- Existing tables provide occupancy, meter history, import results and lineage.
+-- Derived KPIs need no duplicate dashboard/report tables. Preserve original lease
+-- IDs and signing snapshots through Merge/Split and avoid double-counting sources.
+-- Report view/export requests append audit records with authenticated actor/IP in
+-- production. Client Demo Admin records are not proof of 90-day secure retention.
+COMMIT;
+
+
+-- Proposed production migration. NOT executed by the browser-local DEMO.
+-- Apply after baseline + 002-005. New databases can use the complete baseline.
+BEGIN;
+SET LOCAL search_path TO dmk_smartspace, public;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS renewed_from_id uuid REFERENCES leases(id) ON DELETE RESTRICT;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS renewal_root_id uuid REFERENCES leases(id) ON DELETE RESTRICT;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS renewal_reason text;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS signing_legal_name text;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS signing_shop_name text;
+ALTER TABLE leases ADD COLUMN IF NOT EXISTS expiry_alert_inherit boolean NOT NULL DEFAULT true;
+CREATE UNIQUE INDEX IF NOT EXISTS leases_one_successor_idx ON leases(renewed_from_id) WHERE renewed_from_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS leases_renewal_root_idx ON leases(renewal_root_id, starts_on);
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='lease_renewal_not_self' AND conrelid='leases'::regclass) THEN
+    ALTER TABLE leases ADD CONSTRAINT lease_renewal_not_self CHECK (renewed_from_id IS NULL OR renewed_from_id <> id);
+  END IF;
+END $$;
+
+ALTER TABLE lease_security_deposits ALTER COLUMN months TYPE numeric(5,2);
+ALTER TABLE lease_security_deposits DROP CONSTRAINT IF EXISTS lease_security_deposits_months_check;
+ALTER TABLE lease_security_deposits ADD CONSTRAINT lease_security_deposits_months_check CHECK (months BETWEEN 0 AND 60);
+ALTER TABLE lease_security_deposits ADD COLUMN IF NOT EXISTS amount_thb numeric(14,2) CHECK (amount_thb >= 0);
+-- NULL legacy amount means unknown; never backfill from an unverified rent basis.
+CREATE TABLE IF NOT EXISTS lease_alert_days (
+  lease_id uuid NOT NULL REFERENCES leases(id) ON DELETE RESTRICT,
+  days_before integer NOT NULL CHECK (days_before BETWEEN 1 AND 365),
+  PRIMARY KEY (lease_id, days_before)
+);
+CREATE TABLE IF NOT EXISTS lease_documents (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  external_id text UNIQUE,
+  lease_id uuid NOT NULL REFERENCES leases(id) ON DELETE RESTRICT,
+  asset_id uuid NOT NULL REFERENCES media_assets(id) ON DELETE RESTRICT,
+  document_kind text NOT NULL CHECK (document_kind IN ('lease','renewal','addendum')),
+  page_count integer NOT NULL CHECK (page_count BETWEEN 1 AND 200),
+  supersedes_document_id uuid REFERENCES lease_documents(id) ON DELETE RESTRICT,
+  uploaded_by uuid REFERENCES app_users(id) ON DELETE RESTRICT,
+  uploaded_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS lease_documents_lease_idx ON lease_documents(lease_id, uploaded_at DESC);
+CREATE TABLE IF NOT EXISTS lease_command_receipts (
+  operation_id text PRIMARY KEY,
+  action text NOT NULL CHECK (action IN ('create','update','renew')),
+  lease_id uuid NOT NULL REFERENCES leases(id) ON DELETE RESTRICT,
+  source_lease_id uuid REFERENCES leases(id) ON DELETE RESTRICT,
+  actor_id uuid NOT NULL REFERENCES app_users(id) ON DELETE RESTRICT,
+  reason text NOT NULL CHECK (length(btrim(reason)) BETWEEN 1 AND 1000),
+  request_hash text NOT NULL CHECK (request_hash ~ '^[a-f0-9]{64}$'),
+  before_snapshot jsonb,
+  after_snapshot jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+-- Existing tenants.contact_name/phone/email/logo_asset_id store the mutable profile.
+-- Existing lease_space_assignments/signing_footprint retain original Space IDs and
+-- shapes; existing space-change participants resolve current descendants.
+-- In one authenticated API transaction: lock all current descendant spaces and
+-- affected leases, validate date overlap INCLUDING scheduled terms, ensure a
+-- renewal starts after its predecessor, is related to its original spaces, and
+-- has no renewal cycle. Capture immutable party/geometry snapshots at signing.
+-- Preserve old lease rows, PDF versions and imported accounting references.
+-- Enforce same-lease document supersession, checksum, MIME, <=20 MB, private asset
+-- permissions and malware scanning in the real upload pipeline. No verification
+-- status is inferred from a filename or user-selected document kind.
+-- Protect command receipts, signing snapshots and document versions against
+-- update/delete by the application role. Existing legacy rows may lack snapshots.
+-- Effective phase is derived at Asia/Bangkok business date: ended => Expired;
+-- future Active/Expiring or renewal => Scheduled; standalone Pending => pipeline.
+-- Production jobs/events invalidate caches and append authenticated audit records.
+COMMIT;
+
+
+-- Proposed production extension; the browser DEMO never executes this SQL.
+BEGIN;
+SET LOCAL search_path TO dmk_smartspace, public;
+ALTER TABLE role_permissions DROP CONSTRAINT IF EXISTS role_permissions_module_key_check;
+ALTER TABLE role_permissions ADD CONSTRAINT role_permissions_module_key_check CHECK(module_key IN ('dashboard','editor','viewer','tenants','reports','imports','admin'));
+INSERT INTO role_permissions(role_id,module_key,can_view,can_edit,can_publish,can_delete_export)
+ SELECT role_id,'dashboard',can_view,false,false,false FROM role_permissions WHERE module_key='reports' ON CONFLICT DO NOTHING;
+INSERT INTO role_permissions(role_id,module_key,can_view,can_edit,can_publish,can_delete_export)
+ SELECT r.id,'imports',coalesce(r.code='Admin' AND p.can_view AND p.can_edit AND p.can_publish AND p.can_delete_export,false),
+ coalesce(r.code='Admin' AND p.can_view AND p.can_edit AND p.can_publish AND p.can_delete_export,false),
+ coalesce(r.code='Admin' AND p.can_view AND p.can_edit AND p.can_publish AND p.can_delete_export,false),
+ coalesce(r.code='Admin' AND p.can_view AND p.can_edit AND p.can_publish AND p.can_delete_export,false)
+ FROM roles r LEFT JOIN role_permissions p ON p.role_id=r.id AND p.module_key='admin' ON CONFLICT DO NOTHING;
+ALTER TABLE roles ADD COLUMN IF NOT EXISTS report_scope_mode text NOT NULL DEFAULT 'all' CHECK(report_scope_mode IN ('all','custom'));
+ALTER TABLE roles ADD COLUMN IF NOT EXISTS import_scope_mode text NOT NULL DEFAULT 'all' CHECK(import_scope_mode IN ('all','custom'));
+ALTER TABLE app_users ADD COLUMN IF NOT EXISTS report_scope_mode text NOT NULL DEFAULT 'inherit' CHECK(report_scope_mode IN ('inherit','custom'));
+ALTER TABLE app_users ADD COLUMN IF NOT EXISTS import_scope_mode text NOT NULL DEFAULT 'inherit' CHECK(import_scope_mode IN ('inherit','custom'));
+CREATE TABLE IF NOT EXISTS role_report_access (
+ role_id uuid NOT NULL REFERENCES roles(id) ON DELETE RESTRICT,
+ report_key text NOT NULL CHECK(report_key IN ('overview','revenue','zoning','concession','occupancy','vacancy','expiry','history','audit','utilities','quality')),
+ PRIMARY KEY(role_id,report_key)
+);
+CREATE TABLE IF NOT EXISTS role_import_access (
+ role_id uuid NOT NULL REFERENCES roles(id) ON DELETE RESTRICT,
+ dataset_key text NOT NULL CHECK(dataset_key IN ('Tenants_Contracts','Monthly_Revenue','Utility_Meters')),
+ PRIMARY KEY(role_id,dataset_key)
+);
+CREATE TABLE IF NOT EXISTS user_report_access (
+ user_id uuid NOT NULL REFERENCES app_users(id) ON DELETE RESTRICT,
+ report_key text NOT NULL CHECK(report_key IN ('overview','revenue','zoning','concession','occupancy','vacancy','expiry','history','audit','utilities','quality')),
+ PRIMARY KEY(user_id,report_key)
+);
+CREATE TABLE IF NOT EXISTS user_import_access (
+ user_id uuid NOT NULL REFERENCES app_users(id) ON DELETE RESTRICT,
+ dataset_key text NOT NULL CHECK(dataset_key IN ('Tenants_Contracts','Monthly_Revenue','Utility_Meters')),
+ PRIMARY KEY(user_id,dataset_key)
+);
+CREATE TABLE IF NOT EXISTS user_location_access (
+ user_id uuid PRIMARY KEY REFERENCES app_users(id) ON DELETE RESTRICT,
+ scope_kind text NOT NULL CHECK(scope_kind IN ('all','terminal','building','floor','legacy')),
+ terminal_id uuid REFERENCES terminals(id) ON DELETE RESTRICT,
+ building_id uuid REFERENCES buildings(id) ON DELETE RESTRICT,
+ plan_scope_id uuid REFERENCES plan_scopes(id) ON DELETE RESTRICT,
+ legacy_label text,
+ CHECK (
+  (scope_kind='all' AND terminal_id IS NULL AND building_id IS NULL AND plan_scope_id IS NULL) OR
+  (scope_kind='terminal' AND terminal_id IS NOT NULL AND building_id IS NULL AND plan_scope_id IS NULL) OR
+  (scope_kind='building' AND terminal_id IS NULL AND building_id IS NOT NULL AND plan_scope_id IS NULL) OR
+  (scope_kind='floor' AND terminal_id IS NULL AND building_id IS NOT NULL AND plan_scope_id IS NOT NULL) OR
+  (scope_kind='legacy' AND legacy_label IS NOT NULL AND terminal_id IS NULL AND building_id IS NULL AND plan_scope_id IS NULL)
+ )
+);
+CREATE TABLE IF NOT EXISTS expiry_email_settings (
+ venue_id uuid PRIMARY KEY REFERENCES venues(id) ON DELETE RESTRICT,
+ schedule_enabled boolean NOT NULL DEFAULT false,
+ to_addresses text[] NOT NULL DEFAULT '{}', cc_addresses text[] NOT NULL DEFAULT '{}',
+ frequency text NOT NULL DEFAULT 'weekdays' CHECK(frequency IN ('daily','weekdays','weekly','monthly')),
+ scheduled_time time NOT NULL DEFAULT '08:00', timezone text NOT NULL DEFAULT 'Asia/Bangkok' CHECK(timezone='Asia/Bangkok'),
+ weekday smallint NOT NULL DEFAULT 1 CHECK(weekday BETWEEN 0 AND 6),
+ monthday smallint NOT NULL DEFAULT 1 CHECK(monthday BETWEEN 1 AND 28),
+ sender_name text NOT NULL, reply_to text,
+ output_format text NOT NULL DEFAULT 'html' CHECK(output_format IN ('html','text','html-pdf')),
+ language text NOT NULL DEFAULT 'en' CHECK(language IN ('en','th')),
+ priority text NOT NULL DEFAULT 'normal' CHECK(priority IN ('normal','high')),
+ subject_template text NOT NULL CHECK(length(subject_template) BETWEEN 1 AND 240 AND position(chr(10) IN subject_template)=0 AND position(chr(13) IN subject_template)=0),
+ opening_message text NOT NULL DEFAULT '' CHECK(length(opening_message)<=4000),
+ table_columns text[] NOT NULL DEFAULT ARRAY['spaceId','tenant','contractNumber','expiryDate','floorplanLink'],
+ revision bigint NOT NULL DEFAULT 0,
+ updated_by uuid REFERENCES app_users(id) ON DELETE RESTRICT,
+ updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS expiry_email_role_recipients (
+ venue_id uuid NOT NULL REFERENCES expiry_email_settings(venue_id) ON DELETE RESTRICT,
+ role_id uuid NOT NULL REFERENCES roles(id) ON DELETE RESTRICT,
+ PRIMARY KEY(venue_id,role_id)
+);
+CREATE TABLE IF NOT EXISTS expiry_email_rule_bindings (
+ venue_id uuid NOT NULL REFERENCES expiry_email_settings(venue_id) ON DELETE RESTRICT,
+ rule_id uuid NOT NULL REFERENCES expiry_alert_rules(id) ON DELETE RESTRICT,
+ PRIMARY KEY(venue_id,rule_id)
+);
+-- Optional real-service outbox. No such jobs are enqueued/sent by the DEMO.
+CREATE TABLE IF NOT EXISTS notification_outbox (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ venue_id uuid NOT NULL REFERENCES expiry_email_settings(venue_id) ON DELETE RESTRICT,
+ idempotency_key text NOT NULL UNIQUE,
+ scheduled_for timestamptz NOT NULL,
+ recipient text NOT NULL,
+ status text NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','processing','sent','failed','skipped')),
+ payload_snapshot jsonb NOT NULL,
+ attempts integer NOT NULL DEFAULT 0 CHECK(attempts>=0),
+ provider_message_id text, last_error text,
+ created_at timestamptz NOT NULL DEFAULT now(), sent_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS notification_outbox_due_idx ON notification_outbox(status,scheduled_for);
+-- Service checks: authenticated actor, expected configuration revision, normalized
+-- unique identities, valid FK ancestry, at least one enabled admin, valid email
+-- addresses/counts, supported distinct columns/tokens, enabled selected tiers,
+-- and nonempty recipients before enabling a production schedule.
+-- User overrides INTERSECT the role grants; missing View denies module actions.
+-- Unknown legacy text scopes grant no location rows until reviewed. Preserve
+-- user_roles.scope_label for migration; map Pier/Bus Gate labels to plan_scopes.
+-- Role recipients receive only contracts within their location scope; explicit
+-- To/CC recipients are workspace recipients. Apply this filter before rendering.
+-- SMTP/OAuth credentials belong in server secret storage, never these tables,
+-- browser storage, mock JSON, logs or frontend environment variables.
+-- A worker must honor timezone/frequency, idempotency, retry/backoff and current
+-- disabled status; do not treat browser mock test events as delivery evidence.
+COMMIT;

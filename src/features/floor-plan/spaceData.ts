@@ -1,4 +1,6 @@
-import { commercialDemo, contractSpaceStatus, spaceCodeKey, tenantMatchesLocation, type Tenant } from "@/lib/commercialDemo";
+import { leaseStatus } from "@/lib/leaseLifecycle";
+import { commitLease } from "@/lib/leaseClient";
+import { commercialDemo, spaceCodeKey, tenantMatchesLocation, type Tenant } from "@/lib/commercialDemo";
 import type { PlanLocation } from "@/lib/floorPlanApi";
 import { z } from "zod";
 import { traceSpace } from "@/lib/spaceLineage";
@@ -23,7 +25,7 @@ export function daysUntilExpiry(tenant?: Tenant) {
 }
 
 export function displayedStatus(space: Block, tenant?: Tenant) {
-  return tenant ? contractSpaceStatus(tenant.contractStatus) : space.status;
+  return tenant ? leaseStatus(tenant) : space.status;
 }
 
 export type LeaseInput = Pick<Tenant, "tenantName" | "shopName" | "contact" | "contractNumber" | "startDate" | "endDate" | "rentalRate" | "areaSqm" | "remark">;
@@ -33,6 +35,7 @@ const isoDate = z.iso.date();
 export async function issueDemoLease(location: PlanLocation, spaceId: string, value: LeaseInput) {
   const plan = await commercialDemo.loadDocument(location.building, location.floor);
   const space = plan.blocks.find(block => block.id === spaceId && block.visible);
+  if(space&&(space.usage==="common"||space.usage==="closed"))throw new Error("This is not a rentable space.");
   if (!space || space.status !== "Vacant") throw new Error("This space is no longer available for a contract.");
   const tenants = commercialDemo.loadTenants();
   if (tenants.some(tenant => tenantMatchesLocation(tenant, location) &&
@@ -55,7 +58,7 @@ export async function issueDemoLease(location: PlanLocation, spaceId: string, va
   }
   const lease: Tenant = {
     ...value, tenantName, shopName, contractNumber,
-    id: createBlockId(), spaceCode: space.spaceCode, location, contractStatus: "Pending",
+    id: createBlockId(),spaceId:space.id,spaceCodes:[space.spaceCode],signingSpaceIds:[space.id],signingGeometry:[structuredClone(space)], spaceCode: space.spaceCode, location, contractStatus: "Pending",
   };
-  commercialDemo.saveTenants([...tenants, lease]);
+  await commitLease({ operationId: createBlockId(), action: "create", tenant: lease, reason: "Issue lease from Floor Plan" });
 }

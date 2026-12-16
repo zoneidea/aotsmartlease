@@ -1,0 +1,6280 @@
+[
+  {
+    "locationId": "t2-main-f1",
+    "building": "Terminal 2",
+    "floor": "Floor 1",
+    "source": "DEMO historical snapshot - fixed baseline, not live geometry",
+    "periods": [
+      {
+        "period": "2025-12",
+        "asOf": "2025-12-31",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-01",
+        "asOf": "2026-01-31",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-02",
+        "asOf": "2026-02-28",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-03",
+        "asOf": "2026-03-31",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-04",
+        "asOf": "2026-04-30",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-05",
+        "asOf": "2026-05-31",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-06",
+        "asOf": "2026-06-30",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-07",
+        "asOf": "2026-07-31",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-08",
+        "asOf": "2026-08-31",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-09",
+        "asOf": "2026-09-30",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-10",
+        "asOf": "2026-10-31",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      },
+      {
+        "period": "2026-11",
+        "asOf": "2026-11-30",
+        "vacantUnits": 4,
+        "vacantSqm": 470.87999999999994,
+        "billedThb": 524500,
+        "paidThb": 498275,
+        "salesThb": 2622500,
+        "spaceStates": [
+          {
+            "spaceId": "r04",
+            "spaceCode": "R04",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "f09",
+            "spaceCode": "F09",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "l02",
+            "spaceCode": "L02",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 98.56
+          },
+          {
+            "spaceId": "b11",
+            "spaceCode": "B11",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 92
+          },
+          {
+            "spaceId": "k16",
+            "spaceCode": "K16",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k17",
+            "spaceCode": "K17",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 70.72
+          },
+          {
+            "spaceId": "r18",
+            "spaceCode": "R18",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 74.88
+          },
+          {
+            "spaceId": "k20",
+            "spaceCode": "K20",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 64
+          },
+          {
+            "spaceId": "k5",
+            "spaceCode": "K5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 65.28
+          },
+          {
+            "spaceId": "k6",
+            "spaceCode": "K6",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 51.2
+          },
+          {
+            "spaceId": "k10",
+            "spaceCode": "K10",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 224.64
+          },
+          {
+            "spaceId": "k12",
+            "spaceCode": "K12",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 112.32
+          },
+          {
+            "spaceId": "k25",
+            "spaceCode": "K25",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 106.08
+          },
+          {
+            "spaceId": "k31",
+            "spaceCode": "K31",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 1200.48
+          }
+        ],
+        "contractIds": [
+          "tenant-r04",
+          "tenant-f09",
+          "tenant-l02",
+          "tenant-b11",
+          "tenant-k17",
+          "tenant-r18",
+          "tenant-k6",
+          "tenant-k12",
+          "tenant-k31"
+        ]
+      }
+    ]
+  },
+  {
+    "locationId": "t2-main-f2",
+    "building": "Terminal 2",
+    "floor": "Floor 2",
+    "source": "DEMO historical snapshot - fixed baseline, not live geometry",
+    "periods": [
+      {
+        "period": "2025-12",
+        "asOf": "2025-12-31",
+        "vacantUnits": 4,
+        "vacantSqm": 858,
+        "billedThb": 264000,
+        "paidThb": 250800,
+        "salesThb": 1320000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "past-lease-t2-main-f2-space-1"
+        ]
+      },
+      {
+        "period": "2026-01",
+        "asOf": "2026-01-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-02",
+        "asOf": "2026-02-28",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-03",
+        "asOf": "2026-03-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-04",
+        "asOf": "2026-04-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-05",
+        "asOf": "2026-05-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-06",
+        "asOf": "2026-06-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-07",
+        "asOf": "2026-07-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-08",
+        "asOf": "2026-08-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-09",
+        "asOf": "2026-09-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-10",
+        "asOf": "2026-10-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      },
+      {
+        "period": "2026-11",
+        "asOf": "2026-11-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f2-space-1",
+            "spaceCode": "T2MAINF2-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-2",
+            "spaceCode": "T2MAINF2-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-3",
+            "spaceCode": "T2MAINF2-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-4",
+            "spaceCode": "T2MAINF2-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-5",
+            "spaceCode": "T2MAINF2-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f2-space-6",
+            "spaceCode": "T2MAINF2-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f2-space-7",
+            "spaceCode": "T2MAINF2-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f2-space-1",
+          "lease-t2-main-f2-space-2",
+          "lease-t2-main-f2-space-4"
+        ]
+      }
+    ]
+  },
+  {
+    "locationId": "t2-main-f3",
+    "building": "Terminal 2",
+    "floor": "Floor 3",
+    "source": "DEMO historical snapshot - fixed baseline, not live geometry",
+    "periods": [
+      {
+        "period": "2025-12",
+        "asOf": "2025-12-31",
+        "vacantUnits": 4,
+        "vacantSqm": 858,
+        "billedThb": 264000,
+        "paidThb": 250800,
+        "salesThb": 1320000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "past-lease-t2-main-f3-space-1"
+        ]
+      },
+      {
+        "period": "2026-01",
+        "asOf": "2026-01-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-02",
+        "asOf": "2026-02-28",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-03",
+        "asOf": "2026-03-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-04",
+        "asOf": "2026-04-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-05",
+        "asOf": "2026-05-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-06",
+        "asOf": "2026-06-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-07",
+        "asOf": "2026-07-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-08",
+        "asOf": "2026-08-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-09",
+        "asOf": "2026-09-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-10",
+        "asOf": "2026-10-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      },
+      {
+        "period": "2026-11",
+        "asOf": "2026-11-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f3-space-1",
+            "spaceCode": "T2MAINF3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-2",
+            "spaceCode": "T2MAINF3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-3",
+            "spaceCode": "T2MAINF3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-4",
+            "spaceCode": "T2MAINF3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-5",
+            "spaceCode": "T2MAINF3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f3-space-6",
+            "spaceCode": "T2MAINF3-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f3-space-7",
+            "spaceCode": "T2MAINF3-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f3-space-1",
+          "lease-t2-main-f3-space-2",
+          "lease-t2-main-f3-space-4"
+        ]
+      }
+    ]
+  },
+  {
+    "locationId": "t2-main-f4",
+    "building": "Terminal 2",
+    "floor": "Floor 4",
+    "source": "DEMO historical snapshot - fixed baseline, not live geometry",
+    "periods": [
+      {
+        "period": "2025-12",
+        "asOf": "2025-12-31",
+        "vacantUnits": 4,
+        "vacantSqm": 858,
+        "billedThb": 264000,
+        "paidThb": 250800,
+        "salesThb": 1320000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "past-lease-t2-main-f4-space-1"
+        ]
+      },
+      {
+        "period": "2026-01",
+        "asOf": "2026-01-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-02",
+        "asOf": "2026-02-28",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-03",
+        "asOf": "2026-03-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-04",
+        "asOf": "2026-04-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-05",
+        "asOf": "2026-05-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-06",
+        "asOf": "2026-06-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-07",
+        "asOf": "2026-07-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-08",
+        "asOf": "2026-08-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-09",
+        "asOf": "2026-09-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-10",
+        "asOf": "2026-10-31",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      },
+      {
+        "period": "2026-11",
+        "asOf": "2026-11-30",
+        "vacantUnits": 1,
+        "vacantSqm": 198,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-main-f4-space-1",
+            "spaceCode": "T2MAINF4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-2",
+            "spaceCode": "T2MAINF4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-3",
+            "spaceCode": "T2MAINF4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-4",
+            "spaceCode": "T2MAINF4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-5",
+            "spaceCode": "T2MAINF4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-main-f4-space-6",
+            "spaceCode": "T2MAINF4-6",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 198
+          },
+          {
+            "spaceId": "t2-main-f4-space-7",
+            "spaceCode": "T2MAINF4-7",
+            "status": "Vacant",
+            "usage": "common",
+            "geometryAreaSqm": 184.2113633453846
+          }
+        ],
+        "contractIds": [
+          "lease-t2-main-f4-space-1",
+          "lease-t2-main-f4-space-2",
+          "lease-t2-main-f4-space-4"
+        ]
+      }
+    ]
+  },
+  {
+    "locationId": "t2-p3",
+    "building": "Terminal 2",
+    "floor": "Floor 3 - Pier 3",
+    "source": "DEMO historical snapshot - fixed baseline, not live geometry",
+    "periods": [
+      {
+        "period": "2025-12",
+        "asOf": "2025-12-31",
+        "vacantUnits": 3,
+        "vacantSqm": 660,
+        "billedThb": 264000,
+        "paidThb": 250800,
+        "salesThb": 1320000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "past-lease-t2-p3-space-1"
+        ]
+      },
+      {
+        "period": "2026-01",
+        "asOf": "2026-01-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-02",
+        "asOf": "2026-02-28",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-03",
+        "asOf": "2026-03-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-04",
+        "asOf": "2026-04-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-05",
+        "asOf": "2026-05-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-06",
+        "asOf": "2026-06-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-07",
+        "asOf": "2026-07-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-08",
+        "asOf": "2026-08-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-09",
+        "asOf": "2026-09-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-10",
+        "asOf": "2026-10-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      },
+      {
+        "period": "2026-11",
+        "asOf": "2026-11-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p3-space-1",
+            "spaceCode": "T2P3-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-2",
+            "spaceCode": "T2P3-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-3",
+            "spaceCode": "T2P3-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-4",
+            "spaceCode": "T2P3-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p3-space-5",
+            "spaceCode": "T2P3-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p3-space-1",
+          "lease-t2-p3-space-2",
+          "lease-t2-p3-space-4"
+        ]
+      }
+    ]
+  },
+  {
+    "locationId": "t2-p4",
+    "building": "Terminal 2",
+    "floor": "Floor 3 - Pier 4",
+    "source": "DEMO historical snapshot - fixed baseline, not live geometry",
+    "periods": [
+      {
+        "period": "2025-12",
+        "asOf": "2025-12-31",
+        "vacantUnits": 3,
+        "vacantSqm": 660,
+        "billedThb": 264000,
+        "paidThb": 250800,
+        "salesThb": 1320000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "past-lease-t2-p4-space-1"
+        ]
+      },
+      {
+        "period": "2026-01",
+        "asOf": "2026-01-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-02",
+        "asOf": "2026-02-28",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-03",
+        "asOf": "2026-03-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-04",
+        "asOf": "2026-04-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-05",
+        "asOf": "2026-05-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-06",
+        "asOf": "2026-06-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-07",
+        "asOf": "2026-07-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-08",
+        "asOf": "2026-08-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-09",
+        "asOf": "2026-09-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-10",
+        "asOf": "2026-10-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      },
+      {
+        "period": "2026-11",
+        "asOf": "2026-11-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p4-space-1",
+            "spaceCode": "T2P4-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-2",
+            "spaceCode": "T2P4-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-3",
+            "spaceCode": "T2P4-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-4",
+            "spaceCode": "T2P4-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p4-space-5",
+            "spaceCode": "T2P4-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p4-space-1",
+          "lease-t2-p4-space-2",
+          "lease-t2-p4-space-4"
+        ]
+      }
+    ]
+  },
+  {
+    "locationId": "t2-p5",
+    "building": "Terminal 2",
+    "floor": "Floor 3 - Pier 5",
+    "source": "DEMO historical snapshot - fixed baseline, not live geometry",
+    "periods": [
+      {
+        "period": "2025-12",
+        "asOf": "2025-12-31",
+        "vacantUnits": 3,
+        "vacantSqm": 660,
+        "billedThb": 264000,
+        "paidThb": 250800,
+        "salesThb": 1320000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "past-lease-t2-p5-space-1"
+        ]
+      },
+      {
+        "period": "2026-01",
+        "asOf": "2026-01-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-02",
+        "asOf": "2026-02-28",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-03",
+        "asOf": "2026-03-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-04",
+        "asOf": "2026-04-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-05",
+        "asOf": "2026-05-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-06",
+        "asOf": "2026-06-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-07",
+        "asOf": "2026-07-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-08",
+        "asOf": "2026-08-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-09",
+        "asOf": "2026-09-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-10",
+        "asOf": "2026-10-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      },
+      {
+        "period": "2026-11",
+        "asOf": "2026-11-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-p5-space-1",
+            "spaceCode": "T2P5-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-2",
+            "spaceCode": "T2P5-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-3",
+            "spaceCode": "T2P5-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-4",
+            "spaceCode": "T2P5-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-p5-space-5",
+            "spaceCode": "T2P5-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-p5-space-1",
+          "lease-t2-p5-space-2",
+          "lease-t2-p5-space-4"
+        ]
+      }
+    ]
+  },
+  {
+    "locationId": "t2-bus",
+    "building": "Terminal 2",
+    "floor": "Floor 1 - Bus Gate",
+    "source": "DEMO historical snapshot - fixed baseline, not live geometry",
+    "periods": [
+      {
+        "period": "2025-12",
+        "asOf": "2025-12-31",
+        "vacantUnits": 3,
+        "vacantSqm": 660,
+        "billedThb": 264000,
+        "paidThb": 250800,
+        "salesThb": 1320000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Vacant",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "past-lease-t2-bus-space-1"
+        ]
+      },
+      {
+        "period": "2026-01",
+        "asOf": "2026-01-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-02",
+        "asOf": "2026-02-28",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-03",
+        "asOf": "2026-03-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-04",
+        "asOf": "2026-04-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-05",
+        "asOf": "2026-05-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-06",
+        "asOf": "2026-06-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-07",
+        "asOf": "2026-07-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-08",
+        "asOf": "2026-08-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-09",
+        "asOf": "2026-09-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-10",
+        "asOf": "2026-10-31",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      },
+      {
+        "period": "2026-11",
+        "asOf": "2026-11-30",
+        "vacantUnits": 0,
+        "vacantSqm": 0,
+        "billedThb": 616000,
+        "paidThb": 585200,
+        "salesThb": 3080000,
+        "spaceStates": [
+          {
+            "spaceId": "t2-bus-space-1",
+            "spaceCode": "T2BUS-1",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-2",
+            "spaceCode": "T2BUS-2",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-3",
+            "spaceCode": "T2BUS-3",
+            "status": "On Process",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-4",
+            "spaceCode": "T2BUS-4",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          },
+          {
+            "spaceId": "t2-bus-space-5",
+            "spaceCode": "T2BUS-5",
+            "status": "Occupied",
+            "usage": "rentable",
+            "geometryAreaSqm": 220
+          }
+        ],
+        "contractIds": [
+          "lease-t2-bus-space-1",
+          "lease-t2-bus-space-2",
+          "lease-t2-bus-space-4"
+        ]
+      }
+    ]
+  }
+]

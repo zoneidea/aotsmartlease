@@ -1,0 +1,69 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Download, Minus, Plus } from "lucide-react";
+import type { PDFDocumentProxy } from "pdfjs-dist";
+import type { Tenant } from "@/lib/commercialDemo";
+import type { LeaseDocument } from "@/lib/leaseMetadata";
+import { leaseAsset } from "@/lib/leaseClient";
+import { apiPath } from "@/lib/apiTransport";
+
+function PdfCanvas({ pdf, number, scale, thumbnail = false }: { pdf: PDFDocumentProxy; number: number; scale: number; thumbnail?: boolean }) {
+  const canvas = useRef<HTMLCanvasElement>(null), [error, setError] = useState("");
+  useEffect(() => {
+    let cancelled = false, task: ReturnType<Awaited<ReturnType<PDFDocumentProxy["getPage"]>>["render"]> | undefined;
+    setError("");
+    void pdf.getPage(number).then(async page => {
+      if (cancelled || !canvas.current) return;
+      const base = page.getViewport({ scale: 1 }), cssScale = thumbnail ? 120 / base.width : scale;
+      const display = page.getViewport({ scale: cssScale });
+      const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(16000000 / (display.width * display.height)));
+      const viewport = page.getViewport({ scale: cssScale * ratio }), element = canvas.current;
+      element.width = Math.ceil(viewport.width); element.height = Math.ceil(viewport.height); element.style.width = `${display.width}px`; element.style.height = `${display.height}px`;
+      task = page.render({ canvas: element, canvasContext: element.getContext("2d")!, viewport });
+      await task.promise;
+    }).catch(e => { if (!cancelled && e?.name !== "RenderingCancelledException") setError("Could not render this page."); });
+    return () => { cancelled = true; task?.cancel(); };
+  }, [pdf, number, scale, thumbnail]);
+  return <>{error ? <p role="alert">{error}</p> : <canvas ref={canvas} aria-label={thumbnail ? `Preview of page ${number}` : `PDF page ${number}`} role="img"/>}</>;
+}
+
+export default function LeasePdfViewer({ tenant, metadata, full = false }: { tenant: Tenant; metadata?: LeaseDocument; full?: boolean }) {
+  const [pdf, setPdf] = useState<PDFDocumentProxy>(), [blob, setBlob] = useState<Blob>(), [error, setError] = useState(""), [page, setPage] = useState(1), [zoom, setZoom] = useState(100), [fit, setFit] = useState(1);
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let cancelled = false, task: ReturnType<typeof import("pdfjs-dist")["getDocument"]> | undefined;
+    const controller = new AbortController();
+    setPdf(undefined); setBlob(undefined); setError(""); setPage(1);
+    void (async () => {
+      let file: Blob;
+      if (metadata) { const stored = await leaseAsset("get", metadata.id); if (!stored) throw new Error("The attached PDF is missing from this browser. Restore it from the original file using Edit Info. The attachment record has been retained."); file = stored; }
+      else { const response = await fetch(apiPath("/api/mock/leases/demo-pdf"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tenant: { ...tenant, logoDataUrl: undefined } }), signal: controller.signal }); if (!response.ok) throw new Error("Could not load the demo PDF."); file = await response.blob(); }
+      const pdfjs = await import("pdfjs-dist"); pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+      if (cancelled) return;
+      task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), enableXfa: false });
+      const doc = await task.promise;
+      if (cancelled) { await doc.destroy(); return; }
+      setBlob(file); setPdf(doc);
+    })().catch(e => { if (!cancelled) setError(e instanceof Error ? e.message : "Could not load the PDF."); });
+    return () => { cancelled = true; controller.abort(); void task?.destroy(); };
+  }, [tenant, metadata]);
+  useEffect(() => {
+    if (!stage.current || !pdf) return;
+    let cancelled = false;
+    const resize = new ResizeObserver(() => { void pdf.getPage(page).then(p => { if (!cancelled && stage.current) setFit(Math.min(1.3, Math.max(0.2, (stage.current.clientWidth - 40) / p.getViewport({ scale: 1 }).width))); }).catch(() => {}); });
+    resize.observe(stage.current);
+    return () => { cancelled = true; resize.disconnect(); };
+  }, [pdf, page]);
+  const download = () => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = metadata?.fileName ?? `${tenant.contractNumber}-DEMO-UNSIGNED.pdf`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const windowStart = Math.floor((page - 1) / 12) * 12;
+  return <div className={`lease-pdf ${full ? "lease-pdf-full" : "lease-pdf-embedded"}`}>
+    <div className="lease-pdf-toolbar"><span className="lease-pdf-filename">{metadata?.fileName ?? "DEMO preview · not a signed contract"}</span><div className="lease-pdf-controls"><button className="demo-secondary" aria-label="Previous PDF page" disabled={!pdf || page <= 1} onClick={() => setPage(p => p - 1)}><ChevronLeft size={15}/></button><label className="lease-page-input">Page <input type="number" aria-label="PDF page number" min={1} max={pdf?.numPages ?? 1} value={page} onChange={e => setPage(Math.min(pdf?.numPages ?? 1, Math.max(1, Number(e.target.value))))}/> / {pdf?.numPages ?? "—"}</label><button className="demo-secondary" aria-label="Next PDF page" disabled={!pdf || page >= pdf.numPages} onClick={() => setPage(p => p + 1)}><ChevronRight size={15}/></button><button className="demo-secondary" aria-label="Zoom PDF out" disabled={zoom <= 50} onClick={() => setZoom(z => z - 25)}><Minus size={14}/></button><button className="demo-secondary" onClick={() => setZoom(100)} aria-label="Fit PDF width">{zoom}%</button><button className="demo-secondary" aria-label="Zoom PDF in" disabled={zoom >= 250} onClick={() => setZoom(z => z + 25)}><Plus size={14}/></button><button className="demo-primary" disabled={!blob} onClick={download}><Download size={14}/> Download PDF</button></div></div>
+    {error && <p className="demo-error lease-pdf-error" role="alert">{error}</p>}
+    {!pdf && !error && <p className="lease-pdf-error" role="status">Loading PDF…</p>}
+    <div className="lease-pdf-workspace">{full && pdf && <nav className="lease-pdf-pages" aria-label="Document pages"><strong>Document pages ({pdf.numPages})</strong>{Array.from({ length: Math.min(12, pdf.numPages - windowStart) }, (_, i) => i + windowStart + 1).map(n => <button key={n} aria-current={page === n ? "page" : undefined} aria-label={`Go to PDF page ${n}`} onClick={() => setPage(n)}><PdfCanvas pdf={pdf} number={n} scale={1} thumbnail/><span>{n} · {metadata ? "Document page" : ["Cover & Parties", "Space Schedule", "Rent & Compensation", "Signature Placeholders"][n - 1]}</span></button>)}<div className="lease-pdf-controls"><button className="demo-secondary" disabled={!windowStart} onClick={() => setPage(windowStart - 11)}>Previous 12</button><button className="demo-secondary" disabled={windowStart + 12 >= pdf.numPages} onClick={() => setPage(windowStart + 13)}>Next 12</button></div></nav>}
+      <div className="lease-pdf-stage" ref={stage}>{pdf && <PdfCanvas key={`${metadata?.id ?? tenant.id}-${page}`} pdf={pdf} number={page} scale={fit * zoom / 100}/>}</div></div>
+  </div>;
+}

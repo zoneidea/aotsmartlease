@@ -7,7 +7,7 @@ import { isDefaultPlanLocation } from "@/lib/floorPlanApi";
 import type { DocumentData } from "@/types/editor";
 import type { AuditChange } from "@/lib/demoAudit";
 
-export function useCommercialDemo(building = "Terminal 2", floor = "Floor 1") {
+export function useCommercialDemo(building = "Terminal 2", floor = "Floor 1", mode:"draft"|"published"="draft") {
   const [document, setDocument] = useState<DocumentData>(seedDocument);
   const [tenants, setTenants] = useState<Tenant[]>(seedTenants);
   const [admin, setAdmin] = useState<AdminData>(seedAdmin);
@@ -17,21 +17,23 @@ export function useCommercialDemo(building = "Terminal 2", floor = "Floor 1") {
   const reload = useCallback(async () => {
     const currentRequest = ++requestId.current;
     const [doc, tenantData, adminData] = await Promise.all([
-      commercialDemo.loadDocument(building, floor),
+      commercialDemo.loadDocument(building, floor,mode),
       Promise.resolve(commercialDemo.loadTenants({ building, floor })),
       Promise.resolve(commercialDemo.loadAdmin()),
     ]);
     if (currentRequest !== requestId.current) return;
     setDocument(doc); setTenants(tenantData); setAdmin(adminData); setLoaded(true);
-  }, [building, floor]);
+  }, [building, floor,mode]);
   useEffect(() => {
     void reload();
     window.addEventListener("focus", reload);
-    const onStorage = (event: StorageEvent) => { if (event.key === "dmk-admin-v1") void reload(); };
+    window.addEventListener("dmk-workspace-change",reload);
+    const onStorage = (event: StorageEvent) => { if (event.key?.startsWith("dmk-")) void reload(); };
     window.addEventListener("storage", onStorage);
     return () => {
       requestId.current += 1;
       window.removeEventListener("focus", reload);
+      window.removeEventListener("dmk-workspace-change",reload);
       window.removeEventListener("storage", onStorage);
     };
   }, [reload]);

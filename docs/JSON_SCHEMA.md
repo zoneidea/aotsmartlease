@@ -2,7 +2,7 @@
 
 ## Multi-floor demo documents
 
-The Floor Plan Editor stores each building and floor as a separate browser-local document. The existing Terminal 2 Floor 1 seed remains intact. Terminal 2 Floor 2 starts as an empty 1040 × 650 canvas with grid enabled, no background, no outline, no blocks, and no facilities. Saving a draft on one floor does not replace another floor's document or uploaded image.
+The Floor Plan Editor stores each building and floor as a separate browser-local document. The existing Terminal 2 Floor 1 seed remains intact. Terminal 2 Floor 2 now defaults to its supplied reference and 19 blocks. Explicit sample=blank or a saved custom blank draft retains a 1040 x 650 grid-enabled empty canvas. Saving a draft on one floor does not replace another floor's document or uploaded image.
 
 The original localStorage document is associated with the location in its metadata. A save to a different floor first preserves that document and its legacy IndexedDB image under the original location. The Editor reopens the most recently saved location.
 
@@ -60,3 +60,31 @@ Exported JSON has `meta`, `background`, `blocks`, and `settings`. The optional f
 | Lease history | One row per `leaseHistory[].id` and `spaceId`, with tenant name, contract number, ISO dates, and `monthlyRentThb`. |
 
 The two example photos are locally cached 960px Wikimedia Commons thumbnails for [The Coffee Bean at LAX](https://commons.wikimedia.org/wiki/File:The_Coffee_Bean_LAX_Airport.jpg) and [duty-free storefronts at Changi](https://commons.wikimedia.org/wiki/File:Changi_airport_T1_transit_area_2.jpg). The viewer crops them to fit the preview and displays the original source and license credit.
+
+## Additive v2 fields
+
+Existing numeric geometry retains 10 plan units/metre. Optional schemaVersion, meta.locationId/revision/readSource, boundary.points, retiredSpaces and block usage/rentableAreaSqm/lifecycle are validated and persisted. Lease DTOs add optional multi-space/signing snapshot/opening fields. Version history uses dmk-plan-versions-v2:{buildingSlug}:{floorSlug}. Published projection is separate from mutable drafts. See [data dictionary](database/editor-data-model.md) and [workflow](EDITOR_WORKFLOW.md).
+
+## Supplied drawing references (current)
+
+See [reference plan mapping](REFERENCE_PLANS.md) for the 187-space fixture, default Floor 2 reference, original Floor 1/Bus Gate preservation, uncalibrated display coordinates and safe updates to existing drafts. Optional blocks[].drawingCode, drawingAreaSqm and sourceDrawingId are validated, exported and retained in signing/history snapshots. New Merge/Split results and duplicates clear copied drawing identity; exact restoration restores it.
+
+
+## Operational import ledger (2026-12-16)
+
+`dmk-operational-data-v1` stores schemaVersion=1, revision, revenue[], meters[], batches[]. Batch receipts retain per-row validation messages and before/after snapshots, without raw source file bytes. Existing tenant, plan and audit keys are journaled together during confirmation; backgrounds and published revision snapshots are preserved. See [Data Import model](database/data-import-model.md) for all fields and rollback/concurrency limits. Utility insights allow null unsurveyed dimensions, empty routes and optional readings[].
+
+
+## Report financial terms
+
+Tenant adds optional ptaxMonthlyThb/tscMonthlyThb (signed nonnegative THB/month, two decimals), revenueSharePct (0–100, two decimals), and concessionRule (fixed-only|max-share-minimum|share-only|minimum-only). Missing values remain unknown. No browser storage key changes; old saved records remain valid. Audit area supports Reports and optional ipAddress. Contract history can include original areaSqm/rentalRate/companyName when known. [Projection/DB mapping](database/report-data-model.md).
+
+
+## Tenant workflow metadata and assets
+
+Tenant schema accepts optional contactPerson/contactEmail, securityDeposit, expiryAlertDays, documents[], renewedFromId/renewalRootId/renewalReason, signingTenantName/signingShopName and timestamps. `dmk-lease-events-v1` stores byte-free before/after command receipts. IndexedDB `dmk-lease-assets`, store `pdfs`, stores uploaded PDF Blobs under metadata UUIDs. Replacement retains previous versions. Scheduled/Expired are effective read phases; future renewal terms do not duplicate current metrics. Read-only fixture historicalOnly/historicalAverageThb fields are provenance, not complete signed terms. [Fields and API](api/leases.md), [DB mapping](database/lease-data-model.md), [storage/journal boundaries](TENANTS.md).
+
+
+## Admin scope and email metadata
+
+`dmk-admin-v1` adds emailSettings and optional structured user accessScope/reportIds/importDatasets. Roles add Dashboard/Imports module grants and optional catalog scopes. Missing arrays mean inherit/catalog; explicit empty means none. Legacy role IDs/names, scopes and old module grants are retained. No new browser key is needed. [Fields and compatibility](api/admin.md), [database mapping](database/admin-data-model.md). Mock email tests append Admin audit events with sent:false and no provider request.

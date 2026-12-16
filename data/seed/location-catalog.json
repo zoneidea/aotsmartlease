@@ -1,0 +1,10 @@
+[
+ {"id":"t2-main-f1","terminalId":"t2","buildingId":"t2-main","levelId":"t2-f1","building":"Terminal 2","floor":"Floor 1","floorId":"floor-1","areaId":null,"label":"Arrivals — legacy reference","assumption":false},
+ {"id":"t2-main-f2","terminalId":"t2","buildingId":"t2-main","levelId":"t2-f2","building":"Terminal 2","floor":"Floor 2","floorId":"floor-2","areaId":null,"label":"Mezzanine — DEMO","assumption":true},
+ {"id":"t2-main-f3","terminalId":"t2","buildingId":"t2-main","levelId":"t2-f3","building":"Terminal 2","floor":"Floor 3","floorId":"floor-3","areaId":null,"label":"Departures — DEMO","assumption":true},
+ {"id":"t2-main-f4","terminalId":"t2","buildingId":"t2-main","levelId":"t2-f4","building":"Terminal 2","floor":"Floor 4","floorId":"floor-4","areaId":null,"label":"Commercial — DEMO","assumption":true},
+ {"id":"t2-p3","terminalId":"t2","buildingId":"t2-main","levelId":"t2-f3","building":"Terminal 2","floor":"Floor 3 - Pier 3","floorId":"floor-3-pier-3","areaId":"t2-pier3","label":"Pier 3 — DEMO location, level unverified","assumption":true},
+ {"id":"t2-p4","terminalId":"t2","buildingId":"t2-main","levelId":"t2-f3","building":"Terminal 2","floor":"Floor 3 - Pier 4","floorId":"floor-3-pier-4","areaId":"t2-pier4","label":"Pier 4 — DEMO location, level unverified","assumption":true},
+ {"id":"t2-p5","terminalId":"t2","buildingId":"t2-main","levelId":"t2-f3","building":"Terminal 2","floor":"Floor 3 - Pier 5","floorId":"floor-3-pier-5","areaId":"t2-pier5","label":"Pier 5 — DEMO location, level unverified","assumption":true},
+ {"id":"t2-bus","terminalId":"t2","buildingId":"t2-main","levelId":"t2-f1","building":"Terminal 2","floor":"Floor 1 - Bus Gate","floorId":"floor-1-bus-gate","areaId":"t2-busgate","label":"Bus Gate Domestic — DEMO location, level unverified","assumption":true}
+]

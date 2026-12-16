@@ -5,6 +5,8 @@ import { Check, FileImage, PenLine, Upload } from "lucide-react";
 import { backgroundPlacement, legacyCanvas, planFrame, planUnitsPerMetre, resolvePlanSize } from "@/lib/planView";
 import { backgroundRepository } from "@/services/backgroundRepository";
 import { useEditorStore } from "@/stores/editorStore";
+import { frameBoundary, validatePlan } from "@/lib/planDomain";
+import { importExportService } from "@/services/importExportService";
 import type { Background, Size } from "@/types/editor";
 
 const dimensionLabel = new Intl.NumberFormat("en-US", { useGrouping: false, maximumFractionDigits: 3 });
@@ -54,7 +56,8 @@ export default function PlanBackgroundControls() {
     setBusy(true);
     try {
       const next = await backgroundRepository.fromFile(file);
-      updateDoc(plan => ({ ...plan, background: next, outline: undefined }));
+      if(doc.background){if(!window.confirm("Replace reference image? The business boundary and spaces stay unchanged. A backup will be downloaded."))return;await importExportService.download(doc);}
+      updateDoc(plan => ({ ...plan, background: next }));
       setTool("select");
       setMessage(`Loaded ${file.name}`);
     } catch (error) {
@@ -65,6 +68,7 @@ export default function PlanBackgroundControls() {
     }
   };
   const resize = (realSizeM: Size) => {
+    if(!window.confirm(`Resize reference surface to ${realSizeM.width} x ${realSizeM.height} m? Space geometry and the business boundary stay unchanged.`))return;
     updateDoc(plan => plan.background
       ? { ...plan, background: { ...plan.background, realSizeM } }
       : { ...plan, outline: plan.outline && { ...plan.outline, realSizeM } });
@@ -85,6 +89,8 @@ export default function PlanBackgroundControls() {
         onClick={() => setTool(tool === "plan-outline" ? "select" : "plan-outline")}><PenLine size={16}/>{outline ? "Redraw plan outline" : "Draw plan outline"}</button>
     </div>
     <small className="help-text">PNG, JPG, WEBP, PDF · up to 20 MB · PDF page 1</small>
+    <button className="light-button" onClick={()=>{const next={...doc,boundary:{points:frameBoundary(doc)}};const issues=validatePlan(next);if(issues.length){setMessage(issues[0].message);return;}if(window.confirm("Use the current reference bounds as the business boundary?"))updateDoc(()=>next);}}>Set boundary from reference</button>
+    {doc.boundary&&<button className="light-button" onClick={()=>{if(window.confirm("Remove containment boundary? Existing space geometry stays unchanged."))updateDoc(p=>({...p,boundary:undefined}));}}>Remove business boundary</button>}
     {current && <RealDimensions key={JSON.stringify([background?.name, current.width, current.height])} current={current} save={resize}/>}
     {background && <details className="background-details"><summary>Background settings</summary><div className="control-stack">
       <label>Opacity <span>{Math.round(background.opacity * 100)}%</span><input type="range" min="0" max="1" step="0.05" value={background.opacity} onChange={event => editImage({ opacity: Number(event.target.value) })}/></label>

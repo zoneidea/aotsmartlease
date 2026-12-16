@@ -75,3 +75,7 @@ Use `scenario=before|merged|restored|resplit` to load the following examples. Cu
 Errors include `demo: true` and `error.code` and `error.message`. A contract-history query with no match returns HTTP 200 and an empty `contracts` array. Omit embedded image bytes in submitted plans. Fixture and operation requests leave local plans unchanged.
 
 Production should read and lock the relevant revision, reserve Space IDs against PostgreSQL and write the event, participants and active states in one transaction. See the [PostgreSQL schema](../database/postgresql-schema.md).
+
+## Measured rentable areas and usage
+
+Merge accepts optional resultUsage (rentable/common/closed); it is required for mixed-use sources. The Editor presents it explicitly with result zone/status. Entered rentable sqm are summed on merge and proportionally allocated by geometric area on a new split, retaining the total. Exact original restoration returns the original snapshot values. Contract areas/rates remain unchanged. Retirement is a retained identity with status retired, not physical deletion.

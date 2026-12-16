@@ -2,6 +2,8 @@
 
 These routes are stateless Next.js mocks. A GET returns seeded Terminal 2 data. A POST calculates a result from the browser's current workspace, so saved edits, lease status, and Merge / Split history are reflected. The browser supplies empty plan documents for registered floors that have yet to be drawn. Plan blocks accept custom zone names from Admin. [Administration](../ADMIN.md)
 
+The commercial adapter obtains all-floor local inputs through `useWorkspaceData`, rather than invoking the selected-floor Viewer hook with implicit Terminal 2/Floor 1 arguments. Thus switching resource pages or any of the eleven reports does not issue an unrelated `GET /floor-plans/terminal-2/floor-1`. Resource POSTs and retry/error handling remain active. Snapshot inputs refresh on local workspace events, relevant storage events and focus; Reports/Dashboard still select published geometry and Tenants still uses drafts. Admin uses its master-settings hook. No endpoint, payload field, fixture schema or database column is added by this read-path change.
+
 | Method and route | Returns |
 | --- | --- |
 | `GET /api/mock/commercial/tenants` | Seeded directory rows with location, zoning, monthly rent, days to end, photo IDs, and sample billing and compliance data. The response includes the photo catalog. |
@@ -51,6 +53,35 @@ The dashboard uses CSV export and the browser's Print / Save PDF dialog. Availab
 
 ## Errors and production integration
 
-The error envelope contains `demo: true` and `error.code` / `error.message`. Unknown resources return 404, invalid requests return 400, rejected changes return 422, and decoded POST bodies longer than 2,000,000 characters return 413.
+The error envelope contains `demo: true` and `error.code` / `error.message`. Unknown resources return 404, invalid requests return 400, rejected changes return 422, and decoded POST bodies longer than 8,000,000 characters return 413.
 
 The production client integration point is `src/lib/commercialClient.ts`. Replace browser snapshots with requests against an authenticated shared workspace, and apply tenant and space changes together in a server-side transaction. Store known minimum guarantee rates with leases and source the trend and target from billing and budget data. [PostgreSQL mapping](../database/postgresql-schema.md#tenant-and-analytics-projections)
+
+## Plan-linked v2 projection
+
+Lease DTOs optionally include multi-space codes/signing IDs/immutable geometry and openingStatus. Reports expose rentable/occupied/vacant sqm, area occupancy (occupancy), occupancyUnits, readSources and fixed historicalSnapshots. Multi-space current descendants are deduplicated and each lease contributes fixed rent once. Contract area/rate are not recomputed from Geometry. See [Editor impact matrix](../EDITOR_ACCEPTANCE.md).
+
+## Supplied reference fixture update
+
+[Reference plans](../REFERENCE_PLANS.md) documents reference-demo-v3 coverage and fields. Floor 2 now defaults to its supplied reference; sample=blank on floor-plan/insights GET retains an explicit blank variant. Reference insight revenue allocates mock contract billing per space without double-counting multi-space leases, and prior lease history uses those same contract records. Saved v2 contracts/history and published revisions remain preserved. New reference spaces do not imply real occupancy, surveyed dimensions or verified utility data.
+
+## Executive Dashboard resource
+
+GET/POST /api/mock/commercial/dashboard reuses this workspace schema and adds optional transient filters. Current geometry/rent/expiry come from the same report projection; historical records are scope/year filtered and remain frozen. [Detailed contract](dashboard.md), [DB mapping](../database/dashboard-data-model.md). Existing resources are unchanged.
+
+
+## Confirmed import extension (2026-12-16)
+
+Workspace accepts optional `operationalData` from the browser ledger. Reports exposes `financialHistory` and `importedRevenue`; monthly trend and Dashboard billing/YTD replace matching space/month DEMO amounts using frozen source leases. Historical fixture snapshots and current rent estimates are unchanged. New months contain imported rows only, with missing vacancy left null. Contracts imported by the new workflow retain signing IDs/geometry and use the same directory/current report projections. See [Data Import API](data-import.md) and [accounting allocation limits](../DATA_IMPORT.md).
+
+Projection requests omit batch receipt snapshots from operationalData.batches to avoid retransmitting audit history; only current revenue/readings and revision are needed. Invalid saved ledgers are preserved and reported instead of silently displaying a clean baseline.
+
+
+## Report catalog extension
+
+`analytics` is an additional GET/POST resource with report-specific filters and catalog. Workspace additionally accepts optional defaultRate and validated auditEntries (including Reports events and optional trusted IP context). Tenant optional ptaxMonthlyThb/tscMonthlyThb/revenueSharePct/concessionRule are preserved by the existing save model. Reports and Dashboard expose a separate complete-input billing estimate, while fixed-rent and historical reported totals retain their meanings. The per-floor area denominator now excludes common/closed space consistently with overall occupancy. [New contract](reports.md).
+
+
+## Tenant workflow extension (16 December 2026)
+
+[Lease APIs](leases.md) add 20-row pagination, transactional create/update/renew replies, related history and actual PDF metadata. The original routes above remain available. Optional fields are preserved by Import updates. Current Report/Dashboard/Viewer metrics derive Scheduled/Expired from Bangkok dates and omit future successors from current totals. Creating/status-changing a lease updates draft blocks; existing publication geometry remains immutable. Signed contract number, space and floor are fixed in the new edit form.

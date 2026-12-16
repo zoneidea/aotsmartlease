@@ -1,3 +1,4 @@
+import { apiPath } from "./apiTransport";
 import { documentSchema } from "@/lib/validation";
 import type { DocumentData } from "@/types/editor";
 
@@ -10,7 +11,7 @@ export function isDefaultPlanLocation({ building, floor }: PlanLocation) {
 }
 
 export function planLocationQuery(location: PlanLocation) {
-  return isDefaultPlanLocation(location) ? "" : "?" + new URLSearchParams(location);
+  return isDefaultPlanLocation(location) ? "" : "?" + new URLSearchParams({building:location.building,floor:location.floor});
 }
 
 export function readPlanLocation(building?: string | null, floor?: string | null): PlanLocation {
@@ -18,7 +19,7 @@ export function readPlanLocation(building?: string | null, floor?: string | null
 }
 
 export async function getMockFloorPlan(building: string, floor: string): Promise<DocumentData | null> {
-  const response = await fetch("/api/mock/floor-plans/" + locationId(building) + "/" + locationId(floor), {
+  const response = await fetch(apiPath("/api/mock/floor-plans/" + locationId(building) + "/" + locationId(floor)), {
     signal: AbortSignal.timeout(5_000),
   });
   if (response.status === 404) return null;

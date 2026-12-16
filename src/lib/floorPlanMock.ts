@@ -8,12 +8,13 @@ const utilitySystem = z.object({
   kind: z.enum(["power", "water", "cooling", "exhaust"]),
   name: z.string(), reference: z.string(), reading: z.number().nonnegative().nullable(), unit: z.string().nullable(),
   status: z.enum(["Normal", "Active", "Available", "Offline"]),
-  route: z.array(z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)])).min(2),
+  route: z.array(z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)])),
+  readings: z.array(z.object({ date: z.iso.date(), reading: z.number().nonnegative() })).optional(),
 });
 const space = z.object({
   spaceId: z.string().min(1), photoId: z.string().optional(),
   revenue: z.array(z.object({ period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), amountThb: z.number().nonnegative() })),
-  utility: z.object({ widthM: z.number().positive(), lengthM: z.number().positive(), systems: z.array(utilitySystem) }).nullable(),
+  utility: z.object({ widthM: z.number().positive().nullable(), lengthM: z.number().positive().nullable(), systems: z.array(utilitySystem) }).nullable(),
   leaseHistory: z.array(z.object({
     id: z.string().min(1), contractNumber: z.string(), tenantName: z.string(),
     startDate: z.iso.date(), endDate: z.iso.date(), monthlyRentThb: z.number().nonnegative(),

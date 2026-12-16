@@ -1,4 +1,7 @@
 "use client";
+import { leasePhase } from "@/lib/leaseLifecycle";
+import { geometryAreaSqm,rentableArea } from "@/lib/planDomain";
+
 
 import Image from "next/image";
 import { FilePlus2, FileText, Printer, Store, X } from "lucide-react";
@@ -24,10 +27,15 @@ export function SpaceIdentity({ space, tenant, title: Title = "h2" }: { space: B
 export function SpaceFacts({ space, tenant, location }: { space: Block; tenant?: Tenant; location?: string }) {
   const rows: [string, ReactNode][] = [
     ["Space ID", space.spaceCode],
+    ...(space.drawingCode ? [["Drawing code",space.drawingCode],["Source drawing",space.sourceDrawingId],["Drawing area (unverified)",space.drawingAreaSqm === undefined ? "Not stated" : `${quantity.format(space.drawingAreaSqm)} sqm`]] as [string,ReactNode][] : []),
     ["Tenant", tenant?.tenantName],
     ["Shop", tenant?.shopName || space.name],
     ["Contact", tenant?.contact],
-    ["Area", tenant?.areaSqm ? `${quantity.format(tenant.areaSqm)} sqm` : null],
+    ["Contact person", tenant?.contactPerson],
+    ["Contact email", tenant?.contactEmail],
+    [space.sourceDrawingId ? "Display area (uncalibrated)" : "Geometry area", `${quantity.format(geometryAreaSqm(space))} sqm`],
+    ["Rentable area",`${quantity.format(rentableArea(space))} sqm`],
+    ["Contract area", tenant?.areaSqm ? `${quantity.format(tenant.areaSqm)} sqm` : null],
     ["Business type", space.zoning],
   ];
   if (location) rows.splice(1, 0, ["Location", location]);
@@ -38,7 +46,15 @@ export function LeaseFacts({ tenant, total = false }: { tenant: Tenant; total?: 
   const days = daysUntilExpiry(tenant);
   const rows: [string, ReactNode][] = [
     ["Contract no.", tenant.contractNumber],
-    ["Contract status", <span key="status" className={`contract-badge ${tenant.contractStatus.toLowerCase()}`}>{tenant.contractStatus}</span>],
+    ["Signing Space IDs",[tenant.spaceCode,...(tenant.spaceCodes??[])].filter((c,i,a)=>a.indexOf(c)===i).join(", ")],
+    ["Signing geometry",tenant.signingGeometry?"Immutable snapshot recorded":"Legacy record - signing geometry not verified"],
+    ["Contract status", <span key="status" className={`contract-badge ${tenant.contractStatus.toLowerCase()}`}>{leasePhase(tenant)}</span>],
+    ["PTAX / month", tenant.ptaxMonthlyThb === undefined ? "Unknown" : money.format(tenant.ptaxMonthlyThb)],
+    ["TSC / month", tenant.tscMonthlyThb === undefined ? "Unknown" : money.format(tenant.tscMonthlyThb)],
+    ["Revenue share", tenant.revenueSharePct === undefined ? "Unknown" : `${tenant.revenueSharePct}%`],
+    ["Concession rule", tenant.concessionRule ?? "Unknown"],
+    ["Security deposit", tenant.securityDeposit ? `${money.format(tenant.securityDeposit.amountThb)} · ${tenant.securityDeposit.status}` : "Not supplied"],
+    ["Expiry alerts", tenant.expiryAlertDays ? `${tenant.expiryAlertDays.join(" / ")} days` : "System rules"],
     ["Term", `${formatDate(tenant.startDate)} – ${formatDate(tenant.endDate)}`],
     ["Rental rate", `${money.format(tenant.rentalRate)} / sqm`],
     ["Days remaining", days === null ? null : days < 0 ? "Past end date" : `${days} days`],

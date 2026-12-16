@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { lineageFixture } from "../src/lib/spaceLineageMock";
+import { blankFloorDocument, seedBlock } from "../src/lib/seed";
 
 test("keeps the desktop viewer in the viewport and supports wheel zoom, drag, and fit", async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 760 });
@@ -42,6 +43,33 @@ test("keeps left blocks in front of right blocks where their raised faces overla
   await expect.poll(() => hitSpace(3854)).toMatch(/^K12 ·/);
 });
 
+test("paints a lower block over the upper block and selects the visible roof", async ({ page }) => {
+  const plan = blankFloorDocument("Terminal 2", "Floor 1");
+  plan.canvas = { width: 600, height: 500 };
+  plan.blocks = [
+    seedBlock("UPPER", "Upper space", "Retail", "Vacant", "rectangle", 100, 100, 200, 100, "#d6e2bc"),
+    seedBlock("LOWER", "Lower space", "Service", "Vacant", "rectangle", 200, 200, 100, 180, "#c4d8ef"),
+  ];
+  await page.addInitScript(doc => {
+    localStorage.setItem("dmk-floorplan-document-v1:terminal-2:floor-1", JSON.stringify(doc));
+  }, plan);
+  await page.goto("/floor-plan");
+  await expect(page.locator(".floor-map-tile")).toHaveCount(2);
+  const camera = page.getByTestId("floor-plan-camera");
+  const hit = () => camera.evaluate(element => {
+    // This point lies on the lower roof and inside the upper block's base.
+    const point = new DOMPoint(240, 190).matrixTransform((element as unknown as SVGGraphicsElement).getScreenCTM()!);
+    return { x: point.x, y: point.y, label: document.elementFromPoint(point.x, point.y)?.closest(".floor-map-tile")?.getAttribute("aria-label") };
+  });
+  await expect.poll(async () => (await hit()).label).toMatch(/^LOWER/);
+  await page.getByRole("button", { name: "Zoom in", exact: true }).click();
+  await expect.poll(async () => (await hit()).label).toMatch(/^LOWER/);
+  const point = await hit();
+  await page.mouse.click(point.x, point.y);
+  await expect(page.getByRole("heading", { name: "Lower space", exact: true })).toBeVisible();
+  await page.locator("svg.floor-map").screenshot({ path: "artifacts/viewer-lower-front.png" });
+});
+
 test("locates a selected space and switches the viewer location without changing the saved plan", async ({ page }) => {
   await page.goto("/floor-plan");
   const map = page.getByRole("region", { name: "Floor plan map" });
@@ -65,7 +93,7 @@ test("locates a selected space and switches the viewer location without changing
   const floor = page.getByRole("combobox", { name: "Floor", exact: true });
   await floor.selectOption("Floor 2");
   await expect(map.getByRole("heading", { name: "Terminal 2 · Floor 2" })).toBeVisible();
-  await expect(map.getByText("No spaces have been added to this floor yet.")).toBeVisible();
+  await expect(map.locator(".floor-map-tile")).toHaveCount(19);
   await building.selectOption("Terminal 1");
   await floor.selectOption("Floor 1");
   await expect(map.getByRole("heading", { name: "Terminal 1 · Floor 1" })).toBeVisible();
@@ -191,6 +219,7 @@ test("merges different shapes, keeps the original lease, and restores both space
   await merge.getByRole("button", { name: "Apply merge" }).click();
   await expect(page.getByRole("option", { name: /^N01 ·/ })).toHaveCount(1);
   await page.getByRole("link", { name: "Report & Analytics" }).click();
+  await page.getByRole("navigation",{name:"Report menu"}).getByRole("button",{name:"Space & Tenant History",exact:true}).click();
   await page.getByRole("searchbox", { name: "Search contract space ID" }).fill("A-101");
   const row = page.getByRole("row", { name: /DEMO-LEASE-A101/ });
   await expect(row).toContainText("N01");
@@ -215,7 +244,8 @@ test("merges different shapes, keeps the original lease, and restores both space
   await page.reload();
   await expect(page.getByRole("option", { name: /^B-102 ·/ })).toHaveCount(1);
   await page.getByRole("link", { name: "Report & Analytics" }).click();
-  await expect(page.locator("#contract-history").getByRole("row", { name: /DEMO-LEASE-A101/ }).getByRole("cell").nth(2)).toHaveText("A-101");
+  await page.getByRole("navigation",{name:"Report menu"}).getByRole("button",{name:"Space & Tenant History",exact:true}).click();
+  await expect(page.locator("#contract-history").getByRole("row", { name: /DEMO-LEASE-A101/ }).getByRole("cell").nth(1)).toHaveText("A-101");
   await page.getByRole("link", { name: "Tenants", exact: true }).click();
   await page.getByRole("button", { name: "Remove tenant" }).click();
   await expect(page.getByRole("status")).toContainText("Contracts linked to Merge / Split history must be retained.");

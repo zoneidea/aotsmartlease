@@ -23,6 +23,7 @@ export default function SpaceIdentityFields({ block, validateCode, update }: {
   const name = register("name", { onChange: event => update(item => ({ ...item, name: event.target.value })) });
 
   return <>
+    {block.drawingCode && <p className="help-text">Drawing: {block.drawingCode}<br/>Area on drawing: {block.drawingAreaSqm ?? "Not stated"} m² (unverified)<br/>Source: {block.sourceDrawingId}</p>}
     <label className="field-label">Space ID
       <input value={code} aria-label="Space ID" aria-invalid={Boolean(codeError)} aria-describedby={codeError ? errorId : undefined}
         className={codeError ? "invalid" : ""}

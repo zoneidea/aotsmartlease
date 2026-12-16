@@ -1,0 +1,59 @@
+{
+  "demo": true,
+  "description": "Optional Tenant DTO examples; attach files through the UI. No real signed PDF is supplied.",
+  "original": {
+    "id": "lease-example-original",
+    "spaceCode": "DEMO-A",
+    "contractNumber": "DEMO-LEASE-001",
+    "startDate": "2026-01-01",
+    "endDate": "2026-12-31",
+    "contractStatus": "Active",
+    "tenantName": "Demo Operator Co.",
+    "shopName": "Demo Shop",
+    "contact": "02-000-0000",
+    "contactPerson": "Demo Contact",
+    "contactEmail": "leasing@example.test",
+    "areaSqm": 64,
+    "rentalRate": 340,
+    "minGuaranteeRate": 1850,
+    "ptaxMonthlyThb": 1200,
+    "tscMonthlyThb": 4800,
+    "revenueSharePct": 12,
+    "concessionRule": "max-share-minimum",
+    "remark": "DEMO DATA",
+    "securityDeposit": {
+      "months": 3,
+      "amountThb": 65280,
+      "status": "Paid"
+    },
+    "expiryAlertDays": [
+      30,
+      60,
+      90
+    ]
+  },
+  "renewal": {
+    "id": "lease-example-renewal",
+    "spaceCode": "DEMO-A",
+    "contractNumber": "DEMO-LEASE-001-R1",
+    "renewedFromId": "lease-example-original",
+    "renewalRootId": "lease-example-original",
+    "renewalReason": "Renew for three years",
+    "startDate": "2027-01-01",
+    "endDate": "2029-12-31",
+    "contractStatus": "Active",
+    "derivedPhaseAt20261216": "Scheduled",
+    "rentalRate": 360
+  },
+  "attachmentMetadataExample": {
+    "id": "example-pdf-uuid",
+    "fileName": "demo-agreement.pdf",
+    "mime": "application/pdf",
+    "size": 2048,
+    "pageCount": 4,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "uploadedAt": "2026-12-16T03:00:00.000Z",
+    "kind": "lease"
+  },
+  "note": "Renewal is an example delta over original, not a complete command. Metadata is illustrative; no file or signing verification is asserted."
+}
