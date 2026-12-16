@@ -2,6 +2,7 @@
 :root {
   --workspace-action:#03a9f4;
   --workspace-blue:#03a9f4;
+  --workspace-publish:#2dd4d4;
   --control-command-height:36px;
   --control-primary-height:var(--control-command-height);
   --control-secondary-height:var(--control-command-height);
@@ -16,6 +17,10 @@
   background:#03a9f4!important; color:#fff!important; font-size:var(--control-font-size)!important; font-weight:700; line-height:1.2; text-decoration:none;
 }
 .app :is(.demo-primary,.button.primary,.primary-button,.header-save,.header-publish,.save-wide):hover:not(:disabled) { background:#0297dc!important; border-color:#0297dc!important; }
+.app .header-actions .icon-button.header-publish {
+  background:var(--workspace-publish)!important; border-color:#20bfc2!important; color:#073b4c!important;
+}
+.app .header-actions .icon-button.header-publish:hover:not(:disabled) { background:#24c5c8!important; border-color:#1cabad!important; }
 .app :is(.demo-secondary,.button:not(.primary),.light-button,.outline-wide) {
   display:inline-flex; align-items:center; justify-content:center; gap:6px; box-sizing:border-box; flex-shrink:0;
   height:var(--control-secondary-height)!important; min-height:var(--control-secondary-height)!important;
@@ -73,6 +78,10 @@
 .app .demo-secondary.tenant-remove { background:#fff8f8!important; border:1px solid #f3bac2!important; }
 .app .demo-secondary.tenant-remove:hover:not(:disabled) { background:#ffedef!important; border-color:#e7a0aa!important; }
 .app .floor-tabs [role=tab][aria-selected=true] { background:#03a9f4; color:#fff; }
+.app .floor-filter-all { background:#f5fbff; border-color:#b6e5fc; color:#0089c9; }
+.app .floor-filter-all[aria-pressed=true] { background:var(--workspace-action); border-color:var(--workspace-action); color:#fff; }
+.app .floor-filter-all[aria-pressed=true]:hover { background:#0297dc; border-color:#0297dc; }
+.app .floor-filter-all:hover:not([aria-pressed=true]) { background:#e1f5fe; }
 .app .module-link.module-active { color:#0089c9; }
 .lease-modal-heading { background:#03a9f4; }
 @media(max-width:480px) {

@@ -8,6 +8,8 @@ The existing Next.js/React/TypeScript/Konva stack and solid `#03a9f4` chrome are
 
 Save commands in the header and shop/facility Properties use the shared cyan primary style. Delete commands in Drawing tools and Properties use red text, including hover/focus states; lock/history guards and deletion behavior are unchanged.
 
+Header Publish demo uses the reference turquoise accent `#2dd4d4` with dark `#073b4c` text/icons, a teal border and a slightly deeper hover shade. Its 36px command size and publish workflow are unchanged. Save retains the main cyan `#03a9f4`.
+
 Properties Save/Duplicate/Delete share the same 36px height and 16px icons. Text-bearing header commands also use 36px; generic icon-only commands retain 28px. The shared primary/secondary height no longer differs by button color.
 
 The eight Drawing tools actions (Undo/Redo/Snap/Grid/Rotate/Resize/Duplicate/Delete) use four columns and two rows, with 60px tiles, an 18px icon above a 10px label and a 4px gap. Narrow sidebars allow labels to wrap inside the tile rather than clipping content. Active tiles retain cyan #03a9f4, Delete retains red text, and disabled states retain their existing colors. These stacked tiles are separate from generic 28px icon-only controls; keyboard shortcuts and actions are unchanged.

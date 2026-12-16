@@ -1,5 +1,15 @@
 # Project change log
 
+## 2026-12-16 - Publish accent update and package identity
+
+- Prepared the latest Publish demo/All contracts color changes and their documentation for GitHub main. Preserved the coordinated package name change to aotsmartlease in package.json and both root lockfile records; dependencies, scripts, runtime/API/database behavior are unchanged by the rename.
+- Backed up the six current files under artifacts/github-color-publish-1797431369835 before publication preparation. The local receipt records the verified commit and checks after pushing.
+
+## 2026-12-16 - Publish and All contracts accents
+
+- Matched Editor Publish demo to the turquoise reference (#2dd4d4, dark text/icons and teal border). Viewer All contracts now uses the shared #03a9f4 accent when selected, with a pale inactive state and matching hover shades. Existing control sizes, counts and actions are preserved. No API/data/database changes.
+- Backed up four originals before editing under artifacts/publish-filter-colors-1797430342945 (4/4 hashes verified). Lint, typecheck, 104 unit tests, isolated production build and two focused browser regressions passed. Direct Edge checks confirmed Publish normal/hover colors and its existing workflow, unchanged Save color/36px height, All contracts selected/inactive/hover colors and filter reset with its count retained. Screenshots and verification JSON are saved with the backups.
+
 ## 2026-12-16 - GitHub publication preparation
 
 - Reconnected the workspace to the existing zoneidea/aotsmartlease main history. Added root Build ZIP and local environment exclusions while retaining .env.example; source, fixtures, tests, documentation and assets remain included. Added publication guidance and its index link. No runtime/API/database changes.

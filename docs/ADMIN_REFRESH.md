@@ -60,4 +60,6 @@ Checkboxes across the workspace use a consistent 15px control with a white tick 
 
 Destructive Editor Delete and Tenant Remove controls retain red text even when sharing secondary button classes. Viewer Detail/Revenue/Utility/History tabs use cyan `#03a9f4` with white text when selected, including keyboard selection. Shop/facility Properties Save uses the same cyan primary style as header Save.
 
+Editor Publish demo has its own turquoise `#2dd4d4` accent with dark text/icons; Save stays cyan. Viewer All contracts uses the shared cyan `#03a9f4` with white text when selected, and the standard pale cyan surface/outline when another expiry filter is selected. Hover shades preserve each accent. These color changes retain existing dimensions, counts, filter behavior and publish commands; API/data/database contracts are unchanged.
+
 See [mock API](api/admin.md), [DB mapping/migration](database/admin-data-model.md), [implementation/verification](ADMIN_IMPLEMENTATION.md). Existing `dmk-admin-v1` and `dmk-audit-v1` keys are preserved; no SQL is executed by this workflow.
