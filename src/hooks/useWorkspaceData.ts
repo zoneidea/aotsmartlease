@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { languageStorageKey } from "@/i18n/preference";
 import { commercialDemo, seedAdmin, type AdminData, type Tenant } from "@/lib/commercialDemo";
 import { storedFloorPlans } from "@/repositories/editorRepository";
 import type { DocumentData } from "@/types/editor";
@@ -18,7 +19,7 @@ export function useWorkspaceData() {
     }
   }, []);
   useEffect(() => {
-    const onStorage = (event: StorageEvent) => { if (event.key === null || event.key.startsWith("dmk-")) reload(); };
+    const onStorage = (event: StorageEvent) => { if (event.key !== languageStorageKey && (event.key === null || event.key.startsWith("dmk-"))) reload(); };
     reload();
     window.addEventListener("dmk-workspace-change", reload);
     window.addEventListener("storage", onStorage);

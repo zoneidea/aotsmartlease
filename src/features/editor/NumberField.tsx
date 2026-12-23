@@ -1,3 +1,4 @@
+"use client";
 export default function NumberField({ label, value, onChange, min, step = 1, suffix }: {
   label: string;
   value: number;
@@ -6,6 +7,8 @@ export default function NumberField({ label, value, onChange, min, step = 1, suf
   step?: number;
   suffix?: string;
 }) {
+
+
   return <label className="field-label">
     {label}
     <span className="number-wrap">

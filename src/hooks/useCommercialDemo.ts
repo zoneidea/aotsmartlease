@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { languageStorageKey } from "@/i18n/preference";
 import { commercialDemo, seedAdmin, seedTenants, tenantMatchesLocation, type AdminData, type Tenant } from "@/lib/commercialDemo";
 import { blankFloorDocument, seedDocument } from "@/lib/seed";
 import { isDefaultPlanLocation } from "@/lib/floorPlanApi";
@@ -28,7 +29,7 @@ export function useCommercialDemo(building = "Terminal 2", floor = "Floor 1", mo
     void reload();
     window.addEventListener("focus", reload);
     window.addEventListener("dmk-workspace-change",reload);
-    const onStorage = (event: StorageEvent) => { if (event.key?.startsWith("dmk-")) void reload(); };
+    const onStorage = (event: StorageEvent) => { if (event.key !== languageStorageKey && event.key?.startsWith("dmk-")) void reload(); };
     window.addEventListener("storage", onStorage);
     return () => {
       requestId.current += 1;

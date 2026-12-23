@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/i18n/LanguageProvider";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Stage, Layer, Group, Rect, Line, Text, Circle, Transformer, Image as KonvaImage, Path } from "react-konva";
 import { Eye, EyeOff, Focus, Hand, Maximize2, Minus, Plus } from "lucide-react";
@@ -37,6 +39,8 @@ function useImage(src: string | undefined) {
 }
 
 export default function FloorCanvas() {
+ const { t: tr } = useI18n();
+
   const container = useRef<HTMLDivElement>(null);
   const stageRef = useRef<Konva.Stage>(null);
   const transformer = useRef<Konva.Transformer>(null);
@@ -188,7 +192,7 @@ export default function FloorCanvas() {
     if (tracingOutline) {
       const outline = { points: poly };
       const next = { ...doc, outline, boundary:{points:poly} };
-      if(!window.confirm("Use this outline as the floor boundary? Existing spaces will be checked before applying."))return;
+      if(!window.confirm(tr("Use this outline as the floor boundary? Existing spaces will be checked before applying.")))return;
       if(!updateDoc(() => next))return;
       setView(fitView(size, planBounds(planFrame(next))));
       setTool("select");
@@ -242,16 +246,16 @@ export default function FloorCanvas() {
     setStart(null);
   };
   return <>
-    <div className="plan-browser" role="group" aria-label="Plan navigation">
-      <select aria-label="Find a space" value={selected?.id ?? ""} onChange={e=>focusSpace(e.target.value)}>
-        <option value="" disabled>Find a space…</option>
-        {doc.blocks.map(b=><option key={b.id} value={b.id}>{b.spaceCode} · {b.name}{b.visible ? "" : " (hidden)"}</option>)}
+    <div className="plan-browser" role="group" aria-label={tr("Plan navigation")}>
+      <select aria-label={tr("Find a space")} value={selected?.id ?? ""} onChange={e=>focusSpace(e.target.value)}>
+        <option value="" disabled>{tr("Find a space…")}</option>
+        {doc.blocks.map(b=><option key={b.id} value={b.id}>{b.spaceCode} · {b.name}{(b.visible ? tr("") : tr(" (hidden)"))}</option>)}
       </select>
-      <button title={selectedFacility ? "Zoom to selected facility" : "Zoom to selected space"}
+      <button title={(selectedFacility ? tr("Zoom to selected facility") : tr("Zoom to selected space"))}
         disabled={!selected && !selectedFacility} onClick={() => selectedFacility ? focusFacility() : selected && focusSpace(selected.id)}>
-        <Focus size={16}/><span>Locate</span>
+        <Focus size={16}/><span>{tr("Locate")}</span>
       </button>
-      <button aria-pressed={showSpaces} onClick={()=>{setShowSpaces(!showSpaces);setHover(null);}}><span>{showSpaces ? "Hide spaces" : "Show spaces"}</span>{showSpaces ? <Eye size={16}/> : <EyeOff size={16}/>}</button>
+      <button aria-pressed={showSpaces} onClick={()=>{setShowSpaces(!showSpaces);setHover(null);}}><span>{(showSpaces ? tr("Hide spaces") : tr("Show spaces"))}</span>{showSpaces ? <Eye size={16}/> : <EyeOff size={16}/>}</button>
     </div>
     <div ref={container} className="canvas-shell" data-testid="canvas-shell" style={{cursor,touchAction:"none"}}
       onPointerCancelCapture={e=>{touches.current.delete(e.pointerId);pinch.current=null;setStart(null);setDraft(null);}}
@@ -306,7 +310,7 @@ export default function FloorCanvas() {
         onDragEnd={e=>{const x=Math.round(e.target.x()-placement.origin.x),y=Math.round(e.target.y()-placement.origin.y);
           useEditorStore.getState().updateDoc(d=>({...d,background:d.background?{...d.background,x,y}:null}));
         }}/>}
- {!doc.canvas&&!doc.background&&!doc.outline&&<Group listening={false} opacity={.72}><Rect x={22} y={40} width={995} height={565} fill="#e4f1fd" cornerRadius={20}/><Line points={[0,210,210,145,480,107,777,159,1040,260]} stroke="#bed5e9" strokeWidth={38} lineCap="round"/><Line points={[0,225,210,160,480,122,777,174,1040,275]} stroke="#ffffff" strokeWidth={18} lineCap="round"/><Line points={[0,508,201,541,428,575,760,583,1040,508]} stroke="#a6c9e5" strokeWidth={115} lineCap="round"/><Line points={[0,508,201,541,428,575,760,583,1040,508]} stroke="#ffffff" strokeWidth={84} lineCap="round"/><Rect x={428} y={265} width={205} height={164} fill="#8fc2e4" stroke="#ffffff" strokeWidth={12} rotation={15}/><Text x={427} y={322} width={196} text="CENTRAL ATRIUM" align="center" fontSize={18} fontStyle="bold" fill="#2973a5"/></Group>}
+ {!doc.canvas&&!doc.background&&!doc.outline&&<Group listening={false} opacity={.72}><Rect x={22} y={40} width={995} height={565} fill="#e4f1fd" cornerRadius={20}/><Line points={[0,210,210,145,480,107,777,159,1040,260]} stroke="#bed5e9" strokeWidth={38} lineCap="round"/><Line points={[0,225,210,160,480,122,777,174,1040,275]} stroke="#ffffff" strokeWidth={18} lineCap="round"/><Line points={[0,508,201,541,428,575,760,583,1040,508]} stroke="#a6c9e5" strokeWidth={115} lineCap="round"/><Line points={[0,508,201,541,428,575,760,583,1040,508]} stroke="#ffffff" strokeWidth={84} lineCap="round"/><Rect x={428} y={265} width={205} height={164} fill="#8fc2e4" stroke="#ffffff" strokeWidth={12} rotation={15}/><Text x={427} y={322} width={196} text={tr("CENTRAL ATRIUM")} align="center" fontSize={18} fontStyle="bold" fill="#2973a5"/></Group>}
  </Layer>
  {doc.settings.grid && (!isTransparentPlan || bg) && <Layer listening={false} x={pan.x} y={pan.y} scaleX={zoom} scaleY={zoom}>
    <PlanGrid frame={frame} step={step} zoom={zoom} mask={isTransparentPlan ? bg ?? undefined : undefined}/>
@@ -340,7 +344,7 @@ export default function FloorCanvas() {
    }}
    select={() => setSelected(facility.id)}
    change={changes => updateFacility(facility.id, item => ({ ...item, ...changes }))}/>)}
- {showSpaces&&selected?.visible&&!selected.locked&&tool==="points"&&(selected.geometry.type==="polygon"||selected.geometry.type==="curve")&&<Text x={selected.geometry.x} y={selected.geometry.y-26} text="Drag points · double-click a point to remove · click Add point in properties" fontSize={11} fill="#075ba6"/>}
+ {showSpaces&&selected?.visible&&!selected.locked&&tool==="points"&&(selected.geometry.type==="polygon"||selected.geometry.type==="curve")&&<Text x={selected.geometry.x} y={selected.geometry.y-26} text={tr("Drag points · double-click a point to remove · click Add point in properties")} fontSize={11} fill="#075ba6"/>}
  {validDraft && <Rect listening={false} x={validDraft.x} y={validDraft.y}
    width={validDraft.width} height={validDraft.height}
    cornerRadius={validDraft.type === "rounded" ? validDraft.cornerRadius : 0}
@@ -352,22 +356,22 @@ export default function FloorCanvas() {
  <Transformer ref={transformer} rotateEnabled flipEnabled={false} anchorSize={8} borderStroke="#0968dd" anchorStroke="#0968dd" anchorFill="#ffffff" boundBoxFunc={(oldBox,newBox)=>newBox.width<2||newBox.height<2?oldBox:newBox}/>
  </Layer></Stage>
  {(placingFacility || ((tracingRestroom || tracingOutline) && poly.length === 0)) && <div className="canvas-hint" role="status">
-   {placingFacility ? `Place ${facilitySymbols[facilityPlacement.iconType].label} · Click the plan` : tracingOutline ? "Draw plan outline · Click the corners" : "Draw restroom boundary · Click the corners"} {" · "}
-   <button type="button" onClick={() => setTool("select")}>Cancel</button>
+   {(placingFacility ? tr("Place {0} · Click the plan", [facilitySymbols[facilityPlacement.iconType].label]) : (tracingOutline ? tr("Draw plan outline · Click the corners") : tr("Draw restroom boundary · Click the corners")))} {tr(" · ")}
+   <button type="button" onClick={() => setTool("select")}>{tr("Cancel")}</button>
  </div>}
  {tracing && poly.length > 0 && <div className="canvas-hint">
-   {tracingRestroom ? "Restroom boundary · " : tracingOutline ? "Plan outline · " : ""}{poly.length} points · <button onClick={() => setPoly(points => points.slice(0, -1))}>Undo point</button>
-   {" · "}<button onClick={finishPolygon} disabled={poly.length < 3}>{tracingOutline ? "Use as background" : "Finish shape"}</button>
-   {" · "}<button onClick={() => { setPoly([]); setDraft(null); if (tracingRestroom || tracingOutline) setTool("select"); }}>Cancel</button>
+   {(tracingRestroom ? tr("Restroom boundary · ") : (tracingOutline ? tr("Plan outline · ") : tr("")))}{poly.length}{tr(" points · ")}<button onClick={() => setPoly(points => points.slice(0, -1))}>{tr("Undo point")}</button>
+   {tr(" · ")}<button onClick={finishPolygon} disabled={poly.length < 3}>{(tracingOutline ? tr("Use as background") : tr("Finish shape"))}</button>
+   {tr(" · ")}<button onClick={() => { setPoly([]); setDraft(null); if (tracingRestroom || tracingOutline) setTool("select"); }}>{tr("Cancel")}</button>
  </div>}
  {showSpaces&&hover&&mode==="2d"&&<div className="canvas-hover">{doc.blocks.find(b=>b.id===hover)?.name}</div>}
  </div>
  <div className="floating-tools">
-   <button onClick={()=>setTool(tool==="pan"?"select":"pan")} aria-pressed={tool==="pan"} title="Pan the drawing"><Hand size={16}/></button>
-   <button onClick={()=>setView(zoomAt(zoom,pan,center,zoom/1.5))} title="Zoom out"><Minus size={17}/></button>
+   <button onClick={()=>setTool(tool==="pan"?"select":"pan")} aria-pressed={tool==="pan"} title={tr("Pan the drawing")}><Hand size={16}/></button>
+   <button onClick={()=>setView(zoomAt(zoom,pan,center,zoom/1.5))} title={tr("Zoom out")}><Minus size={17}/></button>
    <strong>{Math.round(zoom*100)}%</strong>
-   <button onClick={()=>setView(zoomAt(zoom,pan,center,zoom*1.5))} title="Zoom in"><Plus size={17}/></button>
-   <button onClick={()=>setView(fitView(size,boundsRef.current))} title="Fit to screen"><Maximize2 size={17}/></button>
+   <button onClick={()=>setView(zoomAt(zoom,pan,center,zoom*1.5))} title={tr("Zoom in")}><Plus size={17}/></button>
+   <button onClick={()=>setView(fitView(size,boundsRef.current))} title={tr("Fit to screen")}><Maximize2 size={17}/></button>
  </div>
  </>;
 }

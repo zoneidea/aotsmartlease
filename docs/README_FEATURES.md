@@ -1,5 +1,9 @@
 # Feature inventory
 
+## Thai / English interface
+
+The shared header provides **TH / EN** on every page. English is the default; the browser remembers the selection and synchronizes other tabs. Only website UI changes: labels, controls, accessible names, known feedback and report categories, including nested lease/PDF/history and Editor workflows. Switching preserves form/filter/plan state. Displayed and stored business data remain original, including names, Building/Floor/Zone, status values, dates, numbers, currency, PDFs and workbook cells. This adds only a browser-local preference, without API/DB fields. See [coverage, boundaries and maintenance](LANGUAGE.md).
+
 ## Shared header and Viewer filters
 
 The brand bar on every page shows the DMK identity, DEMO DATA and user information, without the Terminal 2/location pill or view badge. Building/Floor selectors and location context remain in each page's workspace.

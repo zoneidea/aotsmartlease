@@ -1,6 +1,9 @@
 "use client";
+import { dataNumberFormat } from "@/i18n/format";
+import { useI18n } from "@/i18n/LanguageProvider";
+
 import LeaseForm, { type LeaseAttachment } from "@/components/LeaseForm";
-import { commitLease, leaseRequest } from "@/lib/leaseClient";
+import { commitLease, latestLease, leaseRequest } from "@/lib/leaseClient";
 import { addLeaseYears, nextLeaseDay, leaseEarning, leaseOperational, leasePhase } from "@/lib/leaseLifecycle";
 import { businessDate, rentableArea } from "@/lib/planDomain";
 import { traceSpace } from "@/lib/spaceLineage";
@@ -15,7 +18,6 @@ import { useCommercialResource } from "@/lib/commercialClient";
 import { spaceCodeKey, tenantMatchesLocation, type ContractStatus, type Tenant } from "@/lib/commercialDemo";
 import { createBlockId } from "@/lib/seed";
 
-
 import { planLocationQuery, type PlanLocation } from "@/lib/floorPlanApi";
 import { downloadWorkspaceCsv } from "@/lib/workspaceCsv";
 import type { ShopPhoto } from "@/lib/floorPlanMock";
@@ -23,8 +25,8 @@ import { terminalName } from "@/lib/adminMaster";
 
 const statuses: ContractStatus[] = ["Active", "Expiring", "Pending", "Expired"];
 const emptyTenant = (spaceCode: string, rate: number): Tenant => ({ id: "", spaceCode, tenantName: "", shopName: "", contact: "", contractNumber: `DMK-${businessDate().slice(0,4)}-${createBlockId().slice(0,8).toUpperCase()}`, contractStatus: "Pending", startDate: businessDate(), endDate: addLeaseYears(businessDate(), 3), rentalRate: rate, areaSqm: 0, remark: "" });
-const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
-const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 });
+const quantity = dataNumberFormat("en-US", { maximumFractionDigits: 2 });
+const compact = dataNumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 });
 const number = (value: number) => quantity.format(value);
 const expiryBands = [
   { end: 30, label: "≤30d", tone: "critical" },
@@ -36,28 +38,34 @@ const zoningTone: Record<string, string> = { "F&B": "food", Retail: "retail", Ba
 const shortDate = (iso: string) => /^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(2, 4)}` : iso || "—";
 
 function TenantLogo({ tenant, small = false, zoning }: { tenant: Tenant; small?: boolean; zoning?: string | null }) {
+ const { t: tr } = useI18n();
+
   const className = `tenant-logo ${small ? "small" : ""}`;
   return tenant.logoDataUrl
-    ? <span className={className}><Image src={tenant.logoDataUrl} alt={`${tenant.shopName} logo`} width={small ? 28 : 42} height={small ? 28 : 42} unoptimized/></span>
+    ? <span className={className}><Image src={tenant.logoDataUrl} alt={tr("{0} logo", [tenant.shopName])} width={small ? 28 : 42} height={small ? 28 : 42} unoptimized/></span>
     : <span className={`${className} placeholder ${zoningTone[zoning ?? ""] ?? ""}`} aria-hidden="true">{tenant.shopName.slice(0, 2).toUpperCase()}</span>;
 }
 
 function TenantStorefront({ photo, location, onEditLogo }: { photo?: ShopPhoto; location: string; onEditLogo: () => void }) {
+ const { t: tr } = useI18n();
+
   const [failed, setFailed] = useState(false);
   const visible = photo && !failed;
   return <figure className="tenant-storefront">
     <div className="tenant-storefront-frame">
       {visible ? <Image src={photo.url} alt={photo.alt} width={960} height={540} unoptimized onError={() => setFailed(true)}/> :
-        <div className="tenant-photo-empty"><CameraOff size={19}/> No sample photo</div>}
+        <div className="tenant-photo-empty"><CameraOff size={19}/>{tr(" No sample photo")}</div>}
       <div className="tenant-photo-overlay"><span>{location}</span>
-        <button type="button" className="demo-secondary" aria-label="Manage shop logo" onClick={onEditLogo}><Upload size={12}/> Logo</button>
+        <button type="button" className="demo-secondary" aria-label={tr("Manage shop logo")} onClick={onEditLogo}><Upload size={12}/>{tr(" Logo")}</button>
       </div>
     </div>
-    {visible && <figcaption>Demo photo · <a href={photo.sourceUrl} target="_blank" rel="noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a></figcaption>}
+    {visible && <figcaption>{tr("Demo photo · ")}<a href={photo.sourceUrl} target="_blank" rel="noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a></figcaption>}
   </figure>;
 }
 
 export default function TenantsPage() {
+ const { t: tr, feedback: trFeedback } = useI18n();
+
   const { result, snapshot, admin, loading, error, retry, changeTenant } = useCommercialResource("tenants");
   const [building, setBuilding] = useState("Terminal 2");
   const [floor, setFloor] = useState("");
@@ -124,8 +132,19 @@ export default function TenantsPage() {
     return () => controller.abort();
   }, [snapshot, directoryFilters]);
   const openCreate = () => { setRenewSource(undefined); const option = availableOptions[0]; setForm({ ...emptyTenant(option?.space.spaceCode ?? "", admin.defaultRate), location: option?.location, areaSqm: option ? Math.round(rentableArea(option.space) * 100) / 100 : 0 }); };
-  const openEdit = (tenant: Tenant) => { setRenewSource(undefined); setForm(tenant); };
-  const openRenew = (tenant: Tenant) => {
+  // Directory rows can still be refreshing after a save. Capture the latest
+  // record when opening; keep that version for the existing stale-form guard.
+  const currentLease = (id: string) => {
+    try {
+      const tenant = latestLease(id);
+      if (!tenant) throw new Error("The source contract no longer exists.");
+      return tenant;
+    } catch (cause) { setNotice(cause instanceof Error ? cause.message : "Could not open the selected contract."); }
+  };
+  const openEdit = (selectedTenant: Tenant) => { const tenant = currentLease(selectedTenant.id); if (tenant) { setRenewSource(undefined); setForm(tenant); } };
+  const openRenew = (selectedTenant: Tenant) => {
+    const tenant = currentLease(selectedTenant.id);
+    if (!tenant) return;
     if (!tenant.endDate) { setNotice("Set the current contract end date before renewal."); return; }
     if (snapshot?.tenants.some(t => t.renewedFromId === tenant.id)) { setNotice("A renewal already exists. Open its latest term from Full Lease History."); return; }
     const target = selectedPlan && (tenant.spaceCodes ?? [tenant.spaceCode]).flatMap(c => traceSpace(selectedPlan, c).currentSpaces)[0];
@@ -148,7 +167,7 @@ export default function TenantsPage() {
       setNotice("Contracts linked to Merge / Split history must be retained.");
       return;
     }
-    if (!window.confirm(`Remove ${tenant.shopName} from ${tenant.spaceCode}?`)) return;
+    if (!window.confirm(tr("Remove {0} from {1}?", [tenant.shopName, tenant.spaceCode]))) return;
     setRemoving(true);
     try {
       await changeTenant({ action: "remove", id: tenant.id });
@@ -165,111 +184,111 @@ export default function TenantsPage() {
     ]),
   ], "dmk-tenant-directory.csv");
 
-  return <DemoPageFrame page="tenants" title="Tenants & Lease Contracts" subtitle="Tenant directory" icon={<Store size={17}/>}
+  return <DemoPageFrame page="tenants" title={tr("Tenants & Lease Contracts")} subtitle={tr("Tenant directory")} icon={<Store size={17}/>}
     building={selectedTerminal === "all" ? "All terminals" : selectedTerminal}
     filters={<>
-      <select aria-label="Filter by terminal" className="workspace-toolbar-filter" value={selectedTerminal} onChange={event => { setBuilding(event.target.value); setFloor(""); }}>
-        <option value="all">All terminals</option>{terminals.map(terminal => <option key={terminal}>{terminal}</option>)}
+      <select aria-label={tr("Filter by terminal")} className="workspace-toolbar-filter" value={selectedTerminal} onChange={event => { setBuilding(event.target.value); setFloor(""); }}>
+        <option value="all">{tr("All terminals")}</option>{terminals.map(terminal => <option value={terminal} key={terminal}>{terminal}</option>)}
       </select>
-      <select aria-label="Filter by floor" className="workspace-toolbar-filter" value={selectedFloor} onChange={event => setFloor(event.target.value)} disabled={!floors.length}>
-        <option value="">All Floors</option>{floors.map(level => <option key={level}>{level}</option>)}
+      <select aria-label={tr("Filter by floor")} className="workspace-toolbar-filter" value={selectedFloor} onChange={event => setFloor(event.target.value)} disabled={!floors.length}>
+        <option value="">{tr("All Floors")}</option>{floors.map(level => <option value={level} key={level}>{level}</option>)}
       </select>
     </>}
     action={<div className="workspace-toolbar-actions">
-      <button className="demo-secondary" onClick={exportDirectory} disabled={!result}><Download size={16}/> Export Directory</button>
+      <button className="demo-secondary" onClick={exportDirectory} disabled={!result}><Download size={16}/>{tr(" Export Directory")}</button>
       <button className="demo-primary" onClick={openCreate}
-        disabled={!result || !availableOptions.length}><Plus size={16}/> New Lease Contract</button>
+        disabled={!result || !availableOptions.length}><Plus size={16}/>{tr(" New Lease Contract")}</button>
     </div>}>
-    <h1 className="sr-only">Tenant directory</h1>
-    {error && <div className="demo-card workspace-load-error"><span role="alert">{error}</span><button className="demo-secondary" onClick={retry}>Retry</button></div>}
+    <h1 className="sr-only">{tr("Tenant directory")}</h1>
+    {error && <div className="demo-card workspace-load-error"><span role="alert">{trFeedback(error)}</span><button className="demo-secondary" onClick={retry}>{tr("Retry")}</button></div>}
     <div className="demo-kpis tenant-kpis">
-      <div className="demo-kpi"><span className="kpi-icon"><Users size={19}/></span><span>Active tenants</span><strong>{live.length}</strong><small>{rows.length} {rows.length === 1 ? "lease record" : "lease records"}</small></div>
-      <div className="demo-kpi"><span className="kpi-icon"><Ruler size={18}/></span><span>Contracted area</span><strong>{number(area)} <em>m²</em></strong><small>Active and expiring leases</small></div>
-      <div className="demo-kpi tenant-kpi-expiry"><span className="kpi-icon"><CalendarClock size={19}/></span><span>Expiring ≤ 30 days</span><strong>{expiring}</strong><small>As of {shortDate(result?.asOf ?? "")} · Bangkok</small></div>
-      <div className="demo-kpi tenant-kpi-rent"><span className="kpi-icon"><Wallet size={19}/></span><span>Estimated monthly rent</span><strong>{compact.format(rent)} <em>THB</em></strong><small>Contract area × rate</small></div>
+      <div className="demo-kpi"><span className="kpi-icon"><Users size={19}/></span><span>{tr("Active tenants")}</span><strong>{live.length}</strong><small>{rows.length} {(rows.length === 1 ? tr("lease record") : tr("lease records"))}</small></div>
+      <div className="demo-kpi"><span className="kpi-icon"><Ruler size={18}/></span><span>{tr("Contracted area")}</span><strong>{number(area)} <em>{"m²"}</em></strong><small>{tr("Active and expiring leases")}</small></div>
+      <div className="demo-kpi tenant-kpi-expiry"><span className="kpi-icon"><CalendarClock size={19}/></span><span>{tr("Expiring ≤ 30 days")}</span><strong>{expiring}</strong><small>{tr("As of ")}{shortDate(result?.asOf ?? "")}{tr(" · Bangkok")}</small></div>
+      <div className="demo-kpi tenant-kpi-rent"><span className="kpi-icon"><Wallet size={19}/></span><span>{tr("Estimated monthly rent")}</span><strong>{compact.format(rent)} <em>{"THB"}</em></strong><small>{tr("Contract area × rate")}</small></div>
     </div>
     <div className="tenant-layout tenant-workspace">
       <section className="demo-card tenant-list">
-        <h2 className="sr-only">Leases by space</h2>
+        <h2 className="sr-only">{tr("Leases by space")}</h2>
         <div className="tenant-directory-filters">
-          <label className="demo-search"><Search size={16}/><input type="search" aria-label="Search tenants" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search shop, tenant, space ID…"/></label>
+          <label className="demo-search"><Search size={16}/><input type="search" aria-label={tr("Search tenants")} value={query} onChange={event => setQuery(event.target.value)} placeholder={tr("Search shop, tenant, space ID…")}/></label>
           <div className="tenant-filter-actions">
-            <div className="tenant-expiry-filters" role="group" aria-label="Filter by lease expiry">
-              <button type="button" aria-pressed={expiry === null} onClick={() => setExpiry(null)}>All ({rows.length})</button>
+            <div className="tenant-expiry-filters" role="group" aria-label={tr("Filter by lease expiry")}>
+              <button type="button" aria-pressed={expiry === null} onClick={() => setExpiry(null)}>{tr("All (")}{rows.length})</button>
               {expiryBands.map(band => <button key={band.end} type="button" className={`tenant-expiry ${band.tone}`} aria-pressed={expiry === band.end}
                 onClick={() => setExpiry(band.end)}>{band.label} ({expiryCount(band.end)})</button>)}
             </div>
-            <select aria-label="Filter zoning" value={zoning} onChange={event => setZoning(event.target.value)}>
-              <option value="All zoning">All Zoning</option>
-              {[...new Set(rows.flatMap(row => row.zoning ? [row.zoning] : []))].map(item => <option key={item}>{item}</option>)}
+            <select aria-label={tr("Filter zoning")} value={zoning} onChange={event => setZoning(event.target.value)}>
+              <option value="All zoning">{tr("All Zoning")}</option>
+              {[...new Set(rows.flatMap(row => row.zoning ? [row.zoning] : []))].map(item => <option value={item} key={item}>{item}</option>)}
             </select>
           </div>
         </div>
         <div className="demo-table-wrap"><table className="demo-table commercial-table">
-          <thead><tr><th>Space</th><th>Shop / Tenant</th><th>Location</th><th>Zoning</th><th className="numeric">Area</th><th className="numeric">Monthly rent</th><th>Expiry</th><th>
-            <select className="tenant-status-filter" aria-label="Filter contract status" value={status} onChange={event => setStatus(event.target.value)}>
-              <option value="All statuses">Status</option>
-              {[...statuses, "Scheduled"].map(item => <option key={item} value={item}>{item === "Pending" ? "On Process" : item}</option>)}
+          <thead><tr><th>{tr("Space")}</th><th>{tr("Shop / Tenant")}</th><th>{tr("Location")}</th><th>{tr("Zoning")}</th><th className="numeric">{tr("Area")}</th><th className="numeric">{tr("Monthly rent")}</th><th>{tr("Expiry")}</th><th>
+            <select className="tenant-status-filter" aria-label={tr("Filter contract status")} value={status} onChange={event => setStatus(event.target.value)}>
+              <option value="All statuses">{tr("Status")}</option>
+              {[...statuses, "Scheduled"].map(item => <option key={item} value={item}>{(item === "Pending" ? "On Process" : item)}</option>)}
             </select>
           </th></tr></thead>
           <tbody>{visibleRows.map(({ tenant, location, zoning: zone, monthlyRent, daysUntilEnd }) => <tr key={tenant.id} className={selected?.id === tenant.id ? "selected" : ""} onClick={() => setSelectedId(tenant.id)}>
             <td><button type="button" className="space-code" aria-pressed={selected?.id === tenant.id}>{tenant.spaceCode}</button></td>
             <td><span className="tenant-shop-cell"><TenantLogo tenant={{ ...tenant, logoDataUrl: logos.get(tenant.id) }} small zoning={zone}/><span><strong>{tenant.shopName}</strong><small>{tenant.tenantName}</small><small className="tenant-contract-number">{tenant.contractNumber}</small></span></span></td>
-            <td className="nowrap">{location.building.replace(/^Terminal /, "T")} · {location.floor}</td><td><span className="tenant-zone">{zone ?? "—"}</span></td>
-            <td className="numeric nowrap">{number(tenant.areaSqm)} m²</td><td className="numeric nowrap tenant-money">฿{number(monthlyRent)}</td>
-            <td className="nowrap"><span className={`tenant-expiry ${expiryBand(daysUntilEnd)?.tone ?? (daysUntilEnd !== null && daysUntilEnd < 0 ? "critical" : "")}`} title={tenant.endDate || undefined}>
+            <td className="nowrap">{location.building.replace(/^Terminal /, "T")} · {location.floor}</td><td><span className="tenant-zone">{(zone ?? tr("—"))}</span></td>
+            <td className="numeric nowrap">{number(tenant.areaSqm)}{" m²"}</td><td className="numeric nowrap tenant-money">฿{number(monthlyRent)}</td>
+            <td className="nowrap"><span className={`tenant-expiry ${expiryBand(daysUntilEnd)?.tone ?? (daysUntilEnd !== null && daysUntilEnd < 0 ? "critical" : "")}`} title={(tenant.endDate || undefined)}>
               {daysUntilEnd === null ? "—" : daysUntilEnd < 0 ? "Past due" : `${daysUntilEnd}d`}
-            </span></td><td><span className={`contract-badge commercial-badge ${leasePhase(tenant, result?.asOf).toLowerCase()}`}>{leasePhase(tenant, result?.asOf) === "Pending" ? "On Process" : leasePhase(tenant, result?.asOf)}</span></td>
+            </span></td><td><span className={`contract-badge commercial-badge ${leasePhase(tenant, result?.asOf).toLowerCase()}`}>{(leasePhase(tenant, result?.asOf) === "Pending" ? "On Process" : leasePhase(tenant, result?.asOf))}</span></td>
           </tr>)}</tbody>
-        </table>{!filtered.length && <div className="demo-empty">{loading ? "Loading demo leases…" : "No tenants match these filters."}</div>}</div>
-        <nav className="tenant-pagination" aria-label="Tenant pages"><span>{filtered.length ? (currentPage - 1) * 20 + 1 : 0}–{Math.min(currentPage * 20, filtered.length)} of {filtered.length} records · 20 per page</span><div><button className="demo-secondary" disabled={paging || currentPage <= 1} onClick={() => { setPage(currentPage - 1); setSelectedId(null); setPageResult(undefined); }} aria-label="Previous tenant page"><ChevronLeft size={15}/></button><span>Page {currentPage} / {Math.max(1, Math.ceil(filtered.length / 20))}</span><button className="demo-secondary" disabled={paging || currentPage * 20 >= filtered.length} onClick={() => { setPage(currentPage + 1); setSelectedId(null); setPageResult(undefined); }} aria-label="Next tenant page"><ChevronRight size={15}/></button></div></nav>{pageError && <p className="demo-error" role="alert">{pageError}</p>}
+        </table>{!filtered.length && <div className="demo-empty">{(loading ? tr("Loading demo leases…") : tr("No tenants match these filters."))}</div>}</div>
+        <nav className="tenant-pagination" aria-label={tr("Tenant pages")}><span>{(filtered.length ? (currentPage - 1) * 20 + 1 : 0)}–{Math.min(currentPage * 20, filtered.length)}{tr(" of ")}{filtered.length}{tr(" records · 20 per page")}</span><div><button className="demo-secondary" disabled={paging || currentPage <= 1} onClick={() => { setPage(currentPage - 1); setSelectedId(null); setPageResult(undefined); }} aria-label={tr("Previous tenant page")}><ChevronLeft size={15}/></button><span>{tr("Page ")}{currentPage} / {Math.max(1, Math.ceil(filtered.length / 20))}</span><button className="demo-secondary" disabled={paging || currentPage * 20 >= filtered.length} onClick={() => { setPage(currentPage + 1); setSelectedId(null); setPageResult(undefined); }} aria-label={tr("Next tenant page")}><ChevronRight size={15}/></button></div></nav>{pageError && <p className="demo-error" role="alert">{trFeedback(pageError)}</p>}
       </section>
-      <aside className="demo-card tenant-detail" aria-label="Selected lease">
+      <aside className="demo-card tenant-detail" aria-label={tr("Selected lease")}>
         {selected && selectedRow ? <>
           <div className="tenant-inspector-heading">
             <TenantLogo tenant={selected} zoning={selectedRow.zoning}/>
-            <div><h2>{selected.shopName}</h2><p>{selected.tenantName}{selectedRow.zoning && ` · ${selectedRow.zoning}`}</p></div>
+            <div><h2>{selected.shopName}</h2><p>{selected.tenantName}{(selectedRow.zoning && ` · ${selectedRow.zoning}`)}</p></div>
             {selectedBand ?
-              <span className={`tenant-expiry ${selectedBand.tone}`}>{selectedRow.daysUntilEnd}d left</span> :
-              <span className={`contract-badge ${leasePhase(selected, result?.asOf).toLowerCase()}`}>{leasePhase(selected, result?.asOf) === "Pending" ? "On Process" : leasePhase(selected, result?.asOf)}</span>}
+              <span className={`tenant-expiry ${selectedBand.tone}`}>{selectedRow.daysUntilEnd}{"d left"}</span> :
+              <span className={`contract-badge ${leasePhase(selected, result?.asOf).toLowerCase()}`}>{(leasePhase(selected, result?.asOf) === "Pending" ? "On Process" : leasePhase(selected, result?.asOf))}</span>}
           </div>
           <div className="tenant-inspector-body">
             <TenantStorefront key={photo?.url ?? "none"} photo={photo} location={`${selectedRow.location.building} · ${selectedRow.location.floor}`} onEditLogo={() => openEdit(selected)}/>
             <section className="tenant-summary">
-              <h3>Lease summary</h3>
+              <h3>{tr("Lease summary")}</h3>
               <dl>
-                <div><dt>Space ID</dt><dd>{selected.spaceCode}</dd></div>
-                <div><dt>Contract no.</dt><dd>{selected.contractNumber || "—"}</dd></div>
-                <div><dt>Lease term</dt><dd>{shortDate(selected.startDate)} – {shortDate(selected.endDate)}</dd></div>
-                <div><dt>Space size</dt><dd>{number(selected.areaSqm)} m²</dd></div>
-                <div><dt>Rent / month</dt><dd className="tenant-money">฿{number(selectedRow.monthlyRent)}</dd></div>
-                <div><dt>Contact</dt><dd>{selected.contact || "—"}</dd></div>
-                {!selectedSpace && <div><dt>Space status</dt><dd>Historical space</dd></div>}
-                {selected.remark && <div><dt>Remark</dt><dd>{selected.remark}</dd></div>}
+                <div><dt>{tr("Space ID")}</dt><dd>{selected.spaceCode}</dd></div>
+                <div><dt>{tr("Contract no.")}</dt><dd>{selected.contractNumber || "—"}</dd></div>
+                <div><dt>{tr("Lease term")}</dt><dd>{shortDate(selected.startDate)} – {shortDate(selected.endDate)}</dd></div>
+                <div><dt>{tr("Space size")}</dt><dd>{number(selected.areaSqm)}{" m²"}</dd></div>
+                <div><dt>{tr("Rent / month")}</dt><dd className="tenant-money">฿{number(selectedRow.monthlyRent)}</dd></div>
+                <div><dt>{tr("Contact")}</dt><dd>{selected.contact || "—"}</dd></div>
+                {!selectedSpace && <div><dt>{tr("Space status")}</dt><dd>{"Historical space"}</dd></div>}
+                {selected.remark && <div><dt>{tr("Remark")}</dt><dd>{selected.remark}</dd></div>}
               </dl>
             </section>
             <section className="tenant-summary">
-              <h3>Compliance &amp; billing</h3>
-              {selected.securityDeposit && <p>{selected.securityDeposit.status} · {number(selected.securityDeposit.amountThb)} THB ({selected.securityDeposit.months} months)</p>}
+              <h3>{tr("Compliance & billing")}</h3>
+              {selected.securityDeposit && <p>{selected.securityDeposit.status} · {number(selected.securityDeposit.amountThb)}{tr(" THB (")}{selected.securityDeposit.months}{tr(" months)")}</p>}
               {selectedRow.billing ? <dl>
-                <div><dt>Sample deposit</dt><dd>{selectedRow.billing.deposit.status} ({selectedRow.billing.deposit.months} mo.)</dd></div>
-                <div><dt>Last invoice</dt><dd>{selectedRow.billing.latestInvoice.number}<small>{selectedRow.billing.latestInvoice.status}</small></dd></div>
-                <div><dt>Fire safety cert.</dt><dd>{selectedRow.billing.fireSafetyValidUntil < (result?.asOf ?? "") ? "Expired" : "Valid through"} {shortDate(selectedRow.billing.fireSafetyValidUntil)}</dd></div>
-              </dl> : <p>No sample billing or compliance records.</p>}
+                <div><dt>{tr("Sample deposit")}</dt><dd>{selectedRow.billing.deposit.status} ({selectedRow.billing.deposit.months}{" mo.)"}</dd></div>
+                <div><dt>{tr("Last invoice")}</dt><dd>{selectedRow.billing.latestInvoice.number}<small>{selectedRow.billing.latestInvoice.status}</small></dd></div>
+                <div><dt>{tr("Fire safety cert.")}</dt><dd>{(selectedRow.billing.fireSafetyValidUntil < (result?.asOf ?? "") ? "Expired" : "Valid through")} {shortDate(selectedRow.billing.fireSafetyValidUntil)}</dd></div>
+              </dl> : <p>{tr("No sample billing or compliance records.")}</p>}
             </section>
           </div>
           <div className="tenant-inspector-actions">
-            <Link className="demo-primary" href={`/tenants/${encodeURIComponent(selected.id)}`}><ArrowUpRight size={16}/> Full Detail</Link>
-            <button type="button" className="demo-secondary" onClick={() => openEdit(selected)}><Pencil size={15}/> Edit Info</button>
-            {selectedSpace?.visible && <Link className="demo-secondary" href={`/floor-plan${planLocationQuery(selectedRow.location)}#space=${encodeURIComponent(selectedSpace.id)}`}><MapIcon size={15}/> View on Plan</Link>}
-            <button type="button" className="demo-secondary" onClick={() => openRenew(selected)}><RefreshCw size={15}/> Renew Lease</button>
-            <button type="button" className="demo-secondary tenant-remove" aria-label="Remove tenant" disabled={removing} onClick={() => void remove(selected)}><Trash2 size={15}/> Remove</button>
+            <Link className="demo-primary" href={`/tenants/${encodeURIComponent(selected.id)}`}><ArrowUpRight size={16}/>{tr(" Full Detail")}</Link>
+            <button type="button" className="demo-secondary" onClick={() => openEdit(selected)}><Pencil size={15}/>{tr(" Edit Info")}</button>
+            {selectedSpace?.visible && <Link className="demo-secondary" href={`/floor-plan${planLocationQuery(selectedRow.location)}#space=${encodeURIComponent(selectedSpace.id)}`}><MapIcon size={15}/>{tr(" View on Plan")}</Link>}
+            <button type="button" className="demo-secondary" onClick={() => openRenew(selected)}><RefreshCw size={15}/>{tr(" Renew Lease")}</button>
+            <button type="button" className="demo-secondary tenant-remove" aria-label={tr("Remove tenant")} disabled={removing} onClick={() => void remove(selected)}><Trash2 size={15}/>{tr(" Remove")}</button>
           </div>
-        </> : <div className="demo-empty">Choose a lease from the table to see its details.</div>}
+        </> : <div className="demo-empty">{tr("Choose a lease from the table to see its details.")}</div>}
       </aside>
     </div>
-    {notice && <div className="toast" role="status" onClick={() => setNotice("")}>{notice}</div>}
+    {notice && <div className="toast" role="status" onClick={() => setNotice("")}>{trFeedback(notice)}</div>}
     {form && <LeaseForm initial={form} source={renewSource} mode={renewSource ? "renew" : snapshot?.tenants.some(t => t.id === form.id) ? "update" : "create"} spaces={renewSource || form.id ? (selectedPlan?.blocks ?? []).map(space => ({ space, location: { building: selectedPlan!.meta.building, floor: selectedPlan!.meta.floor } })) : availableOptions} onSave={save} onClose={closeForm}/>}
-    <span className="sr-only">{result && !loading ? "Tenant data ready" : "Loading tenant data"}</span>
+    <span className="sr-only">{(result && !loading ? tr("Tenant data ready") : tr("Loading tenant data"))}</span>
   </DemoPageFrame>;
 }

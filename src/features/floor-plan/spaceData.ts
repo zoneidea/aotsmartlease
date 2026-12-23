@@ -1,3 +1,4 @@
+import { dataDateFormat, dataNumberFormat } from "@/i18n/format";
 import { leaseStatus } from "@/lib/leaseLifecycle";
 import { commitLease } from "@/lib/leaseClient";
 import { commercialDemo, spaceCodeKey, tenantMatchesLocation, type Tenant } from "@/lib/commercialDemo";
@@ -8,10 +9,10 @@ import { createBlockId } from "@/lib/seed";
 import type { Block } from "@/types/editor";
 
 export const spaceStatuses = ["Occupied", "Vacant", "On Process"] as const;
-const dateLabel = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+const dateLabel = dataDateFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 const thaiDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit" });
-export const money = new Intl.NumberFormat("en-TH", { style: "currency", currency: "THB", maximumFractionDigits: 2 });
-export const quantity = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
+export const money = dataNumberFormat("en-TH", { style: "currency", currency: "THB", maximumFractionDigits: 2 });
+export const quantity = dataNumberFormat("en", { maximumFractionDigits: 2 });
 
 export function formatDate(value: string) {
   const date = new Date(value);

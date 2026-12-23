@@ -1,4 +1,6 @@
 ﻿"use client";
+import { useI18n } from "@/i18n/LanguageProvider";
+import { languageStorageKey } from "@/i18n/preference";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useEditorStore } from "@/stores/editorStore";
@@ -17,13 +19,18 @@ const messageOf = (error: unknown) => error instanceof Error ? error.message : "
 const formatTime = (date: string) => new Date(date).toLocaleString("en-GB", { timeZone: "Asia/Bangkok" });
 
 function Changes({ before, after }: { before: DocumentData; after: DocumentData }) {
+ const { t: tr } = useI18n();
+
+
   const diff = comparePlans(before, after);
   return <div className="plan-change-summary">
-    {(["added", "removed", "changed"] as const).map(key => <p key={key}><strong>{key}: {diff[key].length}</strong>{diff[key].length > 0 && <small>{diff[key].join(", ")}</small>}</p>)}
+    {(["added", "removed", "changed"] as const).map(key => <p key={key}><strong>{tr(key)}: {diff[key].length}</strong>{diff[key].length > 0 && <small>{diff[key].join(", ")}</small>}</p>)}
   </div>;
 }
 
 export default function PlanGovernance() {
+ const { t: tr, feedback: trFeedback } = useI18n();
+
   const { doc, setMessage, setSelected, locationBusy } = useEditorStore();
   const [reason, setReason] = useState("");
   const [effectiveDate, setEffectiveDate] = useState(businessDate());
@@ -42,9 +49,10 @@ export default function PlanGovernance() {
   }, [rawHistory, doc.meta.building, doc.meta.floor]);
   useEffect(() => {
     const update = () => setRefresh(value => value + 1);
+    const onStorage = (event: StorageEvent) => { if (event.key !== languageStorageKey) update(); };
     window.addEventListener("dmk-workspace-change", update);
-    window.addEventListener("storage", update);
-    return () => { window.removeEventListener("dmk-workspace-change", update); window.removeEventListener("storage", update); };
+    window.addEventListener("storage", onStorage);
+    return () => { window.removeEventListener("dmk-workspace-change", update); window.removeEventListener("storage", onStorage); };
   }, []);
   const history = loaded.state.versions;
   const location = sampleLocation(doc.meta.building, doc.meta.floor);
@@ -123,43 +131,43 @@ export default function PlanGovernance() {
   };
 
   return <section className="plan-governance" aria-busy={busy}>
-    <p className="help-text">Save keeps your latest draft. Create version keeps a snapshot. Publish updates the Viewer from its effective date. All records are stored in this browser.</p>
-    {loaded.error && <p role="alert" className="governance-error">History unavailable: {loaded.error} Export history JSON before recovering browser data. Existing history has not been cleared.</p>}
-    {error && <p role="alert" className="governance-error">{error}</p>}
-    {busy && <p className="help-text">Working on this plan. Please wait...</p>}
+    <p className="help-text">{tr("Save keeps your latest draft. Create version keeps a snapshot. Publish updates the Viewer from its effective date. All records are stored in this browser.")}</p>
+    {loaded.error && <p role="alert" className="governance-error">{tr("History unavailable: ")}{trFeedback(loaded.error)}{tr(" Export history JSON before recovering browser data. Existing history has not been cleared.")}</p>}
+    {error && <p role="alert" className="governance-error">{trFeedback(error)}</p>}
+    {busy && <p className="help-text">{tr("Working on this plan. Please wait...")}</p>}
     <details className="plan-history-details">
-      <summary>Versions &amp; publish · {history.length} snapshots</summary>
-      <label className="field-label">Change reason<input maxLength={500} value={reason} disabled={busy} onChange={e => setReason(e.target.value)} placeholder="Describe this revision"/></label>
-      <label className="field-label">Effective date<input type="date" value={effectiveDate} disabled={busy} onChange={e => setEffectiveDate(e.target.value)}/></label>
-      {!reason.trim() && <small className="help-text">Enter a change reason to enable Create version and Publish revision.</small>}
-      {!dateValid && <small className="error">Choose a valid effective date.</small>}
-      <div className="button-row"><button type="button" className="light-button" disabled={!canCommit} onClick={() => void act("version")}>Create version</button>
+      <summary>{tr("Versions & publish · ")}{history.length}{tr(" snapshots")}</summary>
+      <label className="field-label">{tr("Change reason")}<input maxLength={500} value={reason} disabled={busy} onChange={e => setReason(e.target.value)} placeholder={tr("Describe this revision")}/></label>
+      <label className="field-label">{tr("Effective date")}<input type="date" value={effectiveDate} disabled={busy} onChange={e => setEffectiveDate(e.target.value)}/></label>
+      {!reason.trim() && <small className="help-text">{tr("Enter a change reason to enable Create version and Publish revision.")}</small>}
+      {!dateValid && <small className="error">{tr("Choose a valid effective date.")}</small>}
+      <div className="button-row"><button type="button" className="light-button" disabled={!canCommit} onClick={() => void act("version")}>{tr("Create version")}</button>
         <button type="button" className="light-button" disabled={!canCommit} onClick={() => {
-          if (window.confirm("Publish this immutable revision? Viewer and current reports will use it from the effective date.")) void act("published");
-        }}>Publish revision</button></div>
-      {!loaded.error && !history.length && <p className="help-text">No saved versions yet. Save and Autosave do not create history snapshots.</p>}
+          if (window.confirm(tr("Publish this immutable revision? Viewer and current reports will use it from the effective date."))) void act("published");
+        }}>{tr("Publish revision")}</button></div>
+      {!loaded.error && !history.length && <p className="help-text">{tr("No saved versions yet. Save and Autosave do not create history snapshots.")}</p>}
       <ol className="plan-version-list">{history.map((version, index) => ({ version, number: index + 1 })).reverse().map(({ version, number }) => <li key={version.id} className="version-row">
-        <strong>Version {number} · {version.kind === "published" ? "Published" : "Snapshot"}</strong>
-        <small>{version.actor} · {version.reason}</small><small>Saved {formatTime(version.at)} · Effective {version.effectiveDate}</small>
-        <details><summary>Compare with draft</summary><Changes before={version.plan} after={doc}/></details>
-        <button type="button" className="light-button" disabled={busy || locationBusy} aria-label={`Preview restore version ${number}`} onClick={() => previewRestore(version)}>Preview restore</button>
+        <strong>{tr("Version ")}{number} · {(version.kind === "published" ? "Published" : tr("Snapshot"))}</strong>
+        <small>{version.actor} · {version.reason}</small><small>{tr("Saved ")}{formatTime(version.at)}{tr(" · Effective ")}{version.effectiveDate}</small>
+        <details><summary>{tr("Compare with draft")}</summary><Changes before={version.plan} after={doc}/></details>
+        <button type="button" className="light-button" disabled={busy || locationBusy} aria-label={tr("Preview restore version {0}", [number])} onClick={() => previewRestore(version)}>{tr("Preview restore")}</button>
       </li>)}</ol>
     </details>
-    <button type="button" className="outline-wide" disabled={busy || locationBusy} onClick={() => void run(false, async source => { await validate(source); })}>Validate plan</button>
-    {validation && <div className="plan-validation-results" role="region" aria-label="Plan validation results">
-      <small>Checked {formatTime(validation.at)}</small>
-      {validation.document !== doc ? <p>Plan changed. Run Validate plan again.</p> : validation.issues.length ? <><p>{validation.issues.length} issue(s) found. Select an issue to inspect its space.</p>{validation.issues.map((issue, index) => <button type="button" key={index} className="validation-issue" disabled={!issue.spaceId} onClick={() => issue.spaceId && setSelected(issue.spaceId)}>{issue.message}</button>)}</> : <p>Plan geometry is valid.</p>}
+    <button type="button" className="outline-wide" disabled={busy || locationBusy} onClick={() => void run(false, async source => { await validate(source); })}>{tr("Validate plan")}</button>
+    {validation && <div className="plan-validation-results" role="region" aria-label={tr("Plan validation results")}>
+      <small>{tr("Checked ")}{formatTime(validation.at)}</small>
+      {validation.document !== doc ? <p>{tr("Plan changed. Run Validate plan again.")}</p> : validation.issues.length ? <><p>{validation.issues.length}{tr(" issue(s) found. Select an issue to inspect its space.")}</p>{validation.issues.map((issue, index) => <button type="button" key={index} className="validation-issue" disabled={!issue.spaceId} onClick={() => issue.spaceId && setSelected(issue.spaceId)}>{trFeedback(issue.message)}</button>)}</> : <p>{tr("Plan geometry is valid.")}</p>}
     </div>}
-    {!doc.boundary && <small className="help-text">No business boundary. Drawing remains available; containment is not checked.</small>}
-    <button type="button" className="light-button" onClick={exportHistory}>Export history JSON</button>
-    {location && <details><summary>DEMO sample · {location.label}</summary><p className="help-text">DEMO LAYOUT — not a surveyed floor plan. Loading a sample replaces only this draft after a backup.</p><button type="button" className="light-button" disabled={busy || locationBusy || Boolean(loaded.error)} onClick={() => {
+    {!doc.boundary && <small className="help-text">{tr("No business boundary. Drawing remains available; containment is not checked.")}</small>}
+    <button type="button" className="light-button" onClick={exportHistory}>{tr("Export history JSON")}</button>
+    {location && <details><summary>{tr("DEMO sample · ")}{location.label}</summary><p className="help-text">{tr("DEMO LAYOUT — not a surveyed floor plan. Loading a sample replaces only this draft after a backup.")}</p><button type="button" className="light-button" disabled={busy || locationBusy || Boolean(loaded.error)} onClick={() => {
       const plan = demoPlan(doc.meta.building, doc.meta.floor, true); if (plan) { setError(""); setPending({ kind: "sample", plan }); }
-    }}>Preview sample plan</button></details>}
-    {pending && <div role="dialog" aria-label="Preview plan replacement" className="replacement-preview">
-      <strong>Replacement preview</strong><p>{pending.plan.meta.building} / {pending.plan.meta.floor} · {pending.plan.blocks.length} spaces</p>
-      <Changes before={doc} after={pending.plan}/><p>Contract records remain unchanged. History, identity and Lock checks still apply.</p>
-      {pending.kind === "restore" && <p>Restore reason: {reason}. A new snapshot will be created; publication remains unchanged.</p>}
-      <div className="button-row"><button type="button" className="light-button" disabled={busy || Boolean(loaded.error) || (pending.kind === "restore" && (!reason.trim() || !dateValid))} onClick={() => void apply()}>Back up &amp; apply</button><button type="button" className="light-button" disabled={busy} onClick={() => setPending(undefined)}>Cancel</button></div>
+    }}>{tr("Preview sample plan")}</button></details>}
+    {pending && <div role="dialog" aria-label={tr("Preview plan replacement")} className="replacement-preview">
+      <strong>{tr("Replacement preview")}</strong><p>{pending.plan.meta.building} / {pending.plan.meta.floor} · {pending.plan.blocks.length}{tr(" spaces")}</p>
+      <Changes before={doc} after={pending.plan}/><p>{tr("Contract records remain unchanged. History, identity and Lock checks still apply.")}</p>
+      {pending.kind === "restore" && <p>{tr("Restore reason: ")}{reason}{tr(". A new snapshot will be created; publication remains unchanged.")}</p>}
+      <div className="button-row"><button type="button" className="light-button" disabled={busy || Boolean(loaded.error) || (pending.kind === "restore" && (!reason.trim() || !dateValid))} onClick={() => void apply()}>{tr("Back up & apply")}</button><button type="button" className="light-button" disabled={busy} onClick={() => setPending(undefined)}>{tr("Cancel")}</button></div>
     </div>}
   </section>;
 }

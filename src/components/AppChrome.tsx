@@ -1,4 +1,5 @@
 "use client";
+import { LanguageSwitcher, useI18n } from "@/i18n/LanguageProvider";
 
 import Link from "next/link";
 import {planLocationQuery,type PlanLocation} from "@/lib/floorPlanApi";
@@ -18,22 +19,24 @@ const items = [
 ] as const;
 
 export default function AppChrome({ active, location, beforeNavigate }: { active: Page; building?: string;location?:PlanLocation; beforeNavigate?: () => Promise<boolean> }) {
+ const { t: tr } = useI18n();
+
   const router = useRouter();
   const destination=(id:string,href:string)=>location&&id==="viewer"?"/floor-plan"+planLocationQuery(location):location&&id==="floorplan"?"/"+planLocationQuery(location):href;
   return <div className="app-chrome">
     <header className="brand-bar">
-      <div className="brand"><Plane size={28} strokeWidth={3}/><strong>DMK</strong><span className="brand-divider"/><div><b>Airport Commercial Space Management</b><small>Don Mueang International Airport · Leasing &amp; Operations</small></div></div>
-      <div className="brand-middle"><span className="demo-badge">DEMO DATA</span></div>
-      <div className="user-chip"><span className="avatar">NP</span><span>Demo Admin<small>Local workspace</small></span><ChevronDown size={16}/></div>
+      <div className="brand"><Plane size={28} strokeWidth={3}/><strong>{tr("DMK")}</strong><span className="brand-divider"/><div><b>{tr("Airport Commercial Space Management")}</b><small>{tr("Don Mueang International Airport · Leasing & Operations")}</small></div></div>
+      <div className="brand-middle"><span className="demo-badge">DEMO DATA</span><LanguageSwitcher/></div>
+      <div className="user-chip"><span className="avatar">{tr("NP")}</span><span>{tr("Demo Admin")}<small>{tr("Local workspace")}</small></span><ChevronDown size={16}/></div>
     </header>
-    <nav className="module-bar" aria-label="Main navigation">
+    <nav className="module-bar" aria-label={tr("Main navigation")}>
       {items.map(({ id, href, label, icon: Icon }) => <Link key={id} href={destination(id,href)} aria-current={active === id ? "page" : undefined}
         className={`module-link ${active === id ? "module-active" : ""}`}
         onNavigate={beforeNavigate ? async event => {
           event.preventDefault();
           if (await beforeNavigate()) router.push(destination(id,href));
-        } : undefined}><Icon size={17}/>{label}</Link>)}
-      <span className="module-status"><i/>Demo workspace</span>
+        } : undefined}><Icon size={17}/>{tr(label)}</Link>)}
+      <span className="module-status"><i/>{tr("Demo workspace")}</span>
     </nav>
   </div>;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/i18n/LanguageProvider";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Combine, SplitSquareHorizontal, X } from "lucide-react";
@@ -12,6 +13,8 @@ import { splitLayouts, type SplitLayout } from "@/lib/spacePartition";
 import { usedSpaceCodes, useEditorStore } from "@/stores/editorStore";
 
 export default function SpacePartitionControls() {
+ const { t: tr, feedback: trFeedback } = useI18n();
+
   const { doc, selectedId, mode, updateDoc, setSelected, setTool, setMessage } = useEditorStore();
   const [operation, setOperation] = useState<"split" | "merge" | null>(null);
   const [layout, setLayout] = useState<SplitLayout | "restore">("columns");
@@ -79,19 +82,19 @@ export default function SpacePartitionControls() {
 
   return <>
     <div className="partition-buttons">
-      <button className="light-button" type="button" disabled={!selected || mode !== "2d"} onClick={() => open("split")}><SplitSquareHorizontal size={16}/>Split space</button>
-      <button className="light-button" type="button" disabled={!selected || mode !== "2d" || !candidates.length} onClick={() => open("merge")}><Combine size={16}/>Merge spaces</button>
+      <button className="light-button" type="button" disabled={!selected || mode !== "2d"} onClick={() => open("split")}><SplitSquareHorizontal size={16}/>{tr("Split space")}</button>
+      <button className="light-button" type="button" disabled={!selected || mode !== "2d" || !candidates.length} onClick={() => open("merge")}><Combine size={16}/>{tr("Merge spaces")}</button>
     </div>
-    {!selected && <small className="help-text">Select a visible, unlocked space.</small>}
+    {!selected && <small className="help-text">{tr("Select a visible, unlocked space.")}</small>}
     {operation && selected && <dialog ref={dialog} className="floor-dialog partition-dialog" aria-labelledby="partition-title" onClose={() => setOperation(null)}>
-      <div className="floor-dialog-heading"><div><h2 id="partition-title">{operation === "split" ? "Split space" : "Merge spaces"}</h2><p>{selected.spaceCode} · {selected.name}</p></div><button type="button" className="floor-close" aria-label="Close" onClick={close}><X size={19}/></button></div>
+      <div className="floor-dialog-heading"><div><h2 id="partition-title">{(operation === "split" ? tr("Split space") : tr("Merge spaces"))}</h2><p>{selected.spaceCode} · {selected.name}</p></div><button type="button" className="floor-close" aria-label={tr("Close")} onClick={close}><X size={19}/></button></div>
       <form onSubmit={apply}>
         <div className="floor-dialog-body">
           {operation === "split" ? <fieldset className="partition-options">
-            <legend>Choose a split layout</legend>
+            <legend>{tr("Choose a split layout")}</legend>
             {canRestore && previousMerge && <label className="partition-option">
               <input type="radio" name="split-layout" value="restore" checked={layout === "restore"} onChange={() => setLayout("restore")}/>
-              <strong>Restore original spaces</strong><small>{previousMerge.before.map(space => space.spaceCode).join(", ")}</small>
+              <strong>{tr("Restore original spaces")}</strong><small>{previousMerge.before.map(space => space.spaceCode).join(", ")}</small>
             </label>}
             {(Object.keys(splitLayouts) as SplitLayout[]).map(key => <label className="partition-option" key={key}>
               <input type="radio" name="split-layout" value={key} checked={layout === key} onChange={() => setLayout(key)}/>
@@ -99,23 +102,23 @@ export default function SpacePartitionControls() {
                 {splitLayouts[key].cells.map(([left, top, right, bottom], index) =>
                   <span key={index} style={{ gridColumn: `${Math.round(left * 6) + 1} / ${Math.round(right * 6) + 1}`, gridRow: `${top * 2 + 1} / ${bottom * 2 + 1}` }}>{index + 1}</span>)}
               </span>
-              <strong>{splitLayouts[key].label}</strong>
+              <strong>{tr(splitLayouts[key].label)}</strong>
             </label>)}
           </fieldset> : <fieldset className="merge-options">
-            <legend>Select other spaces to combine</legend>
-            <p>Spaces must share edges and form one footprint without gaps or overlaps. The combined space receives a new Space ID.</p>
+            <legend>{tr("Select other spaces to combine")}</legend>
+            <p>{tr("Spaces must share edges and form one footprint without gaps or overlaps. The combined space receives a new Space ID.")}</p>
             <div className="merge-list">{candidates.map(block => <label key={block.id}>
               <input type="checkbox" checked={extraIds.includes(block.id)} onChange={event => setExtraIds(event.target.checked ? [...extraIds, block.id] : extraIds.filter(id => id !== block.id))}/>
               <strong>{block.spaceCode}</strong><span>{block.name}</span>
             </label>)}</div>
-            <p role="status">{mergeError || (extraIds.length ? `${mergeSelection.length} spaces ready to merge.` : "Select at least one adjoining space.")}</p>
+            <p role="status">{(mergeError || ((extraIds.length ? tr("{0} spaces ready to merge.", [mergeSelection.length]) : tr("Select at least one adjoining space."))))}</p>
           </fieldset>}
-          {preview.length>0&&<div className="partition-preview"><strong>Result preview ? {preview.length} pieces</strong><svg viewBox={`${minX-5} ${minY-5} ${width+10} ${height+10}`} width="100%" height="140" aria-label="Merge split result preview">{previewPoints.map((points,i)=><polygon key={i} points={points.map(p=>`${p.x},${p.y}`).join(" ")} fill={["#d6e2bc","#ffffcb","#c4d8ef","#fbcced"][i%4]} stroke="#166189" strokeWidth={1}/>)}</svg><p>Before: {(operation==="merge"?mergeSelection:[selected]).reduce((n,b)=>n+geometryAreaSqm(b),0).toFixed(3)} m? ? After: {preview.reduce((n,g)=>n+geometryAreaSqm({...selected,geometry:g}),0).toFixed(3)} m?</p><p>Signing references retained: {affected.map(t=>`${t.contractNumber} (${t.spaceCode})`).join(", ")||"No saved contracts"}</p></div>}
-          {operation==="merge"&&<div className="two-cols"><label className="field-label">Result zone<select value={resultZone} onChange={e=>setResultZone(e.target.value)}>{masters.zones.map(z=><option key={z.name}>{z.name}</option>)}</select></label><label className="field-label">Result use<select value={resultUsage} onChange={e=>setResultUsage(e.target.value as NonNullable<Block["usage"]>)}>{["rentable","common","closed"].map(v=><option key={v}>{v}</option>)}</select></label><label className="field-label">Result status<select value={resultStatus} onChange={e=>setResultStatus(e.target.value as Block["status"])}>{["Vacant","Occupied","On Process"].map(v=><option key={v}>{v}</option>)}</select></label></div>}
-          <label className="field-label">Reason<textarea required maxLength={500} rows={2} value={reason} onChange={event => setReason(event.target.value)}/></label>
-          {error && <p className="demo-error" role="alert">{error}</p>}
+          {preview.length>0&&<div className="partition-preview"><strong>{tr("Result preview ? ")}{preview.length}{tr(" pieces")}</strong><svg viewBox={`${minX-5} ${minY-5} ${width+10} ${height+10}`} width="100%" height="140" aria-label={tr("Merge split result preview")}>{previewPoints.map((points,i)=><polygon key={i} points={points.map(p=>`${p.x},${p.y}`).join(" ")} fill={["#d6e2bc","#ffffcb","#c4d8ef","#fbcced"][i%4]} stroke="#166189" strokeWidth={1}/>)}</svg><p>{tr("Before: ")}{(operation==="merge"?mergeSelection:[selected]).reduce((n,b)=>n+geometryAreaSqm(b),0).toFixed(3)}{tr(" m? ? After: ")}{preview.reduce((n,g)=>n+geometryAreaSqm({...selected,geometry:g}),0).toFixed(3)}{tr(" m?")}</p><p>{tr("Signing references retained: ")}{affected.map(t=>`${t.contractNumber} (${t.spaceCode})`).join(", ")||"No saved contracts"}</p></div>}
+          {operation==="merge"&&<div className="two-cols"><label className="field-label">{tr("Result zone")}<select value={resultZone} onChange={e=>setResultZone(e.target.value)}>{masters.zones.map(z=><option value={z.name} key={z.name}>{z.name}</option>)}</select></label><label className="field-label">{tr("Result use")}<select value={resultUsage} onChange={e=>setResultUsage(e.target.value as NonNullable<Block["usage"]>)}>{["rentable","common","closed"].map(v=><option value={v} key={v}>{v}</option>)}</select></label><label className="field-label">{tr("Result status")}<select value={resultStatus} onChange={e=>setResultStatus(e.target.value as Block["status"])}>{["Vacant","Occupied","On Process"].map(v=><option value={v} key={v}>{v}</option>)}</select></label></div>}
+          <label className="field-label">{tr("Reason")}<textarea required maxLength={500} rows={2} value={reason} onChange={event => setReason(event.target.value)}/></label>
+          {error && <p className="demo-error" role="alert">{trFeedback(error)}</p>}
         </div>
-        <div className="floor-dialog-actions"><button type="button" className="demo-secondary" onClick={close}>Cancel</button><button type="submit" className="demo-primary" disabled={!reason.trim() || (operation === "merge" && (!extraIds.length || Boolean(mergeError)))}>{operation === "split" ? "Apply split" : "Apply merge"}</button></div>
+        <div className="floor-dialog-actions"><button type="button" className="demo-secondary" onClick={close}>{tr("Cancel")}</button><button type="submit" className="demo-primary" disabled={!reason.trim() || (operation === "merge" && (!extraIds.length || Boolean(mergeError)))}>{(operation === "split" ? tr("Apply split") : tr("Apply merge"))}</button></div>
       </form>
     </dialog>}
   </>;

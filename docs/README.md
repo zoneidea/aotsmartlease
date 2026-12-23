@@ -14,6 +14,8 @@ DMK SmartSpace is a Next.js demo commercial workspace. Floor plans, tenants, con
 | [Supplied reference plans](REFERENCE_PLANS.md) | Current drawing assets, block coverage, calibration limits and data compatibility |
 | [Executive Dashboard](DASHBOARD.md) | Shared KPIs, forecasts, historical coverage and live workspace updates |
 | [Feature inventory](README_FEATURES.md) | Implemented user workflows, limits, and floor coverage |
+| [Thai / English interface](LANGUAGE.md) | UI-only TH/EN switch, original data display, preference storage and translation maintenance |
+| [Language preference data boundary](database/language-preference.md) | Browser-only preference, preserved displayed/stored business values and unchanged database/API schema |
 | [Administration](ADMIN.md) | Role groups, zone colors, alerts, floor registry, and audit events |
 | [Development and testing](DEVELOPMENT.md) | Install, build, verify, and reproduce acceptance scenarios |
 | [JSON documents and browser data](JSON_SCHEMA.md) | Plan fields, storage keys, geometry, and compatibility |

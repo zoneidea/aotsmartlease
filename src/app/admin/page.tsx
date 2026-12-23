@@ -1,4 +1,6 @@
 "use client";
+import { dataDateFormat } from "@/i18n/format";
+import { useI18n } from "@/i18n/LanguageProvider";
 
 import { useEffect, useState } from "react";
 import { BellRing, Building2, History, Palette, Users, Save, Settings2, ShieldCheck } from "lucide-react";
@@ -19,46 +21,52 @@ const modules = [
   ["registry", "Terminals & Buildings", Building2],
   ["audit", "System Audit Log", History],
 ] as const;
-const auditDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" });
+const auditDate = dataDateFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" });
 
 function Preferences({ admin, commit }: { admin: AdminData; commit: Commit }) {
+ const { t: tr } = useI18n();
+
   return <details className="demo-card master-panel master-preferences">
-    <summary><h2>Commercial settings</h2></summary>
+    <summary><h2>{tr("Commercial settings")}</h2></summary>
     <form className="master-form master-strip" key={JSON.stringify([admin.companyName, admin.defaultRate, admin.expiryDays])} onSubmit={event => {
       event.preventDefault();
       const fields = new FormData(event.currentTarget);
       commit({ ...admin, companyName: String(fields.get("companyName")), defaultRate: Number(fields.get("defaultRate")), expiryDays: Number(fields.get("expiryDays")) },
         { action: "Updated preferences", target: "Commercial settings" });
     }}>
-      <label className="master-grow">Workspace name<input name="companyName" required defaultValue={admin.companyName}/></label>
-      <label>Default rental rate ฿ per sqm<input name="defaultRate" type="number" required min={0} step="0.01" defaultValue={admin.defaultRate}/></label>
-      <label>Contract review window<input name="expiryDays" type="number" required min={1} max={365} defaultValue={admin.expiryDays}/></label>
-      <button className="demo-primary"><Save size={15}/>Save settings</button>
+      <label className="master-grow">{tr("Workspace name")}<input name="companyName" required defaultValue={admin.companyName}/></label>
+      <label>{tr("Default rental rate ฿ per sqm")}<input name="defaultRate" type="number" required min={0} step="0.01" defaultValue={admin.defaultRate}/></label>
+      <label>{tr("Contract review window")}<input name="expiryDays" type="number" required min={1} max={365} defaultValue={admin.expiryDays}/></label>
+      <button className="demo-primary"><Save size={15}/>{tr("Save settings")}</button>
       <button type="button" className="demo-secondary" onClick={() => {
-        if (window.confirm("Restore the commercial preference defaults?")) {
+        if (window.confirm(tr("Restore the commercial preference defaults?"))) {
           commit({ ...admin, companyName: seedAdmin.companyName, defaultRate: seedAdmin.defaultRate, expiryDays: seedAdmin.expiryDays },
             { action: "Restored preferences", target: "Commercial settings" });
         }
-      }}>Restore defaults</button>
+      }}>{tr("Restore defaults")}</button>
     </form>
   </details>;
 }
 
 function AuditPanel({ entries }: { entries: AuditEntry[] }) {
+ const { t: tr } = useI18n();
+
   return <section className="demo-card master-panel">
-    <PanelHeading title="System Audit Log" description="Saved workspace changes in Bangkok time."
-      action={<span className="master-count">{entries.length} events</span>}/>
+    <PanelHeading title={tr("System Audit Log")} description={tr("Saved workspace changes in Bangkok time.")}
+      action={<span className="master-count">{entries.length}{tr(" events")}</span>}/>
     <div className="master-stack">
       {entries.map(entry => <article className="master-audit master-tile" key={entry.id}>
-        <div><strong>{entry.action}</strong><span> {entry.target}</span><small>{entry.actor} · {entry.area}{entry.detail && ` · ${entry.detail}`}</small></div>
+        <div><strong>{entry.action}</strong><span> {entry.target}</span><small>{entry.actor} · {entry.area}{(entry.detail && ` · ${entry.detail}`)}</small></div>
         <time dateTime={entry.at}>{auditDate.format(new Date(entry.at))}</time>
       </article>)}
-      {!entries.length && <div className="demo-empty">Saved changes will appear here.</div>}
+      {!entries.length && <div className="demo-empty">{tr("Saved changes will appear here.")}</div>}
     </div>
   </section>;
 }
 
 export default function AdminPage() {
+ const { t: tr, feedback: trFeedback } = useI18n();
+
   const { admin, ready, reload, error: loadError } = useAdminMaster();
   const [module, setModule] = useState<typeof modules[number][0]>("roles");
   useEffect(() => {
@@ -98,19 +106,19 @@ export default function AdminPage() {
     roles: `${admin.roles.length} roles`, users: `${admin.users.length} users`, zones: admin.zones.length, alerts: `${admin.alerts.length} rules`,
     registry: `${admin.terminals.length}T · ${admin.buildings.length}B`, audit: "Local",
   };
-  return <DemoPageFrame page="admin" title="System Administration & Master Setup" subtitle="Browser workspace" icon={<Settings2 size={18}/>}
-    action={<span className="contract-badge active">Demo workspace</span>}>
-    <h1 className="sr-only">System Administration &amp; Master Setup</h1>
+  return <DemoPageFrame page="admin" title={tr("System Administration & Master Setup")} subtitle={tr("Browser workspace")} icon={<Settings2 size={18}/>}
+    action={<span className="contract-badge active">{tr("Demo workspace")}</span>}>
+    <h1 className="sr-only">{tr("System Administration & Master Setup")}</h1>
     <div className="master-layout">
       <aside className="demo-card master-sidebar">
-        <h2>Configuration Modules</h2>
-        <nav aria-label="Configuration modules">
+        <h2>{tr("Configuration Modules")}</h2>
+        <nav aria-label={tr("Configuration modules")}>
           {modules.map(([id, label, Icon]) => <button type="button" key={id} aria-pressed={module === id}
-            onClick={() => { setModule(id); setMessage(""); }}><Icon size={16}/><span>{label}</span><small>{counts[id]}</small></button>)}
+            onClick={() => { setModule(id); setMessage(""); }}><Icon size={16}/><span>{tr(label)}</span><small>{counts[id]}</small></button>)}
         </nav>
       </aside>
       <fieldset className="master-content master-content-fieldset" disabled={saving} aria-busy={saving}>
-        {!ready ? <div className="demo-card demo-empty">{loadError ? <><span role="alert">{loadError}</span><button className="demo-secondary" onClick={reload}>Retry</button></> : "Loading workspace settings…"}</div> : <>
+        {!ready ? <div className="demo-card demo-empty">{loadError ? <><span role="alert">{trFeedback(loadError)}</span><button className="demo-secondary" onClick={reload}>{tr("Retry")}</button></> : tr("Loading workspace settings…")}</div> : <>
           {module === "roles" && <><RolesPanel admin={admin} commit={commit}/><Preferences admin={admin} commit={commit}/></>}
           {module === "users" && <><UsersPanel admin={admin} commit={commit}/><Preferences admin={admin} commit={commit}/></>}
           {module === "zones" && <ZonesPanel admin={admin} usage={usage} commit={commit}/>}
@@ -121,7 +129,7 @@ export default function AdminPage() {
       </fieldset>
     </div>
     {message && <div className={`toast ${error ? "master-error" : ""}`} role={error ? "alert" : "status"}>
-      {message}<button aria-label="Dismiss notice" onClick={() => setMessage("")}>×</button>
+      {trFeedback(message)}<button aria-label={tr("Dismiss notice")} onClick={() => setMessage("")}>×</button>
     </div>}
   </DemoPageFrame>;
 }

@@ -1,5 +1,9 @@
 # JSON document
 
+## Interface language preference
+
+`localStorage["dmk-language-v1"]` stores the plain string `en` or `th`, default `en`. It is separate from all plan, tenant, Admin and operational JSON. TH/EN changes website UI only; displayed and stored business strings, statuses, dates, numbers, currency and API payloads stay original. No database migration is needed. Cross-tab changes synchronize UI; blocked storage permits in-memory switching. [Language workflow and data boundaries](LANGUAGE.md).
+
 ## Multi-floor demo documents
 
 The Floor Plan Editor stores each building and floor as a separate browser-local document. The existing Terminal 2 Floor 1 seed remains intact. Terminal 2 Floor 2 now defaults to its supplied reference and 19 blocks. Explicit sample=blank or a saved custom blank draft retains a 1040 x 650 grid-enabled empty canvas. Saving a draft on one floor does not replace another floor's document or uploaded image.

@@ -1,6 +1,6 @@
 # Report & Analytics catalog
 
-Updated 2026-12-16. Open `/reports`; the cyan shared header/navigation stays fixed while the report body scrolls. A searchable/collapsible desktop report menu and mobile report selector replace the former long page of anchored sections. Existing historical/signing references and browser DEMO persistence remain supported.
+Updated 2026-12-23. Open `/reports`; the cyan shared header/navigation and the report title/period/export bar stay pinned together while the report body scrolls. The export bar stays directly below navigation on desktop and mobile. The desktop report menu uses the measured combined header height so it remains below the toolbar after resizing or switching TH/EN. Print/PDF hides the pinned header and controls. A searchable/collapsible desktop report menu and mobile report selector replace the former long page of anchored sections. Existing historical/signing references and browser DEMO persistence remain supported.
 
 ## Source review and coverage
 

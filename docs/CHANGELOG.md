@@ -1,5 +1,32 @@
 # Project change log
 
+## 2026-12-23 - GitHub main publication snapshot
+
+- Prepared the pending UI-only TH/EN feature, fresh Tenant Edit/Renew record handling, pinned Reports toolbar, regression tests and current guides for publication to zoneidea/aotsmartlease on main, following the user's push request.
+- Fetched origin/main and verified no divergence. All 61 pending source/test/document files matched their final verified snapshots before this publication note. Reused the recorded passing lint/typecheck, 146-unit-test production-build validation and scoped Edge regressions; runtime source is unchanged for publication.
+- Checked the diff and retained build output, local environment values, recovery archives and test artifacts outside the source snapshot. Publication changes no API, data or database schema. Remote commit verification is performed after pushing as described in GITHUB_PUBLISH.md.
+
+## 2026-12-23 - Pin the report toolbar below shared navigation
+
+- Kept Reports title, period selector and Export actions pinned below the shared brand/navigation while scrolling, as confirmed by the user. Other pages retain their existing header behavior.
+- Grouped Reports chrome/toolbar into one sticky wrapper and measured its responsive height for the desktop report-menu offset, including TH/EN wrapping. Print/PDF hides the wrapper. No API, mock data, storage or database changes.
+- Backed up five affected files under artifacts/report-toolbar-sticky-20261223. Lint, typecheck, 146/146 unit tests, isolated production build and 20/20 Edge report/commercial/language regressions passed. Scroll checks verify the toolbar stays directly below navigation, Export buttons remain in view at 1440px/390px and the desktop report menu clears the toolbar. Print/PDF and all 11 report views passed; reviewed desktop/mobile scrolled screenshots. Catalog validation, all 335 documentation links and affected-file whitespace checks passed. Verified guarded rollback hashes without restoring source; no GitHub push.
+
+## 2026-12-23 - Restrict TH/EN switching to website UI
+
+- Removed record-value translation across Viewer/Editor, Tenant/detail/history, Reports/Dashboard, Import and Admin. Building/Floor/Zone/role names, status values, utility/audit data and record dropdown captions now remain original, including values that match UI keys such as Save or History.
+- Normal UI translation now uses exact message keys with verbatim parameters; known validation/notices use a separate feedback path. Generic details/tables translate headings instead of cells. Fixed data formatters preserve existing date, number and currency presentation in both languages. Browser preference/state behavior, API/mock fixtures and DB schema are unchanged.
+- Browser regressions exposed leftover translated day-count suffixes and a directory-refresh race when opening Renew immediately after saving. Record suffixes/placeholders remain original; Edit/Renew now capture the latest stored lease at opening while preserving stale-open-form rejection. Added a deterministic old-projection/fresh-record regression and updated Tenant guides; no API command or DB fields changed.
+- Backed up current source/docs under artifacts/ui-language-only-20261223; updated the language guide, feature inventory, storage dictionary, database boundary and Tenant guides. No GitHub push.
+- Verified final lint/typecheck, 146/146 unit tests (21 files), production build, 1,806 paired catalog entries and 1,278 marked UI literals. The initial complete 102-case Edge run passed 100 cases and exposed the two issues above; after correction, a fresh production build and all 26 scoped language/Tenant/commercial/report regressions passed, including all nine language cases, immutable renewal/PDF workflows, old-projection/fresh-record opening and stale-open-form protection. Reviewed Thai desktop/phone screenshots; all 335 relative documentation links resolve. Guarded backup verification covers 179 originals and no new source files; no rollback was run. Restored the generated build route reference to its original tracked content.
+
+## 2026-12-23 - Thai / English interface across the workspace
+
+- Added a TH/EN header switch, shared React subscriptions, browser preference persistence/cross-tab synchronization and localized document language/title. English remains the default; switching retains in-progress component state.
+- Localized shared navigation, Dashboard, Editor/Facilities/history/validation, Viewer/detail tabs, Tenants/create/edit/renew/history/PDF controls, all 11 Reports, Import/schema/validation/sample screens and Admin modules. Thai dates retain Gregorian years; numeric business values, IDs, user-authored names, original PDFs and standard import/API identifiers remain intact. Locale labels do not become select values.
+- Added 1,796 paired English/Thai catalog entries, a static coverage/encoding/placeholder checker and translation/store/formatting unit and browser regressions. Only the independent dmk-language-v1 browser preference is new; no endpoint/DTO/mock/SQL migration or package changes. Business storage observers ignore this preference so cross-tab switching does not invalidate Import previews or reload business inputs. Source/docs were backed up before editing under artifacts/bilingual-ui-20261223. No GitHub push performed.
+- Verified lint, typecheck, 146/146 unit tests (21 files), production build and a complete 100/100 Edge regression run. After protecting 15 additional raw display fields (schema examples, free-form notes/details, credits and identifiers), rebuilt and reran all seven language cases: 7/7 passed, including exact Active schema examples, source Space ID/typed name Save, canonical Service/Pending values, unchanged Viewer storage and a language storage event retaining a validated Import preview. Covered nine main/nested routes, all 11 reports, persistence, cross-tab form state and phone navigation. Reviewed desktop/phone Thai screenshots; all 334 relative docs links resolve. Finalized backup/rollback hashes without restoring source. Generated build route references are restored to their original tracked content.
+
 ## 2026-12-23 - Simplify shared headers and expand Viewer map space
 
 - Removed Terminal/location and view badges from the shared brand bar on all pages, retaining DMK, DEMO DATA, navigation and workspace-level location controls.

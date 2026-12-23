@@ -28,6 +28,31 @@ test("pages twenty leases, resets filters, exports every matching record and kee
   await page.screenshot({ path: "artifacts/tenant-directory-desktop.png", fullPage: true });
 });
 
+test("opens Edit and Renew from the latest record while directory rows still show an older projection", async ({ page, request }) => {
+  await page.goto("/tenants");
+  await expect(page.getByText("Tenant data ready")).toBeAttached();
+  const seed = await (await request.get("/api/mock/commercial/tenants")).json();
+  const records = seed.rows.map((row: { tenant: Record<string, unknown> }) => row.tenant);
+  const original = records.find((tenant: { id: string }) => tenant.id === "tenant-r04");
+  original.contactPerson = "Latest stored contact";
+  original.securityDeposit = { months: 3, amountThb: 252840, status: "Paid" };
+  // Retain the old projection, as during a pending directory refresh.
+  await page.evaluate(records => localStorage.setItem("dmk-tenants-v1", JSON.stringify(records)), records);
+  await page.getByRole("button", { name: "Edit Info", exact: true }).click();
+  const edit = page.getByRole("dialog", { name: "Edit tenant" });
+  await expect(edit.getByLabel("Contact person", { exact: true })).toHaveValue("Latest stored contact");
+  await expect(edit.getByLabel("Deposit months")).toHaveValue("3");
+  await edit.getByRole("button", { name: "Cancel", exact: true }).click();
+  await page.getByRole("button", { name: "Renew Lease", exact: true }).click();
+  const renew = page.getByRole("dialog", { name: "Renew lease" });
+  await expect(renew.getByLabel("Deposit months")).toHaveValue("3");
+  await renew.getByRole("button", { name: "Confirm Renewal" }).click();
+  await expect(renew).toHaveCount(0, { timeout: 15000 });
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("dmk-tenants-v1")!));
+  expect(saved.find((tenant: { id: string }) => tenant.id === "tenant-r04")).toEqual(original);
+  expect(saved.find((tenant: { renewedFromId?: string }) => tenant.renewedFromId === "tenant-r04").contactPerson).toBe("Latest stored contact");
+});
+
 test("edits full tenant data, retains actual PDFs, renews without rewriting the original, and navigates all supplied screens", async ({ page, request }) => {
   await page.goto("/tenants"); await expect(page.getByText("Tenant data ready")).toBeAttached();
   await page.getByRole("button", { name: "Edit Info", exact: true }).click();

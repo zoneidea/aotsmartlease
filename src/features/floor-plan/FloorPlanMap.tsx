@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/i18n/LanguageProvider";
 
 import { useId, useMemo, useState } from "react";
 import { Focus, Maximize, Minus, Plus } from "lucide-react";
@@ -19,6 +20,7 @@ function SpaceBody({ block, zone, walls, onSelect, onHover }: {
   block: Block; zone?: Zone; walls?: ReturnType<typeof planExtrusion>["walls"];
   onSelect: (id: string) => void; onHover: (id: string | null) => void;
 }) {
+
   const { fill, edge } = zone ?? { fill: block.fillColor, edge: block.borderColor };
   const g = block.geometry;
   return <g className="floor-map-body" data-space-id={block.id} data-part={walls ? "wall" : "ground"} aria-hidden="true"
@@ -36,6 +38,7 @@ function SpaceBody({ block, zone, walls, onSelect, onHover }: {
 function SpaceTile({ block, tenant, zone, alerts, selected, hovered, defaultDepth, onSelect }: {
   block: Block; tenant?: Tenant; zone?: Zone; alerts: AlertRule[]; selected: boolean; hovered: boolean; defaultDepth: number; onSelect: () => void;
 }) {
+
   const g = block.geometry;
   const status = displayedStatus(block, tenant);
   const { fill, edge } = zone ?? { fill: block.fillColor, edge: block.borderColor };
@@ -70,6 +73,8 @@ export default function FloorPlanMap({ plan, blocks, tenants, zones, alerts, sel
   zones: ReadonlyMap<string, Zone>; alerts: AlertRule[];
   onSelect: (id: string) => void; onLocate: (id: string) => void;
 }) {
+ const { t: tr } = useI18n();
+
   const grid = useId();
   const hint = useId();
   const [hoveredBody, setHoveredBody] = useState<string | null>(null);
@@ -107,17 +112,17 @@ export default function FloorPlanMap({ plan, blocks, tenants, zones, alerts, sel
   return <>
     <header className="floor-map-heading">
       <h2>{plan.meta.building} · {plan.meta.floor}</h2>
-      <div className="floor-space-controls" role="group" aria-label="Plan navigation">
-        <label className="floor-select"><span>Space</span><select aria-label="Find a space" value={selected?.id ?? ""} disabled={!blocks.length} onChange={event => locateSpace(event.target.value)}>
-          <option value="" disabled>Find a space…</option>
+      <div className="floor-space-controls" role="group" aria-label={tr("Plan navigation")}>
+        <label className="floor-select"><span>{tr("Space")}</span><select aria-label={tr("Find a space")} value={selected?.id ?? ""} disabled={!blocks.length} onChange={event => locateSpace(event.target.value)}>
+          <option value="" disabled>{tr("Find a space…")}</option>
           {blocks.map(block => <option key={block.id} value={block.id}>{block.spaceCode} · {tenants.get(block.spaceCode.toLowerCase())?.shopName || block.name}</option>)}
         </select></label>
-        <button type="button" className="demo-secondary floor-locate" disabled={!selected} onClick={() => selected && locateSpace(selected.id)}><Focus size={15}/>Locate</button>
+        <button type="button" className="demo-secondary floor-locate" disabled={!selected} onClick={() => selected && locateSpace(selected.id)}><Focus size={15}/>{tr("Locate")}</button>
       </div>
     </header>
     <div className="floor-map-stage">
-    <span id={hint} className="floor-map-hint">Scroll or pinch to zoom · Drag to move</span>
-    <svg ref={surface} className="floor-map" data-dragging={dragging} aria-label="Interactive floor plan" aria-describedby={hint} tabIndex={0} viewBox={`0 0 ${size.width} ${size.height}`} {...handlers}>
+    <span id={hint} className="floor-map-hint">{tr("Scroll or pinch to zoom · Drag to move")}</span>
+    <svg ref={surface} className="floor-map" data-dragging={dragging} aria-label={tr("Interactive floor plan")} aria-describedby={hint} tabIndex={0} viewBox={`0 0 ${size.width} ${size.height}`} {...handlers}>
       <defs><pattern id={grid} width={gridSize} height={gridSize} patternUnits="userSpaceOnUse"><path d={`M ${gridSize} 0 H 0 V ${gridSize}`} fill="none" stroke="#dce8f1" strokeWidth="1" vectorEffect="non-scaling-stroke"/></pattern></defs>
       <g data-testid="floor-plan-camera" transform={`translate(${view.pan.x} ${view.pan.y}) scale(${view.zoom})`}>
       {frame.points ? <path d={pathData(frame.points)} transform={`translate(${frame.origin.x} ${frame.origin.y})`} fill={`url(#${grid})`} stroke="#6b9bb9" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
@@ -140,13 +145,13 @@ export default function FloorPlanMap({ plan, blocks, tenants, zones, alerts, sel
       </g>
     </svg>
     {!blocks.length && <p className={`floor-map-empty${hasFacilities ? " floor-map-facilities-only" : ""}`} role="status">
-      {plan.blocks.length ? "No spaces match these filters." : hasFacilities ? "Facilities shown · no rental spaces on this floor." : "No spaces have been added to this floor yet."}
+      {(plan.blocks.length ? tr("No spaces match these filters.") : (hasFacilities ? tr("Facilities shown · no rental spaces on this floor.") : tr("No spaces have been added to this floor yet.")))}
     </p>}
-    <div className="floor-map-controls" aria-label="Map zoom">
-      <button type="button" aria-label="Zoom out" disabled={!canZoomOut} onClick={() => changeZoom(1 / 1.4)}><Minus size={17}/></button>
-      <output aria-label="Zoom level">{zoomPercent}%</output>
-      <button type="button" aria-label="Zoom in" disabled={!canZoomIn} onClick={() => changeZoom(1.4)}><Plus size={17}/></button>
-      <button type="button" onClick={reset}><Maximize size={14}/>Fit</button>
+    <div className="floor-map-controls" aria-label={tr("Map zoom")}>
+      <button type="button" aria-label={tr("Zoom out")} disabled={!canZoomOut} onClick={() => changeZoom(1 / 1.4)}><Minus size={17}/></button>
+      <output aria-label={tr("Zoom level")}>{zoomPercent}%</output>
+      <button type="button" aria-label={tr("Zoom in")} disabled={!canZoomIn} onClick={() => changeZoom(1.4)}><Plus size={17}/></button>
+      <button type="button" onClick={reset}><Maximize size={14}/>{tr("Fit")}</button>
     </div>
     </div>
   </>;

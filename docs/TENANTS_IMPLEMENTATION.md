@@ -1,5 +1,7 @@
 # Tenant workflow implementation and verification
 
+23 December 2026 correction: record displays remain original under UI-only TH/EN switching. Edit/Renew capture the latest stored record at open time instead of a potentially stale directory projection. Save still checks the captured expected version. A deterministic browser regression holds the old projection while changing the stored contact/deposit, verifies fresh Edit/Renew fields and confirms renewal retains the original record. Existing stale-open-form and PDF/renewal workflows remain regression coverage; no command/schema changes.
+
 16 December 2026. Scope: the supplied Tenant directory, create/edit/renew dialogs, full detail, Contract/PDF, full-page PDF viewer and full lease history screens. Existing Next.js/React/TypeScript stack and libraries are retained; no packages were installed and no project was recreated.
 
 ## Before / after

@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/i18n/LanguageProvider";
 
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -13,6 +14,8 @@ export default function SpaceIdentityFields({ block, validateCode, update }: {
   validateCode: (code: string) => string | null;
   update: (fn: (block: Block) => Block) => void;
 }) {
+ const { t: tr, feedback: trFeedback } = useI18n();
+
   const errorId = useId();
   const [draft, setDraft] = useState<{ original: string; value: string }>();
   const code = draft?.original === block.spaceCode ? draft.value : block.spaceCode;
@@ -23,9 +26,8 @@ export default function SpaceIdentityFields({ block, validateCode, update }: {
   const name = register("name", { onChange: event => update(item => ({ ...item, name: event.target.value })) });
 
   return <>
-    {block.drawingCode && <p className="help-text">Drawing: {block.drawingCode}<br/>Area on drawing: {block.drawingAreaSqm ?? "Not stated"} m² (unverified)<br/>Source: {block.sourceDrawingId}</p>}
-    <label className="field-label">Space ID
-      <input value={code} aria-label="Space ID" aria-invalid={Boolean(codeError)} aria-describedby={codeError ? errorId : undefined}
+    {block.drawingCode && <p className="help-text">{tr("Drawing: ")}{block.drawingCode}<br/>{tr("Area on drawing: ")}{(block.drawingAreaSqm ?? tr("Not stated"))}{tr(" m² (unverified)")}<br/>{tr("Source: ")}{block.sourceDrawingId}</p>}
+    <label className="field-label">{tr("Space ID")}<input value={code} aria-label={tr("Space ID")} aria-invalid={Boolean(codeError)} aria-describedby={codeError ? errorId : undefined}
         className={codeError ? "invalid" : ""}
         onChange={event => setDraft({ original: block.spaceCode, value: event.target.value })}
         onKeyDown={event => { if (event.key === "Enter") event.currentTarget.blur(); }}
@@ -34,8 +36,8 @@ export default function SpaceIdentityFields({ block, validateCode, update }: {
           update(item => ({ ...item, spaceCode: code.trim() }));
           setDraft(undefined);
         }}/>
-      {codeError && <small id={errorId} className="error">{codeError}</small>}
+      {codeError && <small id={errorId} className="error">{trFeedback(codeError)}</small>}
     </label>
-    <label className="field-label">Space name<input {...name}/>{errors.name && <small className="error">{errors.name.message}</small>}</label>
+    <label className="field-label">{tr("Space name")}<input {...name}/>{errors.name && <small className="error">{trFeedback(errors.name.message)}</small>}</label>
   </>;
 }

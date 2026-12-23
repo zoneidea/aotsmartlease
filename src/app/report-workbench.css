@@ -2,6 +2,23 @@
 
 .report-expiry-bands article>div:first-child{flex:1;min-width:0}.report-expiry-bands article>div:last-child{flex:none;min-width:120px;text-align:right}.report-expiry-bands article>div:last-child strong{white-space:nowrap}@media(max-width:760px){.report-expiry-bands article>div:last-child{min-width:0;text-align:left}}
 
+/* Keep report actions below the shared header, including wrapped mobile/TH copy. */
+.reports-page .report-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 18;
+  flex: none;
+  background: #fff;
+}
+.reports-page .report-sidebar {
+  top: var(--report-header-height, 156px);
+  min-height: calc(100dvh - var(--report-header-height, 156px));
+  max-height: calc(100dvh - var(--report-header-height, 156px));
+}
+@media print {
+  .reports-page .report-sticky-header { display: none !important; }
+}
+
 /* Reserve a slim gutter so revealing the menu scrollbar never shifts its labels. */
 .report-sidebar {
   --report-scroll-thumb: transparent;

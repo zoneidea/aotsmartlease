@@ -1,5 +1,11 @@
 # Tenants & Lease Contracts
 
+## UI language and fresh form records
+
+TH/EN changes interface labels and feedback only. Table/inspector values, statuses, Building/Floor/Zone names, dates, day-count suffixes, monetary units and imported/user-authored data keep their original display. See [language boundaries](LANGUAGE.md).
+
+Edit and Renew read the latest browser-local lease when opening, so a recently saved record can be used before the directory projection finishes refreshing. That opening snapshot remains the expected version when saving; later concurrent changes still reject the stale form. Missing/unreadable records show a notice instead of opening an old copy. API commands, signing history and database fields are unchanged.
+
 ## Interaction responsiveness and destructive actions
 
 Remove uses red text with a visible red outline and pale red surface, including hover. Full Detail, Edit Info, View on Plan, Renew Lease and Remove share the 36px command height used by Viewer/Editor actions; the footer no longer shrinks these commands to 28px. Pagination remains compact. Selecting a row and opening New Lease Contract reuse the current workspace projection; they do not reload the directory. Scoped rows, logos, occupancy lineage and vacant-space options are memoized by actual workspace/master/location inputs. Occupied descendant IDs are indexed once per plan instead of tracing every contract for every vacant block on each render. Search/status/expiry filters remain independent, and source changes still invalidate the projections and refresh the mock API. Create/edit/renew stale-write checks, signing IDs, audit and cross-page updates remain intact.
