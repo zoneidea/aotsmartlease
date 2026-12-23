@@ -1,5 +1,11 @@
 # Feature inventory
 
+## Shared header and Viewer filters
+
+The brand bar on every page shows the DMK identity, DEMO DATA and user information, without the Terminal 2/location pill or view badge. Building/Floor selectors and location context remain in each page's workspace.
+
+In Floor Plan Viewer, **Hide filters / Show filters** collapses or restores the left sidebar on desktop/tablet widths above 760px. The map takes the released space, and search/status/Zone/expiry selections remain active while hidden. The toggle supports keyboard activation and exposes its expanded state. At 760px and below, the existing **Filters / Map / Details** panels remain available, including after resizing a collapsed desktop window. Collapse state lasts only for the mounted Viewer; no API or database fields are added.
+
 ## Floor Plan Editor
 
 | Area | Current behavior |
@@ -12,7 +18,7 @@
 | Space IDs | Spaces use globally unique codes within the browser workspace. Compare codes without case or surrounding whitespace. Historical Merge / Split codes remain reserved. The editor allows touching edges and checks for footprint collisions. |
 | Draft and exchange | Save/autosave drafts locally with revision conflicts (the duplicate sidebar Save draft shortcut is removed); create persistent versions, compare/Restore and effective immutable publications; preview/back up before JSON replacement. Reset is blocked for versioned, retired or Merge/Split-tracked floors. |
 
-The Editor can work with its seed or a blank floor without an uploaded image. The Viewer displays the latest effective publication. Locations without publications remain clearly labelled legacy draft previews; future-only publications are marked unavailable until effective.
+The Editor can work with its seed or a blank floor without an uploaded image. The Viewer displays the latest effective publication. Unversioned locations retain the legacy draft fallback, with DEMO DATA labeling but without the legacy-preview banner in Viewer and its Full Space Detail. Future-only publications remain unavailable until effective and retain their warning. Removing the banner does not publish or alter data.
 
 Viewer spaces render wall bands followed by roofs at each display-height plane. This preserves left-over-right and lower-over-upper stacking simultaneously around concave L-shaped notches; higher neighboring roofs/walls use local height cuts. Unrelated distant heights do not multiply wall fragments. Visible roof, wall and base clicks select the same space, and wall hover highlights its roof. Accessible buttons remain on roofs. Editor layers, footprint geometry and Space IDs are unchanged.
 
@@ -56,7 +62,7 @@ The Tenant Directory has Terminal and Floor selectors above the KPIs. Floor opti
 
 ## 14 December 2026 Editor upgrade
 
-The Editor now has metre Properties, measured geometry area versus rentable/contract area, independent business boundaries, Measure, consistent Lock checks, retired code reservations, persistent version snapshots, Restore and effective immutable publications. Viewer/current report geometry follows publications; an unversioned location is explicitly a legacy draft preview. The catalog covers Terminal 2 four levels and Pier/Bus Gate area scopes; Floor 2 now defaults to its reference; saved blank drafts remain supported. See [current workflow](EDITOR_WORKFLOW.md), [dataset coverage](DEMO_DATASET.md) and [acceptance/limits](EDITOR_ACCEPTANCE.md). These statements supersede the earlier inventory where different.
+The Editor now has metre Properties, measured geometry area versus rentable/contract area, independent business boundaries, Measure, consistent Lock checks, retired code reservations, persistent version snapshots, Restore and effective immutable publications. Viewer/current report geometry follows publications; an unversioned location uses a legacy draft fallback (retained in source metadata; Viewer no longer shows its banner). The catalog covers Terminal 2 four levels and Pier/Bus Gate area scopes; Floor 2 now defaults to its reference; saved blank drafts remain supported. See [current workflow](EDITOR_WORKFLOW.md), [dataset coverage](DEMO_DATASET.md) and [acceptance/limits](EDITOR_ACCEPTANCE.md). These statements supersede the earlier inventory where different.
 
 ## Supplied drawing references (current)
 

@@ -15,9 +15,7 @@
 .brand > svg { background: #ffffff2a; border-radius: 9px; padding: 5px; width: 35px; height: 35px; flex: none; }
 .brand small, .user-chip small { color: #fff; }
 .brand-middle { margin: 0; gap: 7px; white-space: nowrap; }
-.brand-middle .terminal-badge { background: #fff; color: #00648b; border-radius: 20px; }
 .brand-middle .demo-badge { font-size: 10px; padding: 4px 8px; border-width: 1px; }
-.view-badge { border: 1px solid #ffffff82; background: #ffffff26; color: #fff; border-radius: 20px; padding: 4px 9px; font-size: 11px; font-weight: 700; }
 .user-chip { justify-self: end; }
 .module-bar { background: #fff; color: var(--floor-muted); border-bottom: 1px solid var(--floor-line); }
 .module-bar .module-link { color: #344f65; border: 1px solid transparent; }
@@ -243,7 +241,15 @@
   .brand-bar { padding-inline: 12px; }
   .brand small { display: none; }
 }
+@media (min-width: 761px) {
+  .floor-view-layout[data-filters-collapsed="true"] { grid-template-columns: minmax(0, 1fr) minmax(245px, 292px); }
+  .floor-view-layout[data-filters-collapsed="true"] > .floor-filters { display: none; }
+}
+@media (min-width: 761px) and (max-width: 1010px) {
+  .floor-view-layout[data-filters-collapsed="true"] { grid-template-columns: minmax(0, 1fr) minmax(205px, 230px); }
+}
 @media (max-width: 760px) {
+  .app.floor-viewer .floor-page-title .floor-filter-toggle { display: none; }
   .brand-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
   .brand strong { font-size: 23px; }
   .brand > div, .brand-divider, .user-chip { display: none; }

@@ -37,7 +37,7 @@ export default function FullSpaceDetail({ spaceId, planLocation, tenantId }: { s
 
   return <main className="app floor-workspace floor-detail-page">
     <AppChrome active={tenantId ? "tenants" : "viewer"} location={plan.meta} building={plan.meta.building}/>
-    {!tenantId&&ready&&plan.meta.readSource!=="published"&&<p className="demo-banner" role="status">{plan.meta.readSource==="unpublished"?"No effective published revision for this location.":"DEMO legacy draft preview - no published revision exists. Publish from the Editor to establish a stable Viewer version."}</p>}
+    {!tenantId&&ready&&plan.meta.readSource==="unpublished"&&<p className="demo-banner" role="status">No effective published revision for this location.</p>}
     <header className="floor-page-bar floor-detail-bar">
       <Link className="demo-secondary" href={tenantId ? "/tenants" : `/floor-plan${planLocationQuery(planLocation)}${backTo ? `#space=${encodeURIComponent(backTo.id)}` : ""}`}><ArrowLeft size={16}/>{tenantId ? "Back to Tenants" : "Back to Floor Plan"}</Link>
       <div className="floor-page-title"><h1>Full Space Detail{ready && space ? ` · ${space.spaceCode}` : ""}</h1><span className="floor-location">{location}</span></div>

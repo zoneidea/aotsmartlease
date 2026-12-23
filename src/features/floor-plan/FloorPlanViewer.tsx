@@ -1,6 +1,6 @@
 "use client";
 
-import { BellRing, Building2, Layers3, Map as MapIcon, RotateCcw, Search } from "lucide-react";
+import { BellRing, Building2, Layers3, Map as MapIcon, PanelLeftClose, PanelLeftOpen, RotateCcw, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import AppChrome from "@/components/AppChrome";
 import { useCommercialDemo } from "@/hooks/useCommercialDemo";
@@ -27,6 +27,7 @@ export default function FloorPlanViewer() {
   const { admin, savedLocations } = useAdminMaster();
   const mock = useFloorPlanMock(locationId(building), locationId(floor),Boolean(plan.meta.locationId&&plan.blocks.some(b=>b.id.startsWith(plan.meta.locationId!))),plan);
   const [pane, setPane] = useState<typeof panes[number]>("Map");
+  const [filtersCollapsed, setFiltersCollapsed] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<SpaceStatus | null>(null);
@@ -94,9 +95,12 @@ export default function FloorPlanViewer() {
 
   return <main className="app floor-workspace floor-viewer">
     <AppChrome active="viewer" location={plan.meta} building={terminalName(building, admin.buildings, admin.terminals)}/>
-    {ready&&plan.meta.readSource!=="published"&&<p className="demo-banner" role="status">{plan.meta.readSource==="unpublished"?"No effective published revision for this location.":"DEMO legacy draft preview - no published revision exists. Publish from the Editor to establish a stable Viewer version."}</p>}
+    {ready&&plan.meta.readSource==="unpublished"&&<p className="demo-banner" role="status">No effective published revision for this location.</p>}
     <header className="floor-page-bar">
       <div className="floor-page-title">
+        <button type="button" className="demo-secondary floor-filter-toggle" aria-expanded={!filtersCollapsed} aria-controls="floor-view-filters" onClick={() => setFiltersCollapsed(value => !value)}>
+          {filtersCollapsed ? <PanelLeftOpen size={16}/> : <PanelLeftClose size={16}/>}{filtersCollapsed ? "Show filters" : "Hide filters"}
+        </button>
         <span className="floor-page-icon"><MapIcon size={19}/></span><h1>Floor Plan Viewer</h1>
         <div className="floor-location-controls" role="group" aria-label="Floor plan location">
           <label className="floor-select"><span>Building</span><select value={building} onChange={event => {
@@ -120,8 +124,8 @@ export default function FloorPlanViewer() {
     <div className="floor-mobile-panes" role="group" aria-label="Floor plan panels">
       {panes.map(name => <button key={name} className="floor-chip" type="button" aria-pressed={pane === name} aria-controls="floor-view-layout" onClick={() => setPane(name)}>{name}</button>)}
     </div>
-    <div id="floor-view-layout" className="floor-view-layout" data-pane={pane}>
-      <aside className="floor-filters" aria-label="Floor plan filters">
+    <div id="floor-view-layout" className="floor-view-layout" data-pane={pane} data-filters-collapsed={filtersCollapsed}>
+      <aside id="floor-view-filters" className="floor-filters" aria-label="Floor plan filters">
         <div className="floor-card floor-search-card">
           <label className="floor-search"><Search size={16}/><input type="search" aria-label="Search spaces" placeholder="Search space, shop, tenant…" value={query} onChange={event => setQuery(event.target.value)}/></label>
           {query.trim() && matches.length > 0 && <ul className="floor-search-results">{matches.map(item => <li key={item.block.id}><button type="button" aria-pressed={selected?.block.id === item.block.id} onClick={() => select(item.block.id)}><strong>{item.block.spaceCode}</strong>{item.tenant?.shopName || item.block.name}</button></li>)}</ul>}

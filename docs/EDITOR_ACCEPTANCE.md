@@ -4,7 +4,7 @@
 
 | Change | Draft / Editor | Viewer / detail | Tenants / contracts | Reports / Admin |
 |---|---|---|---|---|
-| Move/resize/style/name | saved draft changes | previous publication stays until next publish; legacy fallback explicitly labelled | signing ID/area/rate unchanged | current published metrics change on publication; history stays frozen |
+| Move/resize/style/name | saved draft changes | previous publication stays until next publish; legacy fallback remains in source metadata, without its Viewer banner; DEMO DATA retained | signing ID/area/rate unchanged | current published metrics change on publication; history stays frozen |
 | Retire | reserve ID in retiredSpaces; signed/locked deletion blocked | old published revision stays | contract references protected | exclude retired geometry from next published current population |
 | Merge/Split | snapshots/reason/code lineage retained | new published footprint, old-code lookup | signing code unchanged; current descendant set deduplicated | no duplicate contracts/rent; current unit/area metrics follow resulting publication |
 | Change background | reference-only update | published reference changes only after publish | no contract update | no automatic rent/area rewrite |

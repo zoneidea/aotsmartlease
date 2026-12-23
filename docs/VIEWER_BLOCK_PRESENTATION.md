@@ -4,6 +4,8 @@ Updated 23 December 2026, Asia/Bangkok.
 
 ## Current behavior
 
+- Shared brand bars omit the Terminal/location pill and view badge; DEMO DATA and workspace-level location selectors remain. Viewer **Hide filters / Show filters** releases the desktop sidebar width to the plan without clearing active filters or remounting the map. Hidden controls leave the keyboard/accessibility tree. Mobile widths (<=760px) keep Filters/Map/Details panels; a previous desktop collapse never prevents opening mobile Filters. The collapse state is temporary UI state, not a stored plan field.
+- Viewer and its Full Space Detail omit the legacy draft preview banner. The existing unversioned fallback and `meta.readSource` are unchanged. No effective publication still shows its unavailable warning; publishing, saved records and report projections are unchanged.
 - Default shop roofs and Facilities have the same shallow height within each plan, independent of footprint size. Shared depth is `canvas.width / 300` (legacy canvas when absent): current 100% has exactly the previous 50% depth. Shops still scale it by `geometry.extrusionHeight / 22`; Facilities by `(elevationPct ?? 100) / 100`. Zero is flat. The fixed base stays at its original coordinates; zoom scales the whole scene naturally.
 - Roofs keep the exact, opaque Zone master fill. Unselected roofs at rest have no colored perimeter: a thin 0.8px white seam separates adjacent roofs, and the fixed base has no outline. Side walls retain their existing depth shading and structural seams. Unmatched legacy zones use their saved colors.
 - Unselected mouse hover/visible keyboard focus shows a 2px outline using the exact Zone border color; it disappears on exit. The selected roof instead has a persistent 2.4px cyan (#03a9f4) outline plus the existing cyan/white pin, including initial selection. Selected cyan takes precedence over hover/focus and remains after pointer/focus exit until another space is selected. Hover is limited to hover-capable devices. Outlines do not intercept gestures. Clicking, keyboard activation, search or Find a space updates the same inspector selection.
@@ -13,6 +15,12 @@ Updated 23 December 2026, Asia/Bangkok.
 - Labels use an interior anchor and fitted text box from the actual footprint, rather than the bounding-box center. Concave L/U shapes can place text in a wider interior region and avoid the existing expiry badge. Candidate scan rows are bounded and placement is memoized per geometry/code/badge change. A roof clip is a final safeguard against text bleeding into a notch or neighbor. Shape geometry, area, position, height and alert meaning stay unchanged.
 
 ## Data/API/database impact
+
+### Shared header and collapsible filters (23 December 2026)
+
+This change only affects presentation and component state. No endpoint, mock JSON, storage keys or database columns change. Nine original files were backed up before editing under `artifacts/viewer-header-filters-20261223/`; the added `tests/viewer-layout.spec.ts` is included in the guarded rollback manifest. Run `restore.ps1 -CheckOnly` there to verify the snapshot before considering a rollback; the helper stops when newer edits exist.
+
+Lint, typecheck, 140/140 unit tests (20 files), isolated production build and 30/30 related Edge browser tests passed. The six new layout cases cover eight shared-header routes, 1440/1000/780px map expansion with retained active filters/local data, keyboard activation, mobile access after desktop collapse and future-only publication warnings. The full rerun passed after correcting mobile toggle CSS precedence against shared command styles. Existing gestures, publication/history, contracts, reports, Admin and Merge/Split checks passed. Reviewed `collapsed.png`; all 326 relative documentation links resolve.
 
 ### Concave wall/roof stacking (23 December 2026)
 

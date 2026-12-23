@@ -1,5 +1,12 @@
 # Project change log
 
+## 2026-12-23 - Simplify shared headers and expand Viewer map space
+
+- Removed Terminal/location and view badges from the shared brand bar on all pages, retaining DMK, DEMO DATA, navigation and workspace-level location controls.
+- Added keyboard-accessible Hide filters / Show filters in Viewer above 760px. The map uses the released width without resetting filters; mobile Filters/Map/Details still work after resizing. Collapse state is temporary and adds no API/mock/storage/DB fields.
+- Removed the legacy draft preview banner from Viewer and its Full Space Detail while preserving fallback source metadata and the warning for future-only/no effective publications. Backed up nine originals under artifacts/viewer-header-filters-20261223 before edits; the new browser regression file is tracked for guarded rollback.
+- Verified lint, typecheck, 140/140 unit tests (20 files), isolated Next.js production build and 30/30 related Edge browser tests. Covered shared headers across eight routes, desktop map expansion at 1440/1000/780px, retained filters/storage, keyboard toggle, desktop/mobile resizing, future-only publications, gestures, contracts, reports, Admin and Merge/Split. Fixed mobile toggle CSS precedence against shared command styles; the complete 30-test rerun passed. Reviewed the collapsed-map screenshot and checked all 326 relative docs links. Generated build route references were restored; no dependencies or database changes.
+
 ## 2026-12-23 - Concave-room left/right and lower/upper surface stacking
 
 - Replaced whole-block Viewer painting with ground shadows, wall bands and roof planes. On Floor 2, LAD-201-02/03 roofs cover the L-shaped LAD-201-01 upper-bar wall while the L's left-stem roof covers their left wall. Custom heights split only intersecting projected volumes at neighboring roof levels; fixed footprints/Editor order stay unchanged.
