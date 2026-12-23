@@ -75,7 +75,6 @@ export default function FloorPlanMap({ plan, blocks, tenants, zones, alerts, sel
 }) {
  const { t: tr } = useI18n();
 
-  const grid = useId();
   const hint = useId();
   const [hoveredBody, setHoveredBody] = useState<string | null>(null);
   const world = plan.canvas ?? legacyCanvas;
@@ -85,7 +84,7 @@ export default function FloorPlanMap({ plan, blocks, tenants, zones, alerts, sel
   const bg = plan.background;
   const hasFacilities = plan.facilities?.some(item => item.floorId === plan.meta.floor);
   const placement = bg && backgroundPlacement(bg, world);
-  const gridSize = world.width / 75;
+  const cornerRadius = world.width / 75;
   const defaultDepth = world.width / 300;
   const selectionAnchor = useMemo(() => {
     if (!selected || !blocks.some(block => block.id === selected.id)) return null;
@@ -123,10 +122,9 @@ export default function FloorPlanMap({ plan, blocks, tenants, zones, alerts, sel
     <div className="floor-map-stage">
     <span id={hint} className="floor-map-hint">{tr("Scroll or pinch to zoom · Drag to move")}</span>
     <svg ref={surface} className="floor-map" data-dragging={dragging} aria-label={tr("Interactive floor plan")} aria-describedby={hint} tabIndex={0} viewBox={`0 0 ${size.width} ${size.height}`} {...handlers}>
-      <defs><pattern id={grid} width={gridSize} height={gridSize} patternUnits="userSpaceOnUse"><path d={`M ${gridSize} 0 H 0 V ${gridSize}`} fill="none" stroke="#dce8f1" strokeWidth="1" vectorEffect="non-scaling-stroke"/></pattern></defs>
       <g data-testid="floor-plan-camera" transform={`translate(${view.pan.x} ${view.pan.y}) scale(${view.zoom})`}>
-      {frame.points ? <path d={pathData(frame.points)} transform={`translate(${frame.origin.x} ${frame.origin.y})`} fill={`url(#${grid})`} stroke="#6b9bb9" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
-        : <rect width={world.width} height={world.height} rx={gridSize} fill={`url(#${grid})`} stroke="#cfdeeb" strokeWidth="1" vectorEffect="non-scaling-stroke"/>}
+      {frame.points ? <path d={pathData(frame.points)} transform={`translate(${frame.origin.x} ${frame.origin.y})`} fill="#f8fbfd" stroke="#6b9bb9" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
+        : <rect width={world.width} height={world.height} rx={cornerRadius} fill="#f8fbfd" stroke="#cfdeeb" strokeWidth="1" vectorEffect="non-scaling-stroke"/>}
       {bg?.visible && bg.dataUrl && placement && <image href={bg.dataUrl} opacity={bg.opacity * 0.52} width={placement.width} height={placement.height}
         x={-placement.offsetX} y={-placement.offsetY} preserveAspectRatio="none"
         transform={`translate(${placement.origin.x + bg.x} ${placement.origin.y + bg.y}) rotate(${bg.rotation})`}/>}

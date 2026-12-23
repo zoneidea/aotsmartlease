@@ -1,5 +1,11 @@
 # Project change log
 
+## 2026-12-23 - Remove the Viewer background grid
+
+- Replaced the always-rendered Viewer SVG grid with a plain light plan surface for rectangular and custom-outline backgrounds. Viewer presentation is independent of the Editor grid toggle; Editor drawing/snap/scale settings remain unchanged.
+- Preserved uploaded/reference images and their opacity, boundary outlines, raised shops/Facilities, selection and zoom/pan. No persisted plan, API, mock fixture or database changes.
+- Backed up three originals under artifacts/viewer-no-grid-20261223. Lint, typecheck, 146/146 unit tests, isolated production build and 25/25 related Edge tests passed, covering reference plans, selection/stacking, zoom/pan/pinch, Merge/Split and read-only language switching. Reviewed before/after screenshots: the empty Viewer plan surface is plain, with no generated grid. All 335 documentation links and the diff check passed. Verified guarded backup hashes without restoring source; no GitHub push.
+
 ## 2026-12-23 - GitHub main publication snapshot
 
 - Prepared the pending UI-only TH/EN feature, fresh Tenant Edit/Renew record handling, pinned Reports toolbar, regression tests and current guides for publication to zoneidea/aotsmartlease on main, following the user's push request.

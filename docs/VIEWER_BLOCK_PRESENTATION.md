@@ -2,6 +2,10 @@
 
 Updated 23 December 2026, Asia/Bangkok.
 
+## Plain Viewer plan surface (23 December 2026)
+
+The Viewer uses a plain light surface behind the floor-plan image or hand-drawn outline. It does not draw an application grid, regardless of the Editor grid setting. Uploaded/reference image content and opacity, plan borders, raised spaces/Facilities, selection and camera gestures retain their existing behavior. Grid, snap and scale remain Editor tools; no plan/API/mock/database fields change. Originals are backed up under `artifacts/viewer-no-grid-20261223/`.
+
 ## Current behavior
 
 - Shared brand bars omit the Terminal/location pill and view badge; DEMO DATA and workspace-level location selectors remain. Viewer **Hide filters / Show filters** releases the desktop sidebar width to the plan without clearing active filters or remounting the map. Hidden controls leave the keyboard/accessibility tree. Mobile widths (<=760px) keep Filters/Map/Details panels; a previous desktop collapse never prevents opening mobile Filters. The collapse state is temporary UI state, not a stored plan field.
