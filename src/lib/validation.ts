@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { containsFacilityPoint, signedDoubleArea } from "./facilityGeometry";
 import { facilitySymbols, facilityTypes, type FacilitySymbol, type FacilityType } from "./facilitySymbols";
+import { validFacilityOutline } from "./facilityShapes";
 const point=z.object({x:z.number().finite(),y:z.number().finite(),inX:z.number().finite().optional(),inY:z.number().finite().optional(),outX:z.number().finite().optional(),outY:z.number().finite().optional()});
 export const block=z.object({drawingCode:z.string().trim().min(1).max(100).optional(),sourceDrawingId:z.string().min(1).max(300).optional(),drawingAreaSqm:z.number().finite().nonnegative().optional(),usage:z.enum(["rentable","common","closed"]).optional(),rentableAreaSqm:z.number().nonnegative().optional(),lifecycle:z.enum(["active","retired"]).optional(),id:z.string().min(1),spaceCode:z.string().trim().min(1),name:z.string(),zoning:z.string().trim().min(1).max(80),status:z.enum(["Vacant","Occupied","On Process"]),geometry:z.object({type:z.enum(["rectangle","rounded","polygon","curve"]),x:z.number().finite(),y:z.number().finite(),width:z.number().positive(),height:z.number().positive(),rotation:z.number().finite(),points:z.array(point),cornerRadius:z.number().min(0),extrusionHeight:z.number().min(0)}),fillColor:z.string().regex(/^#[0-9a-fA-F]{6}$/),borderColor:z.string().regex(/^#[0-9a-fA-F]{6}$/),borderWidth:z.number().min(0),opacity:z.number().min(0).max(1),visible:z.boolean(),locked:z.boolean(),labelVisible:z.boolean(),notes:z.string(),tags:z.array(z.string())}).superRefine((v,ctx)=>{const pts=v.geometry.points;if((v.geometry.type==="polygon"||v.geometry.type==="curve")&&pts.length<3)ctx.addIssue({code:"custom",message:"Polygon and curve need at least three points"});if(pts.length>=3){const area=Math.abs(pts.reduce((sum,p,i)=>sum+p.x*pts[(i+1)%pts.length].y-pts[(i+1)%pts.length].x*p.y,0))/2;if(area<1)ctx.addIssue({code:"custom",message:"Shape points must enclose an area"});}});
 const unitPoint = z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) });
@@ -11,12 +12,20 @@ const spaceChange = z.object({
   restoresMergeId: z.string().min(1).optional(), reverted: z.boolean().optional(),
 }).refine(change => change.kind === "merge" ? change.before.length >= 2 && change.after.length === 1 :
   change.before.length === 1 && change.after.length >= 2, { message: "Invalid space change participants" });
-const facility = z.object({
+export const facilityShapeSchema = z.object({
+  points: z.array(unitPoint).min(3).max(256).refine(validFacilityOutline, "Use a closed outline without crossing or duplicate edges"),
+  fillColor: z.string().regex(/^#[0-9a-fA-F]{6}$/), borderColor: z.string().regex(/^#[0-9a-fA-F]{6}$/), opacity: z.number().min(.1).max(1),
+  source: z.enum(["trace", "preset"]), showIcon: z.boolean(),
+  trace: z.object({ backgroundName: z.string().max(300), rect: z.object({ x: z.number().finite().nonnegative(), y: z.number().finite().nonnegative(), width: z.number().positive(), height: z.number().positive() }), threshold: z.number().min(20).max(240), gapClosing: z.number().int().min(0).max(2), simplification: z.number().min(.5).max(8) }).optional(),
+});
+export const facilitySchema = z.object({
   id: z.string().min(1), type: z.enum(Object.keys(facilityTypes) as FacilityType[]),
   iconType: z.enum(Object.keys(facilitySymbols) as FacilitySymbol[]),
-  name: z.string(), floorId: z.string().min(1), x: z.number(), y: z.number(),
-  width: z.number().positive(), height: z.number().positive(), rotation: z.number(),
+  name: z.string(), floorId: z.string().min(1), x: z.number().finite(), y: z.number().finite(),
+  width: z.number().finite().positive(), height: z.number().finite().positive(), rotation: z.number().finite(),
   labelVisible: z.boolean(), details: z.string(), bank: z.string().optional(),
+  shape: facilityShapeSchema.optional(),
+  elevationPct: z.number().finite().min(0).max(300).optional(),
   boundary: z.object({ points: z.array(unitPoint).min(3), icon: unitPoint })
     .refine(({ points, icon }) => signedDoubleArea(points) !== 0 && containsFacilityPoint(points, icon), {
       message: "The boundary must enclose an area and contain its symbol",
@@ -24,6 +33,7 @@ const facility = z.object({
 }).refine(item => facilityTypes[item.type].symbols.some(symbol => symbol === item.iconType), {
   message: "Symbol must match the facility type", path: ["iconType"],
 });
+const facility = facilitySchema;
 const realSizeM = z.object({ width: z.number().positive().max(10_000), height: z.number().positive().max(10_000) });
 const outline = z.object({
   points: z.array(z.object({ x: z.number().finite(), y: z.number().finite() })).min(3),

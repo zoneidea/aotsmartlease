@@ -1,4 +1,4 @@
-import { apiPath } from "./apiTransport";
+import { apiPath, readApiJson } from "./apiTransport";
 import { documentSchema } from "@/lib/validation";
 import type { DocumentData } from "@/types/editor";
 
@@ -23,8 +23,7 @@ export async function getMockFloorPlan(building: string, floor: string): Promise
     signal: AbortSignal.timeout(5_000),
   });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error("Could not load floor plan (" + response.status + ")");
-  const plan = documentSchema.parse(await response.json());
+  const plan = documentSchema.parse(await readApiJson(response));
   if (plan.meta.building !== building || plan.meta.floor !== floor) {
     throw new Error("Floor plan response does not match the requested location");
   }

@@ -1,5 +1,9 @@
 # Complete location demo dataset
 
+## Current sample elevation baseline (22 December 2026)
+
+All eight scopes and 187 active demo blocks start at 100% elevation (geometry.extrusionHeight=22); traced reference rooms no longer override height from footprint dimensions. Sample Facilities render at their existing 100% default. Viewer 100% now uses canvas.width/300 depth, equal to the previous 50%, while controls still default to 100. Full workspace JSON and executable demo SQL seed also use 22 for source/display height metadata; non-height fixture content, surveyed/illustrative distinctions, contracts and business totals are unchanged. Existing browser drafts and immutable publications/signing history are not silently replaced. In Plan history, expand DEMO sample and use Preview sample plan, then review/back up/apply and Publish to replace a saved sample with this baseline.
+
 ## Evidence and assumptions
 
 The survey report, section 3.1.1, identifies Terminal 2's four levels plus Pier 3, 4, 5 and Bus Gate Domestic. TOR sections 4.7.1–4.7.9 and `documents/งวด 2 Mock up comply.xlsx` describe plan/tenant/contract/report/admin capabilities. The supplied text does **not** establish complete surveyed footprints, dimensions or the exact level assignment for every Pier/Bus Gate. No such assignment is represented as verified.

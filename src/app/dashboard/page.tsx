@@ -67,7 +67,7 @@ export default function DashboardPage() {
       <button className="demo-secondary" type="button" onClick={() => setFilters(defaults())}>Reset</button>
     </section>
     {error && <div className="exec-card workspace-load-error"><span role="alert">{error}</span><button className="demo-secondary" onClick={retry}>Retry</button></div>}
-    <div className="exec-state" aria-live="polite">{loading ? "Updating dashboard…" : `As of ${dashboard?.asOf ?? "—"} · DEMO DATA · ${dashboard?.readSources.join(", ") ?? ""}`}</div>
+    <div className="exec-state" aria-live="polite">{loading ? "Updating dashboard…" : error ? "Dashboard data unavailable · DEMO DATA" : `As of ${dashboard?.asOf ?? "—"} · DEMO DATA · ${dashboard?.readSources.join(", ") ?? ""}`}</div>
     <div className="exec-metrics" aria-busy={loading}>
       <Metric title="Occupancy Rate" value={dashboard ? `${value(dashboard.occupancy.rate)}%` : "—"} badge="Area based" tone="positive">{value(dashboard?.occupancy.occupiedSqm)} / {value(dashboard?.occupancy.rentableSqm)} Sqm · {dashboard?.occupancy.totalUnits ?? "—"} spaces</Metric>
       <Metric title="Recorded Revenue (YTD)" value={value(dashboard?.revenueYtd.amountThb, false)} unit="฿" badge={`${filters.year}`} >{dashboard?.revenueYtd.recordedMonths ?? 0} recorded months · through {dashboard?.revenueYtd.lastPeriod ?? "—"}</Metric>

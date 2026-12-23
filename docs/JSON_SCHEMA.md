@@ -88,3 +88,13 @@ Tenant schema accepts optional contactPerson/contactEmail, securityDeposit, expi
 ## Admin scope and email metadata
 
 `dmk-admin-v1` adds emailSettings and optional structured user accessScope/reportIds/importDatasets. Roles add Dashboard/Imports module grants and optional catalog scopes. Missing arrays mean inherit/catalog; explicit empty means none. Legacy role IDs/names, scopes and old module grants are retained. No new browser key is needed. [Fields and compatibility](api/admin.md), [database mapping](database/admin-data-model.md). Mock email tests append Admin audit events with sent:false and no provider request.
+
+## Optional Facility shape
+
+Facilities may include shape with 3-256 simple normalized points, fillColor/borderColor, opacity, source (trace/preset), showIcon and optional trace provenance (background name, natural-image pixel rect and detection settings). x/y/width/height/rotation remain world-plan geometry. Old icon/boundary records are unchanged. No raw cropped image is stored in shape. [DTO](api/facility-shapes.md) and [workflow](FACILITY_SHAPES.md).
+
+Facility.elevationPct is optional, finite 0-300 (display-only percent). Missing values render at 100% without changing old documents; new facilities store 100. Zero is flat. Existing plan commands and versions preserve it independently of shape. It maps to map_features.style.elevationPct with no SQL migration; see database/facility-shapes-model.md.
+
+## Uniform Viewer elevation (22 December 2026)
+
+Blocks reuse existing nonnegative geometry.extrusionHeight; there is no new Block.elevationPct field. Seed/new values remain 22=100%, 33=150%, 66=300%, 0=flat. Editor accepts 0–300% and resets to 100%; legacy custom values remain intact unless edited. Save/version/Publish/Restore, JSON exchange and retained Merge/Split snapshots preserve the field. Viewer uses a common canvas.width/300 (current 100% equals the previous 50%) depth times saved height/22 or Facility percentage, with no footprint-size cap. Height edits affect display only, not position, dimensions, shape, area, signing identity or financial totals. These values are not surveyed physical heights. [API examples](api/editor-workflow.md) and [DB mapping](database/editor-data-model.md).

@@ -5,6 +5,8 @@ import { Group, Line, Path, Rect, Text } from "react-konva";
 import type Konva from "konva";
 import { containsFacilityPoint, facilityIcon } from "@/lib/facilityGeometry";
 import { facilitySymbols } from "@/lib/facilitySymbols";
+import { pathData } from "@/lib/geometry";
+import { facilityBadgeColor } from "@/lib/facilityPresentation";
 import type { Facility } from "@/types/editor";
 
 export default function FacilityNode({ facility, editable, selected, zoom, snap, nodeRef, select, change }: {
@@ -18,10 +20,10 @@ export default function FacilityNode({ facility, editable, selected, zoom, snap,
   change: (changes: Partial<Facility>) => void;
 }) {
   const [moving, setMoving] = useState(false);
-  const { width, height, x, y, rotation, boundary } = facility;
+  const { width, height, x, y, rotation, boundary, shape } = facility;
   const icon = facilityIcon(facility);
   const symbol = facilitySymbols[facility.iconType];
-  const color = symbol.color ?? "#13517e";
+  const color = facilityBadgeColor(facility);
   const glyphSize = Math.min(icon.width, icon.height) * .72;
   const angle = rotation * Math.PI / 180;
   const cos = Math.cos(angle), sin = Math.sin(angle);
@@ -48,9 +50,12 @@ export default function FacilityNode({ facility, editable, selected, zoom, snap,
         node.scale({ x: 1, y: 1 });
         change({ x: node.x(), y: node.y(), rotation: node.rotation(), width: widthAfter, height: heightAfter });
       }}>
-      {boundary && <Line points={boundary.points.flatMap(p => [p.x * width, p.y * height])}
+      {shape && <Path data={pathData(shape.points.map(p => ({ x: p.x * width, y: p.y * height })))}
+        fill={shape.fillColor} opacity={shape.opacity} stroke={selected ? "#03a9f4" : shape.borderColor}
+        strokeWidth={selected ? 2 : 1.3} strokeScaleEnabled={false} lineJoin="round"/>}
+      {!shape && boundary && <Line points={boundary.points.flatMap(p => [p.x * width, p.y * height])}
         closed fill="rgba(42, 127, 193, .18)" stroke={color} strokeWidth={1.5} strokeScaleEnabled={false}/>}
-      <Group x={icon.x} y={icon.y} draggable={Boolean(boundary && selected && editable)}
+      {(!shape || shape.showIcon) && <Group x={icon.x} y={icon.y} draggable={Boolean(boundary && selected && editable)}
         onDragEnd={e => {
           if (!boundary) return;
           const position = { x: e.target.x() / width, y: e.target.y() / height };
@@ -62,7 +67,7 @@ export default function FacilityNode({ facility, editable, selected, zoom, snap,
           fill={color} stroke="#fff" strokeWidth={1.5} strokeScaleEnabled={false}/>
         <Path data={symbol.path} x={-glyphSize / 2} y={-glyphSize / 2} scaleX={glyphSize / 24} scaleY={glyphSize / 24}
           stroke="#fff" strokeWidth={1.9} lineCap="round" lineJoin="round" listening={false}/>
-      </Group>
+      </Group>}
     </Group>
     {facility.labelVisible && facility.name && !moving && <Text
       x={labelX - labelWidth / 2} y={labelY + 2 / zoom} width={labelWidth}

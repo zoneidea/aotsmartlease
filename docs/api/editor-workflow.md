@@ -1,5 +1,17 @@
 # Editor API v2 contracts
 
+## Uniform Viewer height compatibility (22 December 2026)
+
+Existing plan reads and POST /api/mock/plans/commands retain blocks[].geometry.extrusionHeight in drafts, versions, publications, Restore, JSON exchange and Merge/Split snapshots. No endpoint or DTO field is added. Seed/new blocks remain 22 (100%); the Editor now edits that value through 0–300% number/slider controls. Legacy custom values are retained until explicitly edited. Viewer renders uniform defaults regardless of footprint size. Height does not change the footprint or commercial metrics, and draft height edits do not replace an effective publication.
+
+Default sample geometry fragment for a 100% roof (22), with its fixed footprint unchanged:
+
+```json
+{"type":"rectangle","x":100,"y":200,"width":120,"height":80,"rotation":0,"points":[],"cornerRadius":24,"extrusionHeight":22}
+```
+
+All eight generated sample scopes now return default height 22, including traced reference rooms. The exported mock workspace JSON and SQL seed use the same baseline. Current 100% is rendered at canvas.width/300 depth (previous 50%); labels/DTO values do not change. Custom 150% saves 33, Flat uses 0 and 300% uses 66. Submit the fragment inside a complete valid DocumentData block, not as a standalone command. Existing validation rejects negative heights. Percentages are presentation values, not physical/AR survey units. Facility elevationPct remains separate and uses the same shared depth at 100%. Existing browser-saved drafts and immutable snapshots are not auto-rewritten. [DB mapping](../database/editor-data-model.md).
+
 ## Runtime boundary
 
 `NEXT_PUBLIC_API_MODE=mock` is default. `NEXT_PUBLIC_API_MODE=real` requires `NEXT_PUBLIC_API_BASE_URL` ending in `/api/v1`. Plan lookup, commercial resources and plan commands use the shared URL adapter. The existing insights/space-operation scenario mocks remain explicit demo tools. No production API/authentication/database is implemented by changing this variable.
@@ -63,3 +75,7 @@ Validate plan now invokes the existing command=validate endpoint with the curren
 No endpoint, persisted payload field or response schema is added. Operation IDs can be 32-character random hex values from getRandomValues; randomUUID is not required. Existing reason/effectiveDate/revision/idempotency fields remain unchanged. Saved browser history is checked against the existing versionsSchema and location before use; malformed data is retained for raw JSON export and blocks history writes. Input/working/error/empty states and readable compare/restore UI are documented in [the workflow](../EDITOR_WORKFLOW.md).
 
 The shared DEMO audit writer also uses the existing getRandomValues ID helper, so creating a version does not fail while preparing its audit entry when randomUUID is unavailable. Browser audit IDs remain opaque strings in the existing DTO; the production backend remains responsible for authoritative database IDs/actors. No audit field or SQL column is added.
+
+## Facility shape extension
+
+The existing plan command schema accepts optional facilities[].shape and custom type/icon. Save, validate, publish, snapshots, Restore and JSON exchange preserve normalized geometry/style/provenance. Raster tracing stays client-side and has no new HTTP endpoint. [Complete shape fields and mock example](facility-shapes.md).

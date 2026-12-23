@@ -4,7 +4,7 @@ import { storedFloorPlans, workspaceChanged } from "@/repositories/editorReposit
 import { blankFloorDocument } from "./seed";
 import { registeredLocations } from "./adminMaster";
 import { locationId } from "./floorPlanApi";
-import { apiPath } from "./apiTransport";
+import { apiPath, readApiJson } from "./apiTransport";
 import { auditStorageKey, prepareAudit } from "./demoAudit";
 import { loadOperationalData, operationalKey } from "./operationalData";
 import { importWorkspaceSignature } from "./importSignature";
@@ -21,9 +21,7 @@ export function importWireWorkspace(workspace: CommercialWorkspace): CommercialW
 }
 export async function importRequest<T>(action: "preview" | "commit", input: ImportRequest): Promise<T> {
   const response = await fetch(apiPath(`/api/mock/imports/${action}`), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...input, workspace: importWireWorkspace(input.workspace) }) });
-  const reply = await response.json();
-  if (!response.ok) throw new Error(reply?.error?.message ?? "Import request failed.");
-  return reply as T;
+  return readApiJson<T>(response);
 }
 export type ImportPreview = ReturnType<typeof previewImport>;
 export type ImportCommit = ReturnType<typeof commitImport>;

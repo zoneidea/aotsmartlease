@@ -3,7 +3,7 @@ import type { commercialAnalytics } from "./commercialAnalytics";
 import type { AnalyticsFilters } from "./reportCatalog";
 import { loadAudit } from "./demoAudit";
 import type { commercialDashboard, DashboardFilters } from "./commercialDashboard";
-import { apiMode,apiPath } from "./apiTransport";
+import { apiMode, apiPath, fetchReadOnlyJson, readApiJson } from "./apiTransport";
 import { loadOperationalData } from "./operationalData";
 
 
@@ -29,12 +29,13 @@ function withoutLogo(tenant: Tenant) {
 }
 
 async function request<K extends keyof Results>(resource: K, workspace: CommercialWorkspace, change?: TenantChange, signal?: AbortSignal, filters?: DashboardFilters | AnalyticsFilters): Promise<Results[K]> {
-  const response = await fetch(apiPath(`/api/mock/commercial/${resource}`), {
+  const url = apiPath(`/api/mock/commercial/${resource}`);
+  const init = {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ workspace, change, filters }), signal,
-  });
-  const result = await response.json();
-  if (!response.ok || (apiMode==="mock"&&result?.demo !== true)) throw new Error(result?.error?.message || "Could not load demo commercial data.");
+  };
+  const result = resource === "tenant-change" ? await readApiJson(await fetch(url, init)) : await fetchReadOnlyJson(url, init);
+  if (apiMode === "mock" && result.demo !== true) throw new Error("Could not load demo commercial data.");
   return result as Results[K];
 }
 
@@ -61,7 +62,7 @@ export function useCommercialResource<K extends "tenants" | "reports" | "dashboa
 
   useEffect(() => {
     if (!snapshot) return;
-    if (snapshot.error) { setError(snapshot.error); setLoading(false); return; }
+    if (snapshot.error) { setResult(undefined); setError(snapshot.error); setLoading(false); return; }
     const controller = new AbortController();
     setLoading(true);
     setError("");
@@ -69,6 +70,7 @@ export function useCommercialResource<K extends "tenants" | "reports" | "dashboa
       if (!controller.signal.aborted) { setResult(data); setLoading(false); }
     }).catch(cause => {
       if (!controller.signal.aborted) {
+        setResult(undefined);
         setError(cause instanceof Error ? cause.message : "Could not load demo commercial data.");
         setLoading(false);
       }

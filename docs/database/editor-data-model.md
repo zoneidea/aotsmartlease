@@ -1,5 +1,15 @@
 # Editor v2 data dictionary and migration
 
+## Half-depth standard samples (22 December 2026)
+
+The presentation depth now uses canvas.width/300 instead of /150, without changing percentage/DTO mapping: source extrusionHeight=22 and Facility elevationPct=100 remain 100%. All generated demo scopes now use that baseline; full-demo-workspace.json source snapshots and demo-seed.sql source_document/displayExtrusionPlanUnits entries were normalized to 22. Non-height seed content is unchanged. The SQL data fixture is synchronized with the JSON baseline; it was not executed. Existing schema DDL and Markdown DDL need no changes because no column, table or constraint changed. Browser drafts/publications and recorded contract/version snapshots are not automatically migrated.
+
+## Uniform Viewer elevation mapping (22 December 2026)
+
+No SQL column/table/constraint is added. Existing plan_drafts.document and floor_plan_revisions.source_document retain blocks[].geometry.extrusionHeight exactly: 22=100%, 33=150%, 66=300%, 0=flat. The Editor's percentage is derived, not a separate persisted field. Retain custom legacy heights and immutable historical source documents. When projecting map features, carry this display metadata in map_features.style.extrusionHeight; keep metre footprints in space_revision_geometry.geometry separate from presentation values. Facility style.elevationPct remains 0–300, default 100. Both use the same shared plan depth at 100% regardless of footprint dimensions.
+
+Do not treat extrusionHeight or Facility percentages as surveyed metres, contractual area or physical/AR elevation. Height edits leave area, lease references, signing snapshots, revenue and occupancy formulas unchanged. Save/Publish uses the existing draft/revision/audit flow. Existing [executable SQL](postgresql-schema.sql) and [Markdown DDL](postgresql-schema.md) remain in sync without migration; no SQL is executed. [API examples](../api/editor-workflow.md).
+
 ## Application DTOs
 
 | Field | Meaning / storage |
@@ -81,3 +91,7 @@ The /dashboard page and commercial/dashboard API reuse current publications, spa
 ## Workspace read-scope update (16 December 2026)
 
 Removing the implicit default-floor HTTP read adds no tables, columns, migrations or persistent cache. Existing plan scopes, drafts, publications and lease/master records supply the all-floor snapshot; resource adapters continue to distinguish published report geometry from Tenant drafts. The local default seed uses existing locationId/datasetId metadata, matching its HTTP fixture. A real resource API reads these authorized records directly rather than fetching an arbitrary Floor 1 as a prerequisite. Existing database mappings and DDL remain unchanged.
+
+## Facility silhouettes
+
+Optional Facility.shape points/style/trace provenance reuse map_features.geometry, style and properties plus exact draft/revision source JSON. No SQL schema migration or financial formula change is needed. [Field mapping](facility-shapes-model.md).

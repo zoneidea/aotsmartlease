@@ -9,6 +9,20 @@ import { mergeSpaces, splitSpaceGeometry } from "./spaceLineage";
 import type { DocumentData } from "@/types/editor";
 
 describe("supplied reference plans", () => {
+  it("starts every sample scope and export/SQL seed at 100% without footprint-based heights", () => {
+    const documents = locationCatalog.map(scope => demoPlan(scope.building, scope.floor, true)!);
+    expect(documents).toHaveLength(8);
+    for (const doc of documents) {
+      expect(doc.blocks.length).toBeGreaterThan(0);
+      expect(doc.blocks.every(block => block.geometry.extrusionHeight === 22)).toBe(true);
+      expect(doc.facilities?.every(facility => (facility.elevationPct ?? 100) === 100) ?? true).toBe(true);
+    }
+    for (const file of ["data/seed/full-demo-workspace.json", "docs/database/demo-seed.sql"]) {
+      const heights = [...fs.readFileSync(file, "utf8").matchAll(/"(?:extrusionHeight|displayExtrusionPlanUnits)"\s*:\s*([\d.e+-]+)/g)].map(match => Number(match[1]));
+      expect(heights.length).toBeGreaterThan(187);
+      expect(new Set(heights)).toEqual(new Set([22]));
+    }
+  });
   it("retains the exact images and embeds both Floor 3 panels in a portable SVG", () => {
     for (const asset of assets.images) {
       const bytes = fs.readFileSync(`public${asset.url}`);

@@ -34,7 +34,6 @@ export function referencePlan(plan: DocumentData, locationId: string): DocumentD
     block.usage = "rentable";
     block.borderColor = zone.edge;
     block.opacity = 0.4;
-    block.geometry.extrusionHeight = Math.min(14, height * 0.15);
     block.locked = i === 3;
     if (vertices) block.geometry.points = vertices.map(p => ({ x: p.x - x, y: p.y - y }));
     block.notes = "DEMO DATA: visually traced reference drawing; coordinates and zoning are illustrative. Drawing area is transcribed, not survey verified.";

@@ -1,10 +1,13 @@
 "use client";
 
-import { useId, useMemo } from "react";
+import { useId, useMemo, useState } from "react";
 import { Focus, Maximize, Minus, Plus } from "lucide-react";
-import { facilitySymbols } from "@/lib/facilitySymbols";
+import FacilityTile from "./FacilityTile";
 import { hexShade, pathData } from "@/lib/geometry";
-import { planExtrusion } from "@/lib/planExtrusion";
+import { blockOutline, planExtrusion } from "@/lib/planExtrusion";
+import { planSurfaceLayers } from "@/lib/planSurfaceLayers";
+import { spaceLabelLayout } from "@/lib/spaceLabelLayout";
+import { worldSpaceBoundary } from "@/lib/spaceCollision";
 import { backgroundPlacement, legacyCanvas, planBounds, planFrame, spaceExtent } from "@/lib/planView";
 import type { Tenant } from "@/lib/commercialDemo";
 import type { Block, DocumentData } from "@/types/editor";
@@ -12,8 +15,26 @@ import { daysUntilExpiry, displayedStatus } from "./spaceData";
 import type { AlertRule, Zone } from "@/lib/adminMaster";
 import { usePlanViewport } from "./usePlanViewport";
 
-function SpaceTile({ block, tenant, zone, alerts, selected, minimumDepth, onSelect }: {
-  block: Block; tenant?: Tenant; zone?: Zone; alerts: AlertRule[]; selected: boolean; minimumDepth: number; onSelect: () => void;
+function SpaceBody({ block, zone, walls, onSelect, onHover }: {
+  block: Block; zone?: Zone; walls?: ReturnType<typeof planExtrusion>["walls"];
+  onSelect: (id: string) => void; onHover: (id: string | null) => void;
+}) {
+  const { fill, edge } = zone ?? { fill: block.fillColor, edge: block.borderColor };
+  const g = block.geometry;
+  return <g className="floor-map-body" data-space-id={block.id} data-part={walls ? "wall" : "ground"} aria-hidden="true"
+    transform={`translate(${g.x} ${g.y}) rotate(${g.rotation})`} onClick={event => {
+      onSelect(block.id);
+      event.currentTarget.ownerSVGElement?.querySelector<SVGGElement>(`.floor-map-tile[data-space-id="${CSS.escape(block.id)}"]`)?.focus({ preventScroll: true });
+    }}
+    onPointerEnter={() => onHover(block.id)} onPointerLeave={() => onHover(null)}>
+    <title>{block.drawingCode ?? block.spaceCode} · {block.name}</title>
+    {walls ? walls.map(wall => <path className="floor-map-wall" key={wall.d} d={wall.d} fill={hexShade(fill, wall.shade)} stroke={edge} strokeOpacity={0.55} strokeWidth={0.65} strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>) :
+      <path className="floor-map-footprint" d={pathData(blockOutline(g))} fill={edge} fillOpacity={0.18} stroke="none"/>}
+  </g>;
+}
+
+function SpaceTile({ block, tenant, zone, alerts, selected, hovered, defaultDepth, onSelect }: {
+  block: Block; tenant?: Tenant; zone?: Zone; alerts: AlertRule[]; selected: boolean; hovered: boolean; defaultDepth: number; onSelect: () => void;
 }) {
   const g = block.geometry;
   const status = displayedStatus(block, tenant);
@@ -21,20 +42,25 @@ function SpaceTile({ block, tenant, zone, alerts, selected, minimumDepth, onSele
   const label = `${block.spaceCode} · ${tenant?.shopName || block.name} · ${status}`;
   const days = daysUntilExpiry(tenant);
   const expiryColor = days === null || days < 0 ? null : alerts.find(rule => days <= rule.days)?.color;
-  const { footprint, lift, walls } = planExtrusion(block, minimumDepth);
+  const { footprint, lift } = planExtrusion(block, defaultDepth);
   const displayCode = block.drawingCode ?? block.spaceCode;
   const marker = Math.min(g.width, g.height) * 0.14;
-  const fontSize = Math.min(g.height * 0.52, g.width / Math.max(3, displayCode.length * 0.67));
-  return <g className="floor-map-tile" data-selected={selected} role="button" tabIndex={0} aria-label={label} aria-pressed={selected}
+  const markerX = g.width - marker * 1.5, markerY = marker * 1.5, markerRadius = marker * .82;
+  const labelClip = useId();
+  const labelLayout = useMemo(() => spaceLabelLayout(g, displayCode, expiryColor ? [{
+    left: markerX - markerRadius * 1.15, top: markerY - markerRadius * 1.15,
+    right: markerX + markerRadius * 1.15, bottom: markerY + markerRadius * 1.15,
+  }] : []), [g, displayCode, expiryColor, markerX, markerY, markerRadius]);
+  return <g className="floor-map-tile" data-space-id={block.id} data-selected={selected} data-hovered={hovered} role="button" tabIndex={0} aria-label={label} aria-pressed={selected}
     transform={`translate(${g.x} ${g.y}) rotate(${g.rotation})`} onClick={onSelect}
     onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(); } }}>
     <title>{label}</title>
-    <path className="floor-map-footprint" d={footprint} fill={edge} fillOpacity={0.18} stroke={edge} strokeOpacity={0.64} strokeWidth={0.8} vectorEffect="non-scaling-stroke"/>
-    {walls.map(wall => <path className="floor-map-wall" key={wall.d} d={wall.d} fill={hexShade(fill, wall.shade)} stroke={edge} strokeOpacity={0.55} strokeWidth={0.65} strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>)}
+    <defs><clipPath id={labelClip}><path d={footprint}/></clipPath></defs>
     <g transform={`translate(${lift.x} ${lift.y})`}>
-      <path className="floor-map-face" d={footprint} fill={hexShade(fill, 4)} stroke={selected ? "#057bc3" : "#fbfffd"} strokeWidth={selected ? 2.1 : 1} strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
-      {expiryColor && <circle pointerEvents="none" cx={g.width - marker * 1.5} cy={marker * 1.5} r={marker * 0.82} fill={expiryColor} stroke="#fff" strokeWidth="1" vectorEffect="non-scaling-stroke"/>}
-      {block.labelVisible && <text className="floor-map-text" textAnchor="middle" dominantBaseline="central" x={g.width / 2} y={g.height / 2} fontSize={fontSize}>{displayCode}</text>}
+      <path className="floor-map-face" d={footprint} fill={fill} fillOpacity={1} stroke="#fff" strokeWidth={0.8} strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
+      <path className="floor-map-interaction-outline" d={footprint} fill="none" stroke={edge} strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" pointerEvents="none"/>
+      {expiryColor && <circle pointerEvents="none" cx={markerX} cy={markerY} r={markerRadius} fill={expiryColor} stroke="#fff" strokeWidth="1" vectorEffect="non-scaling-stroke"/>}
+      {block.labelVisible && labelLayout.fontSize > 0 && <text className="floor-map-text" clipPath={`url(#${labelClip})`} textAnchor="middle" dominantBaseline="central" x={labelLayout.x} y={labelLayout.y} fontSize={labelLayout.fontSize}>{displayCode}</text>}
     </g>
   </g>;
 }
@@ -46,21 +72,31 @@ export default function FloorPlanMap({ plan, blocks, tenants, zones, alerts, sel
 }) {
   const grid = useId();
   const hint = useId();
+  const [hoveredBody, setHoveredBody] = useState<string | null>(null);
   const world = plan.canvas ?? legacyCanvas;
   const frame = useMemo(() => planFrame(plan), [plan]);
   const bounds = useMemo(() => frame.points || (plan.background?.visible && plan.background.realSizeM) ? planBounds(frame) : world, [frame, plan.background, world]);
   const { surface, size, view, dragging, locate, changeZoom, reset, zoomPercent, canZoomIn, canZoomOut, handlers } = usePlanViewport(bounds);
   const bg = plan.background;
+  const hasFacilities = plan.facilities?.some(item => item.floorId === plan.meta.floor);
   const placement = bg && backgroundPlacement(bg, world);
   const gridSize = world.width / 75;
-  // Paint back to front using the fixed base, so a lower roof covers the space above it.
-  // On a shared baseline, paint right to left to retain the left-over-right stacking.
-  const drawOrder = useMemo(() => blocks
-    .map(block => {
-      const base = spaceExtent(block);
-      return { block, left: base.x, bottom: base.y + base.height };
-    })
-    .sort((a, b) => a.bottom - b.bottom || b.left - a.left), [blocks]);
+  const defaultDepth = world.width / 300;
+  const selectionAnchor = useMemo(() => {
+    if (!selected || !blocks.some(block => block.id === selected.id)) return null;
+    const points = worldSpaceBoundary(selected.geometry);
+    const top = points.reduce((highest, point) => point.y < highest.y ? point : highest);
+    // Prefer a real horizontal roof edge; irregular/rotated outlines use their highest point.
+    const edge = points.map((point, index) => [point, points[(index + 1) % points.length]])
+      .filter(([a, b]) => Math.abs(a.y - top.y) < 1e-5 && Math.abs(b.y - top.y) < 1e-5)
+      .sort(([a, b], [c, d]) => Math.abs(d.x - c.x) - Math.abs(b.x - a.x))[0];
+    const anchor = edge ? { x: (edge[0].x + edge[1].x) / 2, y: top.y } : top;
+    const { lift } = planExtrusion(selected, defaultDepth);
+    const angle = selected.geometry.rotation * Math.PI / 180;
+    return { x: anchor.x + lift.x * Math.cos(angle) - lift.y * Math.sin(angle),
+      y: anchor.y + lift.x * Math.sin(angle) + lift.y * Math.cos(angle) };
+  }, [selected, blocks, defaultDepth]);
+  const scene = useMemo(() => planSurfaceLayers(blocks, defaultDepth), [blocks, defaultDepth]);
   const locateSpace = (id: string) => {
     const block = blocks.find(item => item.id === id);
     if (!block) return;
@@ -89,20 +125,22 @@ export default function FloorPlanMap({ plan, blocks, tenants, zones, alerts, sel
       {bg?.visible && bg.dataUrl && placement && <image href={bg.dataUrl} opacity={bg.opacity * 0.52} width={placement.width} height={placement.height}
         x={-placement.offsetX} y={-placement.offsetY} preserveAspectRatio="none"
         transform={`translate(${placement.origin.x + bg.x} ${placement.origin.y + bg.y}) rotate(${bg.rotation})`}/>}
-      {plan.facilities?.filter(item => item.floorId === plan.meta.floor).map(item => {
-        const symbol = facilitySymbols[item.iconType];
-        const size = Math.min(item.width, item.height, world.width / 55);
-        return <g key={item.id} transform={`translate(${item.x} ${item.y}) rotate(${item.rotation})`} pointerEvents="none">
-          {item.boundary && <polygon points={item.boundary.points.map(point => `${point.x * item.width},${point.y * item.height}`).join(" ")} fill="#d0ebfc" fillOpacity=".55" stroke="#3d83b7" vectorEffect="non-scaling-stroke"/>}
-          <svg x={item.boundary ? item.boundary.icon.x * item.width - size / 2 : 0} y={item.boundary ? item.boundary.icon.y * item.height - size / 2 : 0} width={size} height={size} viewBox="0 0 24 24"><title>{item.name}</title><path d={symbol.path} stroke={symbol.color} strokeWidth="1.9" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
-        </g>;
-      })}
-      {drawOrder.map(({ block }) => <SpaceTile key={block.id} block={block} tenant={tenants.get(block.spaceCode.toLowerCase())} zone={zones.get(block.zoning)} alerts={alerts} selected={block.id === selected?.id}
-        minimumDepth={world.width / 235} onSelect={() => onSelect(block.id)}/>)}
+      {plan.facilities?.filter(item => item.floorId === plan.meta.floor).map(item => <FacilityTile key={item.id} item={item} defaultDepth={defaultDepth} zoom={view.zoom}/>)}
+      {scene.blocks.map(block => <SpaceBody key={block.id} block={block} zone={zones.get(block.zoning)} onSelect={onSelect} onHover={setHoveredBody}/>)}
+      {scene.layers.map(layer => <g key={layer.depth} data-testid="floor-plan-height-layer" data-depth={layer.depth}>
+        {layer.wallBands.map(band => <SpaceBody key={band.block.id} block={band.block} zone={zones.get(band.block.zoning)} walls={band.walls} onSelect={onSelect} onHover={setHoveredBody}/>)}
+        {layer.roofs.map(block => <SpaceTile key={block.id} block={block} tenant={tenants.get(block.spaceCode.toLowerCase())} zone={zones.get(block.zoning)} alerts={alerts} selected={block.id === selected?.id}
+          hovered={hoveredBody === block.id} defaultDepth={defaultDepth} onSelect={() => onSelect(block.id)}/>)}
+      </g>)}
+      {selectionAnchor && <g className="floor-map-selection-marker" data-testid="floor-plan-selection-marker" data-space-id={selected?.id}
+        aria-hidden="true" pointerEvents="none" transform={`translate(${selectionAnchor.x} ${selectionAnchor.y}) scale(${1 / view.zoom})`}>
+        <path d="M 0 0 C -3 -4 -12 -13 -12 -20 A 12 12 0 1 1 12 -20 C 12 -13 3 -4 0 0 Z" fill="#03a9f4" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round"/>
+        <circle cx="0" cy="-20" r="4.5" fill="#fff"/>
+      </g>}
       </g>
     </svg>
-    {!blocks.length && <p className="floor-map-empty" role="status">
-      {plan.blocks.length ? "No spaces match these filters." : "No spaces have been added to this floor yet."}
+    {!blocks.length && <p className={`floor-map-empty${hasFacilities ? " floor-map-facilities-only" : ""}`} role="status">
+      {plan.blocks.length ? "No spaces match these filters." : hasFacilities ? "Facilities shown · no rental spaces on this floor." : "No spaces have been added to this floor yet."}
     </p>}
     <div className="floor-map-controls" aria-label="Map zoom">
       <button type="button" aria-label="Zoom out" disabled={!canZoomOut} onClick={() => changeZoom(1 / 1.4)}><Minus size={17}/></button>

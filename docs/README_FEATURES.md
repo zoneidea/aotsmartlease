@@ -14,7 +14,19 @@
 
 The Editor can work with its seed or a blank floor without an uploaded image. The Viewer displays the latest effective publication. Locations without publications remain clearly labelled legacy draft previews; future-only publications are marked unavailable until effective.
 
-Viewer raised blocks paint from back to front using the bottom edge of each fixed footprint: lower blocks cover blocks above them. Spaces sharing a baseline paint right to left, so the left block covers its right neighbor. The visible roof also receives the click. This is display ordering only; Editor layers, geometry, Space IDs, APIs and database fields are unchanged.
+Viewer spaces render wall bands followed by roofs at each display-height plane. This preserves left-over-right and lower-over-upper stacking simultaneously around concave L-shaped notches; higher neighboring roofs/walls use local height cuts. Unrelated distant heights do not multiply wall fragments. Visible roof, wall and base clicks select the same space, and wall hover highlights its roof. Accessible buttons remain on roofs. Editor layers, footprint geometry and Space IDs are unchanged.
+
+Viewer blocks have shallow roofs with exact, opaque Zone master fills. Unselected roofs at rest have thin white seams; hover/keyboard focus shows the Zone border as a 2px outline. Selected roofs retain a 2.4px cyan #03a9f4 outline after pointer/focus exit, with precedence over Zone hover colors. An upright cyan/white pin follows selection at a fixed screen size during zoom. Admin Zone changes update fill and unselected hover-border colors; legacy zones use saved colors. Saved heights/footprints and Editor behavior are preserved. [Presentation details and backup/rollback](VIEWER_BLOCK_PRESENTATION.md).
+
+Viewer labels fit inside actual room shapes, including concave L/U rooms such as Floor 2 LAD-201-01. Placement avoids the existing expiry badge and uses a roof clip to keep text out of notches/neighbors. Label visibility and clicking the roof still work; no saved shape, area, contract or API/DB data changes.
+
+Default shop and Facility roof heights are uniform within each plan, independent of footprint size. Editor **Viewer elevation** provides shared 0–300% number/slider controls, default 100% and Flat. Shops retain the existing geometry.extrusionHeight field (22 = 100%); no new DTO/SQL column is introduced. Locks, undo/redo, Save and effective publications apply; height changes do not change commercial area/revenue.
+
+Current 100% renders at half the preceding standard depth (canvas.width/300). Generated examples across all eight scopes, exported workspace and SQL demo seed now start at 100%, including every traced reference room; existing saved browser records are retained.
+
+## Facility shapes
+
+Facilities support **Create from plan image** (local crop/threshold/contour preview with point corrections) and **Facility shape templates** (Long oval, T, L, U, Rounded), including no-background operation. Published silhouettes render as subdued vectors with adjustable raised roofs in Viewer, excluded from rentable-space metrics. [Workflow and rollback](FACILITY_SHAPES.md).
 
 ## Merge / Split
 
@@ -80,3 +92,5 @@ The Tenant directory now pages at **20 records**, with selection confined to the
 ## Admin and global control refresh (16 December 2026)
 
 Roles and Users are now separate sidebar modules. Role matrices cover Dashboard, Editor, Viewer, Tenants, Reports, Imports and Admin, with report/dataset subscopes. Users have structured location scopes, narrower overrides, effective-access preview and enable/disable. Alerts include recipient/schedule/template settings, sandboxed live HTML/Text preview and simulated test audit. All pages share cyan #03a9f4 commands and standard 36px primary / 32px secondary / 28px compact sizes; paired dialog/card footer commands align at 36px. [Current behavior and limits](ADMIN_REFRESH.md).
+
+Facilities use rounded colored icon frames and white glyphs. Properties elevation controls use 0-300%, default 100% matching the standard shop-height rule; 0% is flat. Editor remains a 2D footprint workspace and effective publications drive Viewer. See FACILITY_SHAPES.md for behavior and the latest backup/rollback path.

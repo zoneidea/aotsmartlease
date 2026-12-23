@@ -9,7 +9,7 @@ import { reportTable } from "@/lib/reportExport";
 import { downloadWorkspaceCsv } from "@/lib/workspaceCsv";
 import { recordAudit } from "@/lib/demoAudit";
 import { workspaceChanged } from "@/repositories/editorRepository";
-import { apiPath } from "@/lib/apiTransport";
+import { apiPath, readApiJson } from "@/lib/apiTransport";
 import { businessDate } from "@/lib/planDomain";
 const icons = [LayoutDashboard,TrendingUp,PieChart,Calculator,Building2,Building2,CalendarClock,History,ShieldCheck,Zap,ListChecks];
 const defaults = (): AnalyticsFilters => ({building:"Terminal 2",floor:"all",year:Number(businessDate().slice(0,4)),period:"ytd"});
@@ -29,7 +29,7 @@ export default function ReportsPage(){
   const navigate=(next:ReportId)=>{const clean={building:filters.building,floor:filters.floor,year:filters.year,period:filters.period,month:filters.month};window.history.pushState(null,"",queryFor(clean,next));setView(next);setFilters(clean);setNotice("");window.scrollTo(0,0);};
   const logExport=(format:string)=>{recordAudit({area:"Reports",action:"Exported report",target:view,detail:`${format}; ${JSON.stringify(filters)}`});workspaceChanged();};
   const exportCsv=()=>{if(!data)return;try{const table=reportTable(data,view==="overview"?"zoning":view);downloadWorkspaceCsv([table.headers,...table.rows.map(row=>row.map(v=>v??""))],`dmk-${view}.csv`);logExport("CSV");}catch(e){setNotice((e as Error).message);}};
-  const exportExcel=async()=>{if(!snapshot||!data)return;setExporting(true);setNotice("");try{const response=await fetch(apiPath("/api/mock/reports/export"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({workspace:snapshot.workspace,filters,reportId:view})});if(!response.ok){const body=await response.json();throw new Error(body.error?.message??"Could not export Excel.");}const url=URL.createObjectURL(await response.blob()),a=document.createElement("a");a.href=url;a.download=`dmk-${view}-${data.asOf}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);logExport("XLSX");setNotice("Excel report downloaded with the active filters.");}catch(e){setNotice((e as Error).message);}finally{setExporting(false);}};
+  const exportExcel=async()=>{if(!snapshot||!data)return;setExporting(true);setNotice("");try{const response=await fetch(apiPath("/api/mock/reports/export"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({workspace:snapshot.workspace,filters,reportId:view})});if(!response.ok)await readApiJson(response);const url=URL.createObjectURL(await response.blob()),a=document.createElement("a");a.href=url;a.download=`dmk-${view}-${data.asOf}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);logExport("XLSX");setNotice("Excel report downloaded with the active filters.");}catch(e){setNotice((e as Error).message);}finally{setExporting(false);}};
   const exportPdf=()=>{try{logExport("Print / PDF requested");window.print();}catch(e){setNotice((e as Error).message);}};
   const select=(key:keyof AnalyticsFilters,label:string,options:{value:string;label:string}[])=> <label key={key}>{label}<select aria-label={label} value={String(filters[key]??"")} onChange={e=>update(key,e.target.value as never)}>{options.map(o=><option value={o.value} key={o.value}>{o.label}</option>)}</select></label>;
   const locations=data?.options.locations??snapshot?.plans.map(p=>p.meta)??[],buildings=[...new Set(locations.map(l=>l.building))],floors=[...new Set(locations.filter(l=>!filters.building||l.building===filters.building).map(l=>l.floor))];
@@ -56,7 +56,7 @@ export default function ReportsPage(){
           {view==="audit"&&<>{select("auditModule","Audit module",[{value:"",label:"All Modules"},...(data?.options.auditModules??[]).map(v=>({value:v,label:v}))])}{select("auditAction","Audit action",[{value:"",label:"All Actions"},...(data?.options.auditActions??[]).map(v=>({value:v,label:v}))])}{select("auditDays","Audit range",[{value:"30",label:"Last 30 days"},{value:"90",label:"Last 90 days"},{value:"all",label:"All retained events"}])}</>}
           <button className="demo-secondary" onClick={()=>setFilters(defaults())}>Reset</button>{["overview","zoning"].includes(view)&&<button className="demo-secondary" aria-label={filters.sort==="desc"?"Sort A to Z":"Sort Z to A"} onClick={()=>update("sort",filters.sort==="desc"?"asc":"desc")}>A–Z ↕</button>}
         </section>
-        <p className="report-live" role="status">{loading?"Updating reports…":`Report data ready · DEMO DATA · As of ${data?.asOf??"—"} · ${data?.readSources.join(", ")??""}`}</p>
+        <p className="report-live" role="status">{loading?"Updating reports…":error?"Report data unavailable · DEMO DATA":`Report data ready · DEMO DATA · As of ${data?.asOf??"—"} · ${data?.readSources.join(", ")??""}`}</p>
         {(error||notice)&&<div className={`report-feedback ${error?"error":""}`} role={error?"alert":"status"}>{error||notice}{error&&<button className="demo-secondary" onClick={retry}>Retry</button>}</div>}
         {data&&<ReportViews view={view} data={data} logos={logos} colors={colors} navigate={navigate}/>}
       </div>

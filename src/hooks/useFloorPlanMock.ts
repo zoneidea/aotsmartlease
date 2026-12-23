@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { floorPlanMockSchema, type FloorPlanMock } from "@/lib/floorPlanMock";
 import type { DocumentData } from "@/types/editor";
 import { loadOperationalData } from "@/lib/operationalData";
-import { apiPath } from "@/lib/apiTransport";
+import { apiPath, readApiJson } from "@/lib/apiTransport";
 
 export function useFloorPlanMock(buildingId = "terminal-2", floorId = "floor-1", fullSample=false, plan?: DocumentData) {
   const [mock, setMock] = useState<FloorPlanMock>();
@@ -16,7 +16,7 @@ export function useFloorPlanMock(buildingId = "terminal-2", floorId = "floor-1",
         const ledger = loadOperationalData(), operationalData = { ...ledger, batches: [] };
         const response = plan && (operationalData.revenue.length || operationalData.meters.length) ? await fetch(apiPath("/api/mock/floor-plan/spaces"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: { ...plan, background: null }, operationalData }), signal: controller.signal }) : await fetch(apiPath("/api/mock/floor-plan/spaces?") + params, { signal: controller.signal });
         if (!response.ok) return;
-        const result = floorPlanMockSchema.safeParse(await response.json());
+        const result = floorPlanMockSchema.safeParse(await readApiJson(response));
         if (!controller.signal.aborted && result.success &&
           result.data.buildingId === buildingId && result.data.floorId === floorId) setMock(result.data);
       } catch {

@@ -1,5 +1,5 @@
 "use client";
-import { apiPath } from "./apiTransport";
+import { apiPath, readApiJson } from "./apiTransport";
 import { commercialDemo, type AdminData } from "./commercialDemo";
 import { importWorkspace, importWireWorkspace } from "./importClient";
 import { importWorkspaceSignature } from "./importSignature";
@@ -7,7 +7,7 @@ import { recordAudit, type AuditChange } from "./demoAudit";
 import type { previewExpiryEmail } from "./expiryEmail";
 export async function adminRequest<T>(resource: string, body: unknown, signal?: AbortSignal): Promise<T> {
   const response = await fetch(apiPath(`/api/mock/admin/${resource}`), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
-  const result = await response.json(); if (!response.ok) throw new Error(result.error?.message ?? "Admin request failed."); return result as T;
+  return readApiJson<T>(response);
 }
 export async function commitAdmin(next: AdminData, expected: AdminData, change: Omit<AuditChange, "area">) {
   const run = async () => {

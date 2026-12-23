@@ -1,4 +1,5 @@
 export const facilityTypes = {
+  custom: { label: "Custom shape", symbols: ["custom"] },
   lift: { label: "Lift", symbols: ["lift"] },
   restroom: { label: "Restroom", symbols: ["restroom-unisex", "restroom-men", "restroom-women", "restroom-accessible"] },
   escalator: { label: "Escalator", symbols: ["escalator-up", "escalator-down"] },
@@ -19,8 +20,9 @@ export type FacilitySymbol = (typeof facilityTypes)[FacilityType]["symbols"][num
 
 // The toolbar SVG and Konva paths share a 24×24 view box.
 export const facilitySymbols: Record<FacilitySymbol, { label: string; path: string; color?: string }> = {
+  custom: { label: "Facility shape", path: "M4 4H20V10H15V21H9V10H4Z" },
   lift: { label: "Lift", path: "M4 9H20V21H4ZM12 9V21 M6 6V2 M4 4L6 2L8 4 M18 2V6 M16 4L18 6L20 4" },
-  "restroom-unisex": { label: "Unisex", path: "M3 7L5 17L7 11L9 17L11 7 M21 8Q14 4 14 12Q14 20 21 16" },
+  "restroom-unisex": { label: "Unisex", path: "M6 2.5a1.7 1.7 0 1 0 0 3.4a1.7 1.7 0 1 0 0-3.4 M2.5 11L4 8H8L9.5 11 M4 8V21 M8 8V21 M4 14H8 M12 3V21 M18 2.5a1.7 1.7 0 1 0 0 3.4a1.7 1.7 0 1 0 0-3.4 M18 8L14 15H22Z M16.5 15V21 M19.5 15V21" },
   "restroom-men": { label: "Men", path: "M12 3a2 2 0 1 0 0 4a2 2 0 1 0 0-4 M6 14L8 10H16L18 14 M9 10V21 M15 10V21 M9 15H15" },
   "restroom-women": { label: "Women", path: "M12 3a2 2 0 1 0 0 4a2 2 0 1 0 0-4 M12 9L6 17H18Z M10 17V21 M14 17V21" },
   "restroom-accessible": { label: "Wheelchair accessible", path: "M10 3a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3 M10 8L11 14H17L20 19L22 18 M11 10H16 M7 11A5.5 5.5 0 1 0 16 18" },

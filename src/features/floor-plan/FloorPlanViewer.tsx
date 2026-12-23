@@ -63,6 +63,7 @@ export default function FloorPlanViewer() {
   const floorsFor = (name: string) => [...new Set(locations.filter(item => item.building === name).map(item => item.floor))];
   const floors = [...new Set([...floorsFor(building), floor])];
   const hasPlan = locations.some(item => item.building === building && item.floor === floor) || Boolean(ready && plan.meta.updatedAt);
+  const hasFacilities = plan.facilities?.some(item => item.floorId === plan.meta.floor);
   const zones = new Map(admin.zones.map(item => [item.name, item]));
   for (const block of plan.blocks) {
     if (!zones.has(block.zoning)) zones.set(block.zoning, { name: block.zoning, fill: block.fillColor, edge: block.borderColor });
@@ -166,7 +167,7 @@ export default function FloorPlanViewer() {
             contracts={contractHistory(plan, contracts, selected.block.spaceCode)}
             changes={spaceHistory(plan, selected.block.spaceCode)?.history ?? []}
             defaultRate={admin.defaultRate} reload={reload}/>
-          : <div className="floor-inspector-empty"><MapIcon size={28}/><h2>{hasPlan && !plan.blocks.length ? "Empty floor" : "Select a space"}</h2><p>{hasPlan ? plan.blocks.length ? "Clear your filters to see the spaces on this floor." : "No spaces have been added to this floor yet." : "Choose a location with a saved floor plan."}</p></div>}
+          : <div className="floor-inspector-empty"><MapIcon size={28}/><h2>{hasPlan && !plan.blocks.length ? hasFacilities ? "Facilities only" : "Empty floor" : "Select a space"}</h2><p>{hasPlan ? plan.blocks.length ? "Clear your filters to see the spaces on this floor." : hasFacilities ? "Facilities are displayed on the plan. No rental spaces have been added to this floor." : "No spaces have been added to this floor yet." : "Choose a location with a saved floor plan."}</p></div>}
       </aside>
     </div>
     <footer className="status-bar floor-viewer-footer"><span>DEMO DATA · Browser local workspace</span><span>{matches.length} of {spaces.length} visible spaces</span></footer>

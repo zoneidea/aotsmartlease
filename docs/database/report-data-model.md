@@ -44,3 +44,7 @@ All metadata changes through Tenant editing/import preserve signing IDs/geometry
 ## Renewal relationships
 
 Migration 006 extends the same leases/media/tenant model with immutable predecessor/root links, signing party snapshots, document versions, deposit amount and alert preferences. No duplicate report aggregates are added. Shared current indicators exclude scheduled successors; original accounting references remain unchanged. [Field mapping](lease-data-model.md).
+
+## Hosted API response recovery (2026-12-17)
+
+The transport diagnostic/retry change adds no persisted fields, tables, payload fields or migrations. HTTP status and cf-ray are transient client error metadata; no duplicate business audit events or changes to signing/history data are introduced. Existing API-to-DB mappings remain authoritative. [Diagnosis and deployment limits](../HOSTED_API_TROUBLESHOOTING.md).

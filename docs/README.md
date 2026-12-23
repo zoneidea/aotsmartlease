@@ -1,5 +1,9 @@
 # DMK SmartSpace documentation
 
+[Facility image tracing, templates and rollback](FACILITY_SHAPES.md) · [Mock DTO](api/facility-shapes.md) · [DB mapping](database/facility-shapes-model.md)
+
+[Viewer shallow blocks, selected-space pin and rollback backup](VIEWER_BLOCK_PRESENTATION.md)
+
 [Latest implementation rollback and recovery archive](ROLLBACK.md)
 
 DMK SmartSpace is a Next.js demo commercial workspace. Floor plans, tenants, contracts, and settings are stored in the browser. The mock HTTP routes provide fixtures and calculate simulated space changes. Deployment infrastructure and PostgreSQL are documented as the production design.
@@ -58,3 +62,5 @@ These guides supersede older statements about unversioned Save/Publish, two-loca
 ## Admin refresh and shared action controls
 
 [Role/User separation, scoped access, expiry email preview and shared cyan button sizes](ADMIN_REFRESH.md) · [Admin API](api/admin.md) · [DB mapping / migration 007](database/admin-data-model.md) · [Implementation and checks](ADMIN_IMPLEMENTATION.md). All seven modules, eleven reports and three import datasets use shared identifiers. Actual mail delivery and authentication remain outside the browser demo.
+
+[Hosted API failures and recovery](HOSTED_API_TROUBLESHOOTING.md): workers.dev findings, HTTP/JSON diagnostics, safe read retries and runtime log/deployment checks.

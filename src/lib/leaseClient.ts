@@ -3,7 +3,7 @@ import { z } from "zod";
 import { commercialDemo, type Tenant } from "./commercialDemo";
 import { importWorkspace, importWireWorkspace } from "./importClient";
 import { importWorkspaceSignature } from "./importSignature";
-import { apiPath } from "./apiTransport";
+import { apiPath, readApiJson } from "./apiTransport";
 import { leaseEventSchema, type executeLeaseCommand, type LeaseCommand, type LeaseEvent } from "./leaseWorkflows";
 import { locationId } from "./floorPlanApi";
 import { prepareAudit, auditStorageKey } from "./demoAudit";
@@ -13,9 +13,7 @@ export const leaseEventsKey = "dmk-lease-events-v1";
 export function loadLeaseEvents(): LeaseEvent[] { return z.array(leaseEventSchema).parse(JSON.parse(localStorage.getItem(leaseEventsKey) ?? "[]")); }
 export async function leaseRequest<T>(resource: string, body: unknown, signal?: AbortSignal): Promise<T> {
   const response = await fetch(apiPath(`/api/mock/leases/${resource}`), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error?.message ?? "Lease request failed.");
-  return result as T;
+  return readApiJson<T>(response);
 }
 export async function commitLease(command: LeaseCommand, attachment?: { metadata: LeaseDocument; file: File }) {
   const run = async () => {

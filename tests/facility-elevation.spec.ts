@@ -1,0 +1,38 @@
+import { expect, test } from "@playwright/test";
+import { blankFloorDocument, seedBlock } from "../src/lib/seed";
+import { newFacility } from "../src/lib/facilityGeometry";
+import { facilityPresetPoints } from "../src/lib/facilityShapes";
+
+test("frames Facility glyphs and uses shop-height defaults, saved elevation and immutable publications", async ({ page, request }) => {
+  test.setTimeout(90000); page.on("dialog", d => d.accept());
+  const plan = blankFloorDocument("Terminal 2", "Floor 1"); plan.canvas = { width: 600, height: 400 };
+  const restroom = newFacility("restroom", "restroom-unisex", "Floor 1", { x: 140, y: 160 }, 60);
+  const shape = { ...newFacility("custom", "custom", "Floor 1", { x: 350, y: 170 }, 100), shape: { points: facilityPresetPoints("t"), fillColor: "#e6eef2", borderColor: "#688391", opacity: .94, source: "preset" as const, showIcon: false } };
+  plan.facilities = [restroom, shape]; plan.blocks = [seedBlock("SHOP", "Comparable shop", "Retail", "Vacant", "rounded", 220, 130, 60, 60, "#d6e2bc")];
+  const key = "dmk-floorplan-document-v1:terminal-2:floor-1";
+  await page.goto("/"); await page.evaluate(({ key, plan }) => localStorage.setItem(key, JSON.stringify(plan)), { key, plan }); await page.reload();
+  await page.getByLabel("Find a facility", { exact: true }).selectOption(restroom.id);
+  const panel = page.locator(".right-panel");
+  await expect(panel.getByRole("spinbutton", { name: /Facility elevation/ })).toHaveValue("100");
+  await panel.getByRole("spinbutton", { name: /Facility elevation/ }).fill("200");
+  await panel.getByRole("button", { name: "Save", exact: true }).click(); await expect(page.getByRole("status")).toContainText("Saved locally");
+  await page.getByRole("button", { name: "Publish demo", exact: true }).click(); await page.getByLabel("Change reason").fill("Review raised Facilities"); await page.getByRole("button", { name: "Publish revision", exact: true }).click(); await expect(page.getByRole("status")).toContainText("Published revision");
+  await page.goto("/floor-plan");
+  const icon = page.locator(`[data-testid="viewer-facility"][data-facility-id="${restroom.id}"]`);
+  await expect(icon).toHaveAttribute("data-elevation-pct", "200");
+  await expect(icon.locator(".facility-badge-frame")).toHaveAttribute("fill", "#03a9f4");
+  await expect(icon.locator(".facility-badge-frame")).toHaveAttribute("rx", /\d/);
+  await expect(icon.locator("svg path")).toHaveAttribute("stroke", "#fff");
+  const originalLift = await icon.getByTestId("viewer-facility-roof").getAttribute("transform");
+  await expect(icon.locator(".facility-wall").first()).toBeVisible();
+  await expect(page.locator(`[data-testid="viewer-facility"][data-facility-id="${shape.id}"] .facility-wall`).first()).toBeVisible();
+  await page.screenshot({ path: "artifacts/facility-badges-elevation-1797876262993/viewer-framed-raised.png" });
+  await page.goto("/"); await page.getByLabel("Find a facility", { exact: true }).selectOption(restroom.id);
+  await panel.getByRole("button", { name: "Flat", exact: true }).click(); await panel.getByRole("button", { name: "Save", exact: true }).click(); await expect(page.getByRole("status")).toContainText("Saved locally");
+  await page.goto("/floor-plan"); await expect(icon.getByTestId("viewer-facility-roof")).toHaveAttribute("transform", originalLift!);
+  await page.goto("/"); await page.getByRole("button", { name: "Publish demo", exact: true }).click(); await page.getByLabel("Change reason").fill("Flatten Facility"); await page.getByRole("button", { name: "Publish revision", exact: true }).click(); await expect(page.getByRole("status")).toContainText("Published revision");
+  await page.goto("/floor-plan"); await expect(icon).toHaveAttribute("data-elevation-pct", "0"); await expect(icon.locator(".facility-wall")).toHaveCount(0);
+  const body = { command: "validate", plan, previous: plan, expectedRevision: 0, versions: { schemaVersion: 1, versions: [], operations: {} }, effectiveDate: "2026-12-22" };
+  plan.facilities[0].elevationPct = 175;
+  const reply = await request.post("/api/mock/plans/commands", { data: body }); expect(reply.ok()).toBe(true); expect((await reply.json()).plan.facilities[0].elevationPct).toBe(175);
+});

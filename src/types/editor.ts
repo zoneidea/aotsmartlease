@@ -6,6 +6,12 @@ export type SpaceStatus = "Vacant" | "Occupied" | "On Process";
 export type Point = { x: number; y: number; inX?: number; inY?: number; outX?: number; outY?: number };
 export type Block = { drawingCode?: string; sourceDrawingId?: string; drawingAreaSqm?: number; usage?: "rentable" | "common" | "closed"; rentableAreaSqm?: number; lifecycle?: "active" | "retired"; id: string; spaceCode: string; name: string; zoning: Zoning; status: SpaceStatus; geometry: { type: ShapeType; x: number; y: number; width: number; height: number; rotation: number; points: Point[]; cornerRadius: number; extrusionHeight: number }; fillColor: string; borderColor: string; borderWidth: number; opacity: number; visible: boolean; locked: boolean; labelVisible: boolean; notes: string; tags: string[] };
 export type Size = { width: number; height: number };
+export type FacilityShape = {
+  points: { x: number; y: number }[];
+  fillColor: string; borderColor: string; opacity: number;
+  source: "trace" | "preset"; showIcon: boolean;
+  trace?: { backgroundName: string; rect: { x: number; y: number; width: number; height: number }; threshold: number; gapClosing: number; simplification: number };
+};
 export type Facility = Size & {
   id: string;
   type: FacilityType;
@@ -18,6 +24,9 @@ export type Facility = Size & {
   labelVisible: boolean;
   details: string;
   bank?: string;
+  shape?: FacilityShape;
+  /** Display-only elevation relative to the standard shop roof; omitted means 100%. */
+  elevationPct?: number;
   boundary?: {
     /** Coordinates relative to the bounding box, from 0 to 1. */
     points: { x: number; y: number }[];

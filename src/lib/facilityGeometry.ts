@@ -24,7 +24,7 @@ export function containsFacilityPoint(points: Position[], { x, y }: Position) {
   return crossings(points, y).filter(crossing => crossing > x).length % 2 === 1;
 }
 
-function polygonCenter(points: Position[]) {
+export function polygonCenter(points: Position[]) {
   const area = signedDoubleArea(points);
   const centroid = points.reduce((sum, a, i) => {
     const b = points[(i + 1) % points.length];
@@ -53,7 +53,7 @@ export function newFacility(type: FacilityType, iconType: FacilitySymbol, floorI
     id: createBlockId(), type, iconType, floorId,
     name: facilitySymbols[iconType].label,
     x: center.x - size / 2, y: center.y - size / 2, width: size, height: size,
-    rotation: 0, labelVisible: true, details: "",
+    rotation: 0, labelVisible: true, details: "", elevationPct: 100,
   };
 }
 
@@ -66,7 +66,11 @@ export function facilityWithBoundary(facility: Facility, points: Position[]): Fa
 }
 
 export function facilityIcon(facility: Facility) {
-  const { boundary, width, height } = facility;
+  const { boundary, width, height, shape } = facility;
+  if (shape) {
+    const centre = polygonCenter(shape.points), size = Math.min(width, height) * .32;
+    return { x: centre.x * width, y: centre.y * height, width: size, height: size };
+  }
   if (!boundary) return { x: width / 2, y: height / 2, width, height };
   const size = Math.min(width, height) * .36;
   return { x: boundary.icon.x * width, y: boundary.icon.y * height, width: size, height: size };

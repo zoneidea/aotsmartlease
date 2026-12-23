@@ -90,3 +90,7 @@ GET `/api/mock/admin/config`, POST `/api/mock/admin/commands`, `/access`, `/emai
 ## Resource read scope
 
 Admin and commercial resource screens no longer bootstrap through a default Floor 1 geometry request. See [location endpoint usage](floor-plan-by-location.md) and [commercial workspace loading](commercial-workspace.md). Endpoint shapes and mock JSON schemas are unchanged.
+
+## Hosted response diagnostics
+
+The shared client validates JSON content type and shape before consuming responses; upstream HTML failures report HTTP status and a valid cf-ray instead of a JSON syntax exception. Commercial read-only snapshot queries retry one transient failure after 300 ms. Mutating commands do not auto-retry. API contracts, fixtures and database fields are unchanged. [Hosted diagnosis and recovery](../HOSTED_API_TROUBLESHOOTING.md).

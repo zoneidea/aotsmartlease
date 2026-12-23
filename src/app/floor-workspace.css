@@ -104,12 +104,18 @@
 .floor-space-controls .floor-locate { min-height: 28px; padding: 3px 7px; }
 .floor-map-stage { position: relative; background: radial-gradient(ellipse at center, #f9fcfe 4%, #e8f1f8 100%); flex: 1; min-height: 0; overflow: hidden; }
 .floor-map { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; }
-.floor-map[data-dragging="true"], .floor-map[data-dragging="true"] .floor-map-tile { cursor: grabbing; }
+.floor-map[data-dragging="true"], .floor-map[data-dragging="true"] .floor-map-tile, .floor-map[data-dragging="true"] .floor-map-body { cursor: grabbing; }
 .floor-map-hint { position: absolute; z-index: 1; top: 8px; left: 10px; color: #49647b; background: #f7fbfce5; border: 1px solid var(--floor-line); padding: 4px 7px; border-radius: 5px; pointer-events: none; font-size: 10px; }
 .floor-map-tile { cursor: pointer; outline: none; }
-.floor-map-tile:hover .floor-map-face, .floor-map-tile:focus-visible .floor-map-face { stroke: #0068a3; stroke-width: 2.5px; }
+.floor-map-body { cursor: pointer; }
+.floor-map-interaction-outline { opacity: 0; }
+.floor-map-tile:focus-visible .floor-map-interaction-outline { opacity: 1; }
+@media (hover: hover) { .floor-map-tile:hover .floor-map-interaction-outline, .floor-map-tile[data-hovered="true"] .floor-map-interaction-outline { opacity: 1; } }
+.floor-map-tile[data-selected="true"] .floor-map-interaction-outline { opacity: 1; stroke: #03a9f4; stroke-width: 2.4px; }
 .floor-map-text { pointer-events: none; font-weight: 800; fill: #152f44; }
+.floor-map-selection-marker { pointer-events: none; filter: drop-shadow(0 2px 3px #07548155); }
 .floor-map-empty { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; padding: 8px 13px; color: #365970; background: #fff; border: 1px solid var(--floor-line); border-radius: 8px; font-size: 13px; text-align: center; pointer-events: none; }
+.floor-map-facilities-only { top: auto; left: 10px; bottom: 58px; max-width: calc(100% - 20px); transform: none; padding: 5px 9px; font-size: 11px; color: #647d8f; background: #ffffffdd; }
 .floor-map-unavailable { display: grid; place-content: center; justify-items: center; gap: 8px; padding: 12px; color: var(--floor-muted); font-size: 13px; text-align: center; }
 .floor-map-unavailable p { margin: 0; }
 .floor-map-controls { display: flex; align-items: center; gap: 3px; padding: 4px; position: absolute; bottom: 13px; right: 13px; background: #fff; border: 1px solid var(--floor-line); border-radius: 9px; box-shadow: 0 3px 9px #29465a20; }
